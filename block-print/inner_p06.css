@@ -1,0 +1,64 @@
+/* page 06: is it worth it (wt-): the chain of five links, the years against a life, the does-it-suit-you path */
+.worth-g .gd p{margin:0 0 .7em}
+.worth-g .gd>section.wt-wide{display:block;padding-top:0}.worth-g .gd>section.wt-wide>figure{max-width:none}.worth-g .gd>section.wt-wide .dw .wrap{padding-inline:0}
+.wt-fig .wrap{padding-block:clamp(24px,3vw,48px)}
+.wt-cap{display:grid;gap:4px;margin:0 0 16px}.wt-cap b{font:400 clamp(24px,2.4vw,36px)/1.15 var(--head);color:var(--madder)}.wt-cap span{font-size:16px}
+.wt-fig ol{list-style:none;margin:0;padding:0}
+.wt-chain ol{display:grid;gap:0}
+.wt-chain li{position:relative;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:16px;background:var(--paper-2);border:0;max-width:none;font-size:16px;line-height:1.4;font-weight:400}
+.wt-chain li:not(:last-child){margin-bottom:22px}
+.wt-chain li:not(:last-child)::after{content:'';position:absolute;left:44px;bottom:-22px;width:4px;height:22px;background:var(--madder)}
+.wt-pic svg{width:auto;height:48px;color:var(--madder);fill:currentColor}
+.wt-chain b{display:block;font:600 20px/1.2 var(--head);margin-bottom:4px}
+.wt-need{display:block;font-weight:600}.wt-risk{display:block;margin-top:6px;font-size:15px;border-left:3px solid var(--indigo);padding-left:10px}
+.wt-time ol{display:grid;gap:6px}
+.wt-time li{display:grid;grid-template-columns:minmax(0,14em) minmax(0,1fr);gap:4px 16px;align-items:center;padding:6px 0;border:0;max-width:none;font-size:16px;line-height:1.3;font-weight:400}
+.wt-n{font-weight:600}
+.wt-t{position:relative;display:block;height:18px;background:linear-gradient(to right,rgba(52,16,15,.25) 1px,transparent 1px) 0 0/16.666% 100%,var(--paper-2)}
+.wt-t i{position:absolute;top:0;bottom:0;left:var(--lo);width:var(--w);background:var(--madder)}
+.wt-you .wt-t i{background:var(--indigo)}.wt-kid .wt-t i{background:repeating-linear-gradient(135deg,var(--indigo) 0 4px,var(--paper) 4px 7px);outline:2px solid var(--indigo);outline-offset:-2px}
+.wt-v{grid-column:2;font-weight:400;font-size:15px}
+.wt-axis{padding:0!important}.wt-axis .wt-t{height:20px;background:none}.wt-axis em{position:absolute;top:0;font:400 12px/1 'Anek Latin',sans-serif;font-style:normal;transform:translateX(-50%)}.wt-axis em:first-child{transform:none}.wt-axis em:last-child{transform:translateX(-100%)}.wt-axis b{display:none}
+.wt-key{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;margin:12px 0 0}.wt-key span{display:flex;align-items:center;gap:6px}
+.wt-k{display:inline-block;width:18px;height:12px;background:var(--madder)}.wt-k.wt-you{background:var(--indigo)}.wt-k.wt-kid{background:repeating-linear-gradient(135deg,var(--indigo) 0 4px,var(--paper) 4px 7px);outline:1px solid var(--indigo)}
+@media(max-width:699px){.wt-time li{grid-template-columns:1fr}.wt-v{grid-column:1}.wt-axis>span:not(.wt-t){display:none}.wt-chain li{grid-template-columns:44px 1fr;gap:10px;padding:12px}.wt-chain li:not(:last-child)::after{left:34px}.wt-pic svg{height:38px}}
+.wt-path ol{display:grid;gap:12px;counter-reset:wt}
+.wt-path li{counter-increment:wt;position:relative;display:grid;gap:6px;padding:14px 16px 14px 56px;background:var(--paper-2);border:0;max-width:none;font-size:16px;line-height:1.35;font-weight:400}
+.wt-path li::before{content:counter(wt);position:absolute;left:14px;top:10px;font:400 28px/1 var(--head);color:var(--madder)}
+.wt-q{font-weight:600}.wt-no{font-size:15px}.wt-no i{font-style:normal;font-weight:600;color:var(--indigo)}
+.wt-yes{margin:14px 0 0;padding:12px 16px;border:2px solid var(--madder);font-weight:600}
+.wt-suit{display:grid;gap:20px}@media(min-width:760px){.wt-suit{grid-template-columns:1fr 1fr}}
+.wt-suit h3{margin:0 0 6px}
+.wt-qs{padding-left:1.4em}.wt-qs li{margin:0 0 .6em}
+.wt-vow{padding:24px 0}
+@media print{.wt-fig{display:block!important}}
+.worth-g .wt-fig>.wrap{display:block;max-width:none;width:100%}
+.worth-g .gd .wt-key,.worth-g .gd .wt-cap span{font-size:15px;line-height:1.35;max-width:none}.worth-g .gd .wt-cap b{font-size:clamp(24px,2.4vw,36px)}
+.worth-g .wt-fig ol{margin:0;padding:0}
+.worth-g .wt-path li{padding:14px 16px 14px 56px;border:0}.worth-g .gd .wt-yes{font-size:17px;line-height:1.4;max-width:none}
+.worth-g .wt-chain li{padding:16px}
+.worth-g .wt-you .wt-t i{background:repeating-linear-gradient(135deg,var(--indigo) 0 8px,var(--paper) 8px 11px);outline:2px dashed var(--indigo);outline-offset:-2px}.worth-g .wt-k.wt-you{background:repeating-linear-gradient(135deg,var(--indigo) 0 4px,var(--paper) 4px 6px);outline:1px dashed var(--indigo)}
+/* red team 3 */
+.worth-g .wt-need,.worth-g .wt-risk,.worth-g .wt-v{max-width:65ch}
+.worth-g .wt-axis em{font-size:13px}
+.worth-g .wt-you .wt-t i{position:absolute}.worth-g .wt-you .wt-t i::after{content:'';position:absolute;inset:0 50% 0 0;background:var(--paper);opacity:.7}
+.worth-g .wt-no i{margin-right:.2em}
+/* visual guide (12 Dec 2026): the chain as a step-through, the time bar with tap detail, the suit path */
+#main.worth-g .wt-links .hl-flow{grid-template-columns:1fr;gap:10px}
+.wt-links .hl-sbtn{padding:14px 52px 14px 16px}
+.wt-lk{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;align-items:start}
+.wt-links .wt-pic svg{width:auto;height:48px;color:var(--madder);fill:currentColor}
+.wt-links .hl-flow b{display:block;padding-right:0;font:600 20px/1.2 var(--head);margin-bottom:4px}
+.wt-links .wt-need{display:block;padding:0;font-weight:600}
+.wt-rw{display:grid;grid-template-rows:1fr;padding:0!important;transition:grid-template-rows var(--change) var(--e)}
+.wt-rw>.wt-risk{min-height:0;overflow:hidden;margin-top:6px;padding:0 0 0 10px;font-size:15px;line-height:1.45;border-left:3px solid var(--indigo)}
+.vg-on .hl-flow li:not([aria-current=step]) .wt-rw{grid-template-rows:0fr}.vg-on .hl-flow li:not([aria-current=step]) .wt-risk{visibility:hidden}
+.vg-on .hl-flow li:not([aria-current=step]) .wt-rw>.wt-risk{border-left-width:0}
+@media(max-width:699px){.wt-lk{grid-template-columns:44px minmax(0,1fr);gap:10px}.wt-links .wt-pic svg{height:38px}}
+@media print{.vg-on .hl-flow li:not([aria-current=step]) .wt-rw{grid-template-rows:1fr!important}.vg-on .hl-flow li:not([aria-current=step]) .wt-risk{visibility:visible!important}}
+.wt-time .hl-rows li.wt-you .hl-t i{background:repeating-linear-gradient(135deg,var(--indigo) 0 8px,var(--paper) 8px 11px);outline:2px dashed var(--indigo);outline-offset:-2px}
+.wt-time .hl-rows li.wt-src .hl-t i{background:var(--madder)}
+.wt-time .hl-v{min-width:1.5em}
+.worth-g .gd .hl-key .wt-k.wt-you{background:repeating-linear-gradient(135deg,var(--indigo) 0 4px,var(--paper) 4px 6px);outline:1px dashed var(--indigo)}
+.worth-g .wt-suit h3{margin-top:12px}
+.worth-g .wt-vow{padding-block:clamp(24px,3vw,48px)}

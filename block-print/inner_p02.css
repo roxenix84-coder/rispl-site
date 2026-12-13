@@ -1,0 +1,92 @@
+/* Rules and government support pages as visual guides: the legal guide (lv-), the rules-since-2022 article (rl-) and government support (gs-).
+   Page parts only. The visual-guide kit (glance, cards, ticks, step-through, tap-detail rows, index, sources) is inner_vg.css; pattern: v3/learn-build/VISUAL-PATTERN.md.
+   Motion: transform, opacity and scale only; hidden start states only with .js and no reduced motion. */
+
+/* ---------------------------------------------------------------- legal guide: four stages at a glance */
+#main.hl-g .hl-stats.lv-four{grid-template-columns:minmax(0,1fr)}
+@media(min-width:520px){#main.hl-g .hl-stats.lv-four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+#main.hl-g .hl-stats.lv-four b{overflow-wrap:anywhere}
+.lv-steps .hl-ctl{flex-wrap:wrap}
+@media(min-width:900px){#main.hl-g .hl-stats.lv-four{grid-template-columns:repeat(4,minmax(0,1fr))}}
+#main.hl-g .hl-stats.lv-four>li:nth-child(3){border-left-color:var(--indigo)}
+#main.hl-g .hl-stats.lv-four>li:nth-child(even){border-left-color:var(--madder)}
+
+/* ---------------------------------------------------------------- legal guide: pick your State */
+.lv-pick{padding-block:clamp(16px,3vw,40px)}
+.lv-pick .hl-pickq{margin:20px 0 8px!important}
+.lv-btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}.lv-btns[hidden]{display:none}
+.lv-view{margin:0 0 20px;min-height:0;display:grid;gap:12px;max-width:none!important}
+.lv-view[hidden]{display:none}
+.lv-view .hl-pickhead{margin:0;font:400 clamp(26px,2.6vw,36px)/1.15 var(--head);color:var(--madder);max-width:none}
+.lv-view .hl-pickhead a{color:inherit;text-decoration-thickness:1px;text-underline-offset:5px}
+.lv-view .hl-facts-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr))}
+.lv-view .hl-facts-grid>div{padding:14px 16px}
+.lv-view .hl-facts-grid dd{font:400 17px/1.4 'Anek Latin','Anek Fallback',system-ui,sans-serif;color:var(--ink);max-width:none}
+.lv-view .hl-note{margin:0;font-weight:600}
+.lv-pick.has-pick [data-pick-line]{transition:opacity var(--change) var(--e)}
+.lv-pick.has-pick [data-pick-line]:not(.is-pick){opacity:.45}
+.lv-pick [data-pick-line].is-pick{border-left:6px solid var(--madder);padding-left:10px}
+#lv-tbl tbody tr.is-on :is(th,td){background:var(--pale)}
+#lv-tbl tbody tr.is-on th{box-shadow:inset 6px 0 0 var(--madder)}
+.lv-pick>p,.lv-pick>ul{max-width:70ch}
+
+/* ---------------------------------------------------------------- legal guide: the four stages, step by step (full width, one column, long lines kept whole) */
+.lv-steps .hl-flow{grid-template-columns:minmax(0,1fr)}
+.lv-steps .hl-flow li{font-size:17px;line-height:1.5}
+.lv-steps .hl-sbtn{gap:6px}
+.lv-steps .hl-flow b{display:block;padding-right:44px}
+@media(min-width:900px){.lv-steps .hl-flow{grid-template-columns:minmax(0,1fr)}}
+#main.hl-g .gd .hl-wide .lv-steps li{max-width:none}
+
+/* ---------------------------------------------------------------- legal guide: where the depot price goes (Tamil Nadu 2008 rules) */
+.lv-split{margin:24px 0}
+.lv-split .hl-cap.lv-cap2{margin-top:28px}
+.lv-bar{position:relative;height:30px;background:var(--paper-2);border:2px solid var(--ink)}
+.lv-bar i{position:absolute;top:0;bottom:0;transform-origin:0 50%;border-left:2px solid var(--paper)}
+.lv-bar i:first-child{border-left:0}
+.lv-own{background:var(--madder)}.lv-cost{background:var(--indigo)}.lv-adm{background:repeating-linear-gradient(135deg,var(--indigo) 0 6px,var(--paper-2) 6px 10px)}.lv-rest{background:var(--indigo)}
+.lv-key{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.lv-key li{position:relative;padding-left:28px;font-size:16px;line-height:1.4;max-width:none}
+.lv-key li::before{content:'';position:absolute;left:0;top:3px;width:18px;height:18px;border:2px solid var(--ink);background:var(--paper-2)}
+.lv-key .lv-k-own::before{background:var(--madder)}.lv-key .lv-k-cost::before,.lv-key .lv-k-rest::before{background:var(--indigo)}.lv-key .lv-k-adm::before{background:repeating-linear-gradient(135deg,var(--indigo) 0 4px,var(--paper-2) 4px 7px)}
+.lv-key b{font-weight:600;color:var(--madder);margin-right:2px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .js .lv-split .lv-bar i{scale:0 1}
+  .js .lv-split.is-seen .lv-bar i{scale:1 1;transition:scale .8s var(--e)}
+  .js .lv-split.is-seen .lv-bar i+i{transition-delay:.15s}
+}
+@media print{.lv-bar i{scale:1!important}}
+
+/* ---------------------------------------------------------------- rules since 2022: the tap-detail timeline */
+.hl-tline .hl-rows li{border-bottom:1px solid rgba(58,31,26,.2)}
+.hl-tline .hl-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:start;padding:14px 0}
+.hl-tline .hl-n{grid-column:1/-1;font:400 clamp(26px,2.6vw,38px)/1.1 var(--head);color:var(--madder)}
+.hl-tline .hl-tl-t{grid-column:1;font-size:17px;line-height:1.45;font-weight:400;text-align:left;max-width:44em}
+.hl-tline .hl-v{grid-column:2;grid-row:2;align-self:start;min-width:1.2em}
+.hl-tline .hl-rbtn{text-align:left}
+.hl-tline .hl-pop>div{gap:10px;font-size:17px;line-height:1.5;padding-inline:8px;max-width:46em}
+.hl-tline .hl-pop>div>*{margin:0;max-width:none}
+.hl-tline .hl-pop>div>:last-child{padding-bottom:16px}
+.hl-tline .hl-pop blockquote{margin:0;padding:12px 16px;border-left:4px solid var(--indigo);background:var(--pale);font-style:normal}
+.hl-tline .hl-pop figcaption{font-size:15px}
+@media(min-width:760px){
+  .hl-tline .hl-row{grid-template-columns:minmax(8em,12em) minmax(0,1fr) auto;gap:4px 24px;align-items:baseline}
+  .hl-tline .hl-n{grid-column:1;font-size:clamp(24px,2vw,30px)}
+  .hl-tline .hl-tl-t{grid-column:2}
+  .hl-tline .hl-v{grid-column:3;grid-row:1}
+  .hl-tline .hl-pop>div{padding-left:calc(12em + 32px)}
+}
+
+/* ---------------------------------------------------------------- government support */
+.gs-quote{margin:20px 0;padding:clamp(20px,3vw,36px);background:var(--indigo);color:var(--pale)}
+.gs-quote blockquote{margin:0}
+.gs-quote blockquote p{margin:0;font:400 clamp(24px,2.6vw,38px)/1.2 var(--head);color:#f0c3ad;max-width:none}
+.gs-quote figcaption{margin-top:20px;font-size:16px}
+.gs-srcs{display:flex;flex-wrap:wrap;gap:4px 28px;margin:12px 0 0}
+.gs-srcs a{display:inline-flex;align-items:center;min-height:44px}
+#main.hl-g .gs-schemes>li b{font-size:19px}
+#main.hl-g .gs-links{list-style:none;margin:16px 0;padding:0;display:grid;gap:10px}
+#main.hl-g .gs-links li{padding:0;margin:0;max-width:none}
+#main.hl-g .gs-links a{display:flex;align-items:center;min-height:56px;padding:12px 18px;background:var(--paper-2);border-left:4px solid var(--indigo);font-weight:600;text-decoration:none}
+@media(hover:hover){#main.hl-g .gs-links a:hover{background:var(--pale)}}
+.hl-g .gd .hl-fig .lv-key li{padding-left:28px}

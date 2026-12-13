@@ -1,0 +1,165 @@
+/* Royal Indian Sandalwood homepage. No libraries. Without JavaScript the page still reads, links and submits. */
+(() => {
+  'use strict';
+  const $ = (s, e = document) => e.querySelector(s);
+  const $$ = (s, e = document) => [...e.querySelectorAll(s)];
+  const root = document.documentElement;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isPreview = location.protocol === 'file:' || Boolean($('meta[name=robots][content*=noindex]'));
+  const SEND_LIMIT_MS = 15000;
+
+  /* Header: solid once the page moves, hides going down, returns going up */
+  const header = $('[data-header]');
+  const menu = $('[data-menu]');
+  const isOpen = () => header.classList.contains('is-open');
+  let last = 0;
+  const onScroll = () => {
+    const y = scrollY;
+    header.classList.toggle('is-solid', y > 40);
+    if (Math.abs(y - last) > 8) {
+      header.classList.toggle('is-hidden', y > last && y > 500 && !isOpen());
+      last = y;
+    }
+  };
+  addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  /* Menus */
+  const subs = $$('.has-sub > button');
+  const closeSubs = (keep) => subs.forEach((b) => b !== keep && b.setAttribute('aria-expanded', 'false'));
+  subs.forEach((b) => b.addEventListener('click', () => {
+    closeSubs(b);
+    b.setAttribute('aria-expanded', String(b.getAttribute('aria-expanded') !== 'true'));
+  }));
+  const setMenu = (open) => {
+    header.classList.toggle('is-open', open);
+    root.classList.toggle('menu-open', open);
+    menu.setAttribute('aria-expanded', String(open));
+    menu.textContent = open ? 'Close' : 'Menu';
+  };
+  menu.addEventListener('click', () => setMenu(!isOpen()));
+  document.addEventListener('click', (e) => { if (!e.target.closest('.has-sub')) closeSubs(); });
+  document.addEventListener('focusin', (e) => {
+    if (!e.target.closest('.has-sub')) closeSubs();
+    if (isOpen() && !header.contains(e.target)) setMenu(false);
+  });
+  $('nav', header).addEventListener('click', (e) => { if (e.target.closest('a')) { closeSubs(); setMenu(false); } });
+  matchMedia('(min-width:1001px)').addEventListener('change', () => { closeSubs(); setMenu(false); });
+  addEventListener('pageshow', (e) => { if (e.persisted) { closeSubs(); setMenu(false); } });
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Escape') return;
+    const open = subs.find((b) => b.getAttribute('aria-expanded') === 'true');
+    if (open) { closeSubs(); open.focus(); } else if (isOpen()) { setMenu(false); menu.focus(); }
+  });
+
+  /* The logo pictures stamp themselves in as they come into view */
+  const marks = $$('[data-see]');
+  if ('IntersectionObserver' in window && !calm) {
+    const io = new IntersectionObserver((list) => list.forEach(({ isIntersecting, target }) => {
+      if (isIntersecting) { target.classList.add('is-seen'); io.unobserve(target); }
+    }), { threshold: 0.15 });
+    marks.forEach((el) => io.observe(el));
+  } else marks.forEach((el) => el.classList.add('is-seen'));
+
+  /* Moving strip: has a pause button, and rests while off screen */
+  const strip = $('[data-strip]');
+  if (strip && !calm) {
+    const b = $('button', strip);
+    b.hidden = false;
+    b.addEventListener('click', () => { b.textContent = strip.classList.toggle('is-off') ? 'Play' : 'Pause'; });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([e]) => strip.classList.toggle('is-away', !e.isIntersecting)).observe(strip);
+  }
+
+  /* Photo rows that scroll sideways can also be reached by keyboard */
+  const rows = $$('.phs');
+  const fitRow = (el) => { if (el.scrollWidth > el.clientWidth + 1) el.tabIndex = 0; else el.removeAttribute('tabindex'); };
+  if ('IntersectionObserver' in window) {
+    const near = new IntersectionObserver((list) => list.forEach((e) => { if (e.isIntersecting) fitRow(e.target); }), { rootMargin: '200px' });
+    rows.forEach((el) => near.observe(el));
+  } else rows.forEach(fitRow);
+  addEventListener('resize', () => rows.forEach(fitRow), { passive: true });
+
+  /* Links that jump down the page: lay out every section first, so they land in the right place */
+  const layAll = () => root.classList.add('all');
+  if (location.hash) layAll();
+  document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) layAll(); }, true);
+
+  /* Forms */
+  const post = async (form) => {
+    const answer = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(SEND_LIMIT_MS) });
+    if (!answer.ok) throw new Error(`Form answered ${answer.status}`);
+  };
+
+  const enq = $('[data-enq]');
+  if (enq) {
+    const msg = $('.msg', enq);
+    const send = $('[type=submit]', enq);
+    const fields = $$('[required]', enq);
+    const MIN_PHONE = 10;
+    const MAX_PHONE = 15;
+    enq.noValidate = true;
+    const isGood = (el) => {
+      if (el.name !== 'phone') return el.value.trim() !== '';
+      const n = el.value.replace(/\D/g, '').length;
+      return n >= MIN_PHONE && n <= MAX_PHONE;
+    };
+    const mark = (el) => {
+      const ok = isGood(el);
+      const id = `${el.id}-err`;
+      const err = document.getElementById(id);
+      if (!ok && !err) {
+        el.after(Object.assign(document.createElement('p'), { className: 'err', id, textContent: el.dataset.miss }));
+        el.setAttribute('aria-describedby', id);
+      } else if (ok && err) { err.remove(); el.removeAttribute('aria-describedby'); }
+      el.setAttribute('aria-invalid', String(!ok));
+      return ok;
+    };
+    fields.forEach((el) => el.addEventListener(el.tagName === 'SELECT' ? 'change' : 'input', () => { if (el.getAttribute('aria-invalid') === 'true') mark(el); }));
+    // If sending fails, the same answers can go by WhatsApp instead
+    const byWhatsApp = () => {
+      const v = (n) => enq.elements[n].value.trim();
+      const text = `Hello, I’m ${v('name')} from ${v('place')}. I need help with: ${v('need')}.${v('acres') ? ` Acres: ${v('acres')}.` : ''} My number: ${v('phone')}`;
+      return Object.assign(document.createElement('a'), { href: `https://wa.me/919004013140?text=${encodeURIComponent(text)}`, textContent: 'Send it on WhatsApp instead' });
+    };
+    enq.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const bad = fields.filter((el) => !mark(el));
+      if (bad.length) { bad[0].focus(); return; }
+      if (isPreview) { msg.textContent = 'This is a preview, so nothing was sent.'; return; }
+      send.disabled = true;
+      send.textContent = 'Sending…';
+      try {
+        await post(enq);
+        enq.reset();
+        msg.textContent = 'Thank you. Our team will call you.';
+      } catch (error) {
+        console.error(error);
+        msg.replaceChildren('That didn’t send. Your answers are still here. Please try again, or ', byWhatsApp());
+      }
+      send.disabled = false;
+      send.textContent = 'Send';
+    });
+  }
+
+  const news = $('[data-news]');
+  if (news) {
+    const input = $('input[type=email]', news);
+    const msg = $('.msg', news);
+    const send = $('button', news);
+    news.noValidate = true;
+    news.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const ok = input.value.trim() !== '' && input.checkValidity();
+      input.setAttribute('aria-invalid', String(!ok));
+      if (!ok) { msg.textContent = 'Please check your email address. It should look like name@example.com.'; input.focus(); return; }
+      if (isPreview) { msg.textContent = 'This is a preview, so nothing was sent.'; return; }
+      send.disabled = true;
+      try { await post(news); news.reset(); msg.textContent = 'You’ll get our next newsletter by email.'; }
+      catch (error) { console.error(error); msg.textContent = 'Sorry, that didn’t go through. Please try again.'; }
+      send.disabled = false;
+    });
+  }
+
+  /* Preview only: the other pages don't exist yet */
+  if (isPreview) document.addEventListener('click', (e) => { if (e.target.closest('a[href^="/"]')) e.preventDefault(); });
+})();

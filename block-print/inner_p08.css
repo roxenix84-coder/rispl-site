@@ -1,0 +1,67 @@
+/* page 08: what to ask a sandalwood company (ak-): who owns what, red or green flag, the card to print */
+.ask-g .gd>section.ak-wide{display:block}.ask-g .gd>section.ak-wide>*{max-width:none}
+.ask-g .gd .ak-why,.ask-g .gd .ak-good,.ask-g .gd .ak-flag{margin:0 0 .7em}
+.ask-g .gd .ak-flag{padding-left:12px;border-left:4px solid var(--madder)}.ask-g .gd .ak-good{padding-left:12px;border-left:4px solid var(--indigo)}
+.ask-g .gd>section>div>p b{color:var(--indigo)}.ask-g .gd .ak-flag b{color:var(--madder)}
+.ak-fig .wrap{padding-block:clamp(24px,3vw,48px)}.ask-g .gd .ak-fig{margin:0 0 24px}.ask-g .gd .ak-fig .wrap{padding-inline:0}
+.ak-cap{display:grid;gap:4px;margin:0 0 16px}.ak-cap b{font:400 clamp(24px,2.4vw,36px)/1.15 var(--head);color:var(--madder)}.ak-cap span{font-size:16px;line-height:1.4}
+.ak-two{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+.ak-side{position:relative;padding:18px 16px;background:var(--paper-2)}.ak-yours{border-top:6px solid var(--indigo)}.ak-pool{border-top:6px dashed var(--madder)}
+.ak-side .pr{position:absolute;right:12px;top:12px}.ak-side .pr svg{height:44px;width:auto;color:var(--madder);fill:currentColor}.ak-yours .pr svg{color:var(--indigo)}
+.ak-side h3{font:400 clamp(24px,2.2vw,32px)/1.15 var(--head);margin:0 56px 4px 0;color:var(--indigo)}.ak-pool h3{color:var(--madder)}
+.ak-side p{font-size:16px;line-height:1.4;margin:0 0 12px}
+.ak-side ul{list-style:none;margin:0;padding:0}
+.ask-g .gd .ak-side li,.ak-side li{display:grid;grid-template-columns:minmax(0,7.5em) minmax(0,1fr);gap:4px 12px;padding:8px 0;border-top:1px solid rgba(58,31,26,.25);border-bottom:0;font-size:16px;line-height:1.35;font-weight:400;max-width:none}
+.ak-side li span{font-weight:600}.ak-side li b{font-weight:400}
+.ak-flags ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.ask-g .gd .ak-flags li{padding:12px;background:var(--paper-2);border:0;font-size:16px;max-width:none;display:grid;gap:8px}
+.ak-flags h3{font:600 18px/1.2 var(--head);margin:0}
+.ak-flags p{display:grid;grid-template-columns:20px minmax(0,6.5em) minmax(0,1fr);gap:2px 8px;margin:0;font-size:16px!important;line-height:1.35!important;max-width:none!important;align-items:baseline}
+.ak-flags p b{font-weight:600}.ak-r{color:var(--madder)}.ak-g{color:var(--indigo)}.ak-flags p span{color:var(--ink)}
+.ak-flags i{font-style:normal;font-weight:700}
+.ak-card-wrap h2{margin-top:0}
+.ak-card{margin:16px 0 20px;padding:clamp(16px,2.4vw,28px);background:#fff;border:2px solid var(--ink)}
+.ak-card-h{display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--ink);margin-bottom:6px}.ak-card-h b{font:600 clamp(20px,2vw,26px)/1.2 var(--head);color:var(--madder)}.ak-card-h span{font-size:16px}
+.ak-card ol{list-style:none;margin:0;padding:0}
+.ask-g .gd .ak-card li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:4px 12px;align-items:start;padding:9px 0;border-bottom:1px solid rgba(58,31,26,.25);font-size:17px;line-height:1.35;font-weight:400;max-width:none}
+.ak-box{width:22px;height:22px;border:2px solid var(--ink);border-radius:3px;margin-top:2px}
+.ak-ln{grid-column:2;height:36px;border-bottom:1px dotted var(--ink)}
+.ask-g .gd .ak-card .ak-card-f,.ask-g .gd .ak-card .ak-card-s{font-size:16px;line-height:1.4;margin:12px 0 0;max-width:none}.ask-g .gd .ak-card .ak-card-s{font-size:13px;opacity:.8}
+.ask-g .gd .ak-rispl li{display:grid;gap:2px;padding:12px 0}.ak-rispl b{color:var(--indigo)}.ak-rispl span{font-weight:400}
+@media(min-width:760px){.ak-two{grid-template-columns:repeat(2,minmax(0,1fr))}.ak-flags ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.ak-flags ul{grid-template-columns:repeat(2,minmax(0,1fr))}.ask-g .gd .ak-rispl li{grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:16px}}
+@media print{
+  .ask-g .gd-top,.ask-g .short-ans,.ask-g .ak-own,.ask-g .gd>section:not(.ak-wide),.ask-g .gd .ak-flags,.ask-g .ak-card-wrap>h2,.ask-g .ak-card-wrap>p,.ask-g .ak-card-wrap .btn{display:none!important}
+  .ask-g .gd>section.ak-wide:not(:has(.ak-card)){display:none!important}
+  .ask-g .gd{padding:0!important;display:block}
+  .ak-card{border:1.5pt solid #000;padding:8pt;margin:0;break-inside:avoid}
+  .ak-card-h b{font-size:15pt;color:#000}.ak-card-h span{font-size:10pt}
+  .ask-g .gd .ak-card li{font-size:10.5pt;padding:4pt 0;break-inside:avoid}.ak-ln{height:21pt}.ak-box{width:13pt;height:13pt}
+  .ask-g .gd .ak-card .ak-card-f{font-size:10pt}.ask-g .gd .ak-card .ak-card-s{font-size:8pt}
+}
+.ak-note{margin:16px 0 0;font-size:15px;line-height:1.4;max-width:none}
+.ak-card-h span+span{margin-top:6px}
+.ask-g .gd .ak-jump ol{margin:0;padding:0;list-style:none;columns:1}.ask-g .gd .ak-jump li{font-size:18px;font-weight:400;padding:6px 0;border-bottom:1px solid rgba(58,31,26,.2);max-width:none}
+@media(min-width:900px){.ask-g .gd .ak-jump ol{columns:2;column-gap:48px}.ask-g .gd .ak-jump li{break-inside:avoid}}
+/* round 3: real checkboxes on the card, 44px jump links, print */
+.ask-g .gd .ak-card li{grid-template-columns:30px minmax(0,1fr);align-items:center}
+.ak-card input[type=checkbox]{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:2px solid var(--ink);border-radius:3px;background:#fff;display:grid;place-content:center;cursor:pointer}
+.ak-card input[type=checkbox]:checked::before{content:"\2713";font:700 18px/1 var(--head);color:var(--madder)}
+.ak-card input[type=checkbox]:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.ak-card label.ak-qt{display:block;padding-block:8px;cursor:pointer}
+.ask-g .gd .ak-jump a{display:flex;align-items:center;min-height:44px}.ask-g .gd .ak-jump li{padding:0}
+.ask-g .gd a[href="#pooled-draw"]{display:inline-flex;align-items:center;min-height:44px}
+@media print{.ak-card input[type=checkbox]{width:13pt;height:13pt;border:1.2pt solid #000;-webkit-print-color-adjust:exact;print-color-adjust:exact}.ask-g .gd .ak-card .ak-card-s{font-size:9pt}}
+@media print{.ak-card label.ak-qt{padding-block:0}.ask-g .gd .ak-card li{padding:3pt 0;align-items:start}.ak-ln{height:17pt}.ak-card{padding:6pt}.ask-g .gd .ak-card li{font-size:10pt}.ak-card-h{padding-bottom:4pt;margin-bottom:2pt}.ak-card-h span{font-size:9.5pt}}
+.ak-share{margin-block:0 clamp(16px,2vw,28px);font-size:clamp(18px,1.5vw,22px);line-height:1.45;max-width:none}.ak-share .link{display:inline-flex;align-items:center;min-height:44px}
+/* visual guide (12 Dec 2026): who owns what as a toggle, flags and questions as tap cards, a live count on the card */
+#main.hl-g .gd .hl-panels>li.ak-side{margin:0;padding:18px 16px;border:0;max-width:none;font-weight:400;background:var(--paper-2)}
+#main.hl-g .gd .hl-panels>li.ak-yours{border-top:6px solid var(--indigo)}#main.hl-g .gd .hl-panels>li.ak-pool{border-top:6px dashed var(--madder)}
+.vg-on .hl-panels.ak-two{grid-template-columns:1fr!important}
+.ak-own .hl-tabs{margin-bottom:12px}
+.ak-flagcards .hl-tp{display:block}.ak-flagcards .ak-r{color:var(--madder)}.ak-flagcards .ak-r b{font-weight:600;color:var(--madder);margin:0;display:inline}
+#main.ask-g .gd .ak-g{margin:0;padding-left:12px;border-left:4px solid var(--indigo);color:var(--indigo)}#main.ask-g .gd .ak-g b{display:inline;color:var(--indigo)}.ak-g span{color:var(--ink)}
+.ak-q{counter-reset:akq}.ak-q>li{counter-increment:akq}.ak-q .hl-tt::before{content:counter(akq) '. ' / '';color:var(--madder)}
+.ask-g .gd .ak-card li.is-ticked{background:var(--pale)}
+.ak-card .hl-tickn{margin:10px 0 4px!important}
+@media print{.ask-g .hl-glance,.ask-g .ak-share,.ask-g .hl-index,.ask-g .hl-defs{display:none!important}.ak-card .hl-tickn,.ak-card .hl-ticked-done{display:none!important}}

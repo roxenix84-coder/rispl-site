@@ -1,0 +1,5 @@
+/* page 01: crore per acre (visual guide). Tap cards for the three numbers; no sum, no tool. */
+.hl-sub{margin:1.1em 0 .4em!important}.hl-sub:first-child{margin-top:0!important}
+#main.hl-g .gd .hl-sub b{display:block;font:600 17px/1.3 'Anek Latin',sans-serif;color:var(--madder)}
+.crore-g .hl-td li{padding:8px 0;border-top:1px solid rgba(58,31,26,.2)}
+#main.hl-g .gd>section>div>p.hl-sub:first-child{font-size:inherit}

@@ -1,0 +1,89 @@
+/* Polish A (12 Dec 2026). Loads last, so it settles the type, measure, spacing, figure and print rules that the page files each set for themselves.
+   Values come from the tokens at the top of style.css (and the Kannada and Hindi line-heights in indic.css). Selectors start with #main so a page file cannot out-rank them. */
+
+/* 1. headings and lead: one scale for every inner page (the home hero keeps its own) */
+#main h1{font-size:var(--fs-h1);line-height:var(--lh-d)}
+#main h2{font-size:var(--fs-h2);line-height:var(--lh-h);letter-spacing:-.005em}
+#main .gd h3:not(figure *),#main .short-ans h3{font-size:var(--fs-h3);line-height:var(--lh-tight)}
+#main .lead{font-size:var(--fs-lead);line-height:var(--lh-lead)}
+.gd-top .lead,.gv-top .lead{max-width:34em}
+
+/* 2. body text in guides and articles: one token, one measure */
+#main .gd :is(p,li):not(figure *),#main .short-ans :is(p,li):not(.hl-toc,.upd){font-size:var(--fs-long);line-height:var(--lh-body);font-weight:400}
+#main .gd li:not(figure *) b:first-child,#main .short-ans li b:first-child{font-weight:600}
+#main .gd :is(p,li):not(figure *){max-width:var(--measure)}
+#main .short-ans :is(p,li):not(.hl-toc,.upd){max-width:var(--measure-short)}
+#main .gd li:not(figure *){padding-block:12px}
+#main .gd li:not(figure *):first-child{padding-top:4px}
+#main .short-ans li{padding-block:10px;border-top-color:var(--rule)}
+#main .short-ans{padding:clamp(24px,3vw,40px) clamp(20px,3vw,40px)}
+#main .short-ans.wrap{padding-inline:var(--pad)}
+/* source lists: smaller than the body, the same everywhere */
+#main .src-list{padding-left:0;list-style:none}
+#main .gd .src-list li,#main .src-list li{font-size:var(--fs-src);line-height:var(--lh-small);font-weight:400;padding:10px 0;margin:0;max-width:var(--measure-src);border-top:0;border-bottom:1px solid var(--rule)}
+#main .src-list li:last-child{border-bottom:0}
+#main .src-list li b{font-weight:600}
+#main .src-list li span{display:block}
+/* meta lines and small text */
+#main .upd,#main .swipe-hint,#main small{font-size:var(--fs-small);line-height:var(--lh-small)}
+#main .gd a:hover{text-decoration-thickness:2px}
+
+/* 3. spacing: gaps are 24, 48 or 80 */
+#main .gd>section{padding-top:clamp(48px,5vw,80px);row-gap:var(--s4)}
+#main .gd>section[class$="-wide"]>h2+*{margin-top:var(--s4)}
+#main .short-ans{margin-bottom:clamp(24px,4vw,48px)}
+#main :is(th,td){line-height:var(--lh-table)}
+#main tbody :is(th,td){border-bottom-color:var(--rule)}
+#main .tbl,#main [class$="-tbl"]{font-variant-numeric:tabular-nums}
+
+/* 4. figure kit. Every figure carries .fig (added by the build). One title size, one caption size, one track height, one axis size, one left edge. */
+#main .fig :is(.pl-cap,.hp-title,.cp-cap,.hl-cap,.wt-cap,.ak-cap,.gl-cap,.rs-cap,.rw-title) b,#main .fig .rw-tbl caption b{font:400 var(--fs-figt)/var(--lh-h) var(--head);color:var(--madder)}
+#main .fig :is(.pl-cap,.hp-title,.cp-cap,.hl-cap,.wt-cap,.ak-cap,.gl-cap,.rs-cap,.rw-title) span{font-size:var(--fs-cap);line-height:var(--lh-small)}
+#main .fig :is(.pl-key,.hl-key,.wt-key,.cp-key,.rs-key){font-size:var(--fs-small);line-height:var(--lh-small)}
+#main .fig :is(.pl-t,.hp-t,.hl-t,.cp-t,.wt-t){height:20px}
+#main .fig :is(.pl-axis,.hp-axis,.hl-axis,.cp-axis,.wt-axis) :is(em,.hp-v){font-size:var(--fs-axis);line-height:1}
+#main .fig :is(.pl-n,.hp-n,.hl-n) small{font-size:var(--fs-small)}
+#main .fig :is(.pl-v,.hp-v,.hl-v,.cp-v,.wt-v){font-variant-numeric:tabular-nums}
+#main .fig svg text{font-size:var(--fs-axis)}
+#main .fig :is(.pl-fig,.hp-fig,.hl-fig,.cp-fig,.wt-fig,.rw-fig,.ak-fig,.rs-fig,.gl-fig) .wrap{padding-block:clamp(24px,3vw,48px)}
+#main .fig figcaption,#main .sp-cap,#main .my-cap{font-size:var(--fs-cap)!important;line-height:var(--lh-small)!important}
+/* card titles inside figures */
+#main .fig :is(.sp-fig,.pl-flow,.wt-chain,.hl-flow,.my-cards) b{font-size:var(--fs-card)}
+/* left edge: figures that carry a chart sit on the page margin; the two that were double-inset (cost plans and years) join it */
+#main .gd>section.cp-wide .fig .wrap,#main .rw-id .wrap{padding-inline:0}
+/* spike figure: healthy, yellowing and sick as dark indigo, a madder tint and a pale peach with a madder outline (still three steps in greyscale) */
+#main .sp-ok{fill:var(--indigo)}
+#main .sp-mid{fill:#c9795f}
+#main .sp-bad{fill:#f1cbb9;stroke:var(--madder)!important;stroke-width:1px}
+/* one chip size */
+#main :is(.gl-tag,.k11-tag,.rs-chip){font-size:var(--fs-chip)}
+
+/* 5. tap targets and states */
+#main li>h3>a{display:inline-flex;align-items:center;min-height:44px}
+#main .ak-qt{min-height:44px;display:flex;align-items:center}
+
+/* 6. print. Figures that carry facts print (black on white, bars keep their fill); the four big picture bands stay hidden. */
+@media print{
+  *{-webkit-text-stroke:0!important}
+  body{font-size:11pt;line-height:1.5;color:#000}
+  #main .gd :is(p,li):not(figure *),#main .short-ans :is(p,li){font-size:11pt;line-height:var(--lh-ui);max-width:none}
+  #main h1{font-size:30pt}#main h2{font-size:18pt}#main .gd h3{font-size:13pt}
+  .soils,.young,.fort,.lens{display:none!important}
+  .fig:not(.soils,.young,.fort,.lens){display:block!important;break-inside:avoid;background:none!important;color:#000!important}
+  .fig:not(.soils,.young,.fort,.lens) *{color:#000!important}
+  .fig:not(.soils,.young,.fort,.lens) li{background:none!important;border:1px solid #888}
+  .fig i,.fig svg *,.fig [class$="-k"],.fig [class^="hl-k"]{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .cp-plans svg{max-height:100mm;width:auto;max-width:100%}
+  figure,.short-ans,table,tr{break-inside:avoid}
+  h2,h3,figcaption{break-after:avoid}
+}
+/* the yearly cost drawing starts on the left edge like every other figure */
+#main .cp-years .cp-sv-d{width:min(100%,708px);margin:0}
+/* small-text floor: 14px in English, 15px in Kannada and Hindi (--fs-small is 15px in all three) */
+#main :is(.gl-w b,.rs-acc b,.rs-ty b,.rs-date b,.my-say b,.my-ev b,.rs-cs span,.my-v,.sp-n,.sp-num,.pl-str,.rw-photos figcaption .link,.hl-tbl td:last-child,.cp-tbl :is(td,th) span,.cp-rows .cp-h,.cp-axt){font-size:var(--fs-small)}
+#main .fig svg .hp-t1{font-size:16px}
+:root:not(:lang(en)) #main .fig svg .hp-t1{font-size:17px}
+/* Kannada and Hindi: running text in figures and cards takes the token line-height, so a page rule cannot tighten it */
+:root:not(:lang(en)) #main :is(.fig,.short-ans,.gd) :is(li,p,small,figcaption,dd,dt,span):not(.print,.vh,.x,[class*="-v"],[class*="-num"]){line-height:var(--lh-small)}
+:root:not(:lang(en)) #main .fig :is(b,i):not(.q b,.cp-tot){line-height:var(--lh-tight)}
+:root:not(:lang(en)) #main .gd :is(p,li):not(figure *),:root:not(:lang(en)) #main .short-ans :is(p,li){line-height:var(--lh-body)}

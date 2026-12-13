@@ -1,0 +1,45 @@
+/* page 12: sandalwood spike disease (sp-): warnings first, twig strip / spread diagram / suspect-record-report-confirm as step-throughs (kit data-steps), control table */
+.sp-warn{margin-block:0 clamp(20px,3vw,32px)}
+#main.hl-g .sp-warn h2{font:600 clamp(20px,1.8vw,24px)/1.2 var(--head);margin:0 0 10px;color:var(--madder)}
+#main.hl-g .hl-cards.sp-warns{margin:0}
+#main.hl-g .hl-cards.sp-warns>li{background:var(--paper);border:3px solid var(--madder);border-left-width:10px;padding:16px 18px}
+#main.hl-g .hl-cards.sp-warns>li b{display:block;margin:0;font:600 clamp(19px,1.8vw,23px)/1.35 'Anek Latin',system-ui,sans-serif;color:var(--ink)}
+.sp-g .gd .sp-st{margin:20px 0}.sp-g .gd .sp-st .wrap{padding:0;max-width:none}
+.sp-art{display:block;width:100%;max-width:120px;height:auto;margin:0 auto}
+.sp-art path,.sp-art ellipse,.sp-art circle{stroke:none}
+.sp-art .sp-stem{stroke:var(--ink);fill:none;stroke-linecap:round}
+.sp-ok{fill:#3d6b34}.sp-mid{fill:#a3a83a}.sp-bad{fill:#d1a62c}
+.sp-bug ellipse,.sp-bug circle{fill:var(--ink)}.sp-bug .sp-wing{fill:var(--indigo);opacity:.55}.sp-bug path:last-child{stroke:var(--ink)}
+/* the drawing always sits on paper, so it reads on the dark "you are here" step as well */
+.sp-pic{display:block;padding:8px;background:var(--paper);text-align:center;transition:opacity var(--change,.2s) var(--e,ease)}
+.hl-flow li>.sp-pic{margin:14px 16px 0}
+.hl-sbtn>.sp-pic{margin:0 0 4px}
+.sp-st[data-step] .hl-flow li:not([aria-current=step]) .sp-pic{opacity:.55}
+#main.hl-g .sp-st .hl-flow{grid-template-columns:1fr}
+.sp-st .hl-flow li>b{font-size:clamp(18px,1.6vw,22px)}
+.sp-st .hl-flow li>span{font-size:16px;line-height:1.4}
+@media(min-width:700px){#main.hl-g .sp-st3 .hl-flow{grid-template-columns:repeat(3,minmax(0,1fr))}#main.hl-g .sp-st4 .hl-flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1000px){#main.hl-g .sp-st4 .hl-flow{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.sp-cap{margin:10px 0 0;font-size:14px!important;line-height:1.4!important;max-width:none!important}
+.sp-tbl{width:100%;border-collapse:collapse;font-size:16px;line-height:1.4}.sp-tbl th,.sp-tbl td{text-align:left;vertical-align:top;padding:10px 8px;border-bottom:1px solid rgba(58,31,26,.2)}.sp-tbl thead th{border-bottom:2px solid var(--ink)}.sp-tbl tbody th{font-weight:600;min-width:8em}
+.sp-g .tbl{overflow-x:auto;margin:16px 0}
+.sp-ref{font-style:italic;font-size:.9em}.sp-g details{margin:12px 0}.sp-g summary{cursor:pointer;font-weight:600;padding:6px 0}
+/* stacked control table on phones (verdict first), disclosure arrow, short-answer size, link targets, print */
+.sp-lab{display:none}
+@media(max-width:699px){
+ .sp-g .tbl{overflow:visible}
+ .sp-tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+ .sp-g .sp-tbl,.sp-tbl tbody,.sp-tbl tr,.sp-tbl th,.sp-tbl td{display:block;width:100%;min-width:0}
+ .sp-tbl tr{padding:10px 0;border-bottom:2px solid var(--ink)}
+ .sp-tbl tbody th{min-width:0;font-size:18px;border:0;padding:4px 0}
+ .sp-tbl td{border:0;padding:4px 0}
+ .sp-lab{display:inline;font-weight:600}
+}
+.sp-g summary{display:flex;align-items:center}
+.sp-g summary::after{content:"";width:.6em;height:.6em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-left:.6em;flex:none}
+.sp-g details[open] summary::after{transform:rotate(-135deg)}
+.sp-g .hl-src summary::after{width:auto;height:auto;border:0;transform:none;margin:0}
+.sp-g .hl-src[open] summary::after{transform:none}
+.sp-g .short-ans p,.sp-g .short-ans li{font-size:clamp(18px,1.7vw,22px)}
+.sp-g .gd p>a:only-child,.sp-g .gd li>a:only-child{display:inline-block;padding-block:10px}
+@media print{.sp-g details::details-content{content-visibility:visible;height:auto}.sp-pic{opacity:1!important}}

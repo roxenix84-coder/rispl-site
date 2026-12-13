@@ -1,0 +1,10 @@
+/* Theft guide as a visual guide (rollout 12 Dec 2026). Shared classes: inner_vg.css. Prefix th-. */
+#main.hl-g .gd .th-measures{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+#main.hl-g .gd .th-measures>li{border-left-color:var(--indigo)}
+#main.hl-g .gd .th-measures>li>b{font:400 clamp(24px,2.2vw,32px)/1.15 var(--head);color:var(--madder);margin-bottom:10px}
+.th-dl{display:grid;gap:10px;margin:0}
+.th-dl>div{padding:10px 14px;background:var(--pale);border-left:4px solid var(--indigo)}
+.th-dl>div:last-child{border-left-color:var(--madder)}
+.th-dl dt{font-size:15px;font-weight:600;color:var(--indigo);margin-bottom:2px}.th-dl>div:last-child dt{color:var(--madder)}
+.th-dl dd{margin:0;font-size:16px;line-height:1.5}
+.hl-g .gd .hl-wide .hl-tickset{max-width:44em}

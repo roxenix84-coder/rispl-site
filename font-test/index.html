@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Three font pairs | RISPL</title>
+<link rel="stylesheet" href="fonts/fonts.css">
+<style>
+@font-face{font-family:Saudagar;src:url(../shared/fonts/saudagar.woff2)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font:400 17px/1.4 'Anek Latin','Anek Kannada','Anek Devanagari',sans-serif;color:#24211f;background:#eceae8;display:flex;flex-direction:column}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;padding:10px 20px;background:#fff;border-bottom:1px solid #cfcac6}
+h1{font-size:20px;font-weight:600}
+fieldset{border:0;padding:0;display:flex;gap:4px}
+legend{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+button{font:inherit;font-weight:600;color:inherit;min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:4px;background:none;cursor:pointer}
+button:hover{background:#eceae8}
+button[aria-pressed=true]{background:#24211f;color:#fff}
+:focus-visible{outline:3px solid #0b57d0;outline-offset:2px}
+.three{flex:1;min-height:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:12px}
+.one{display:flex;flex-direction:column;min-width:0;min-height:0;background:#fff;border:1px solid #cfcac6}
+.cap{padding:12px 16px;display:grid;grid-template-columns:1fr auto;gap:0 12px;align-items:baseline}
+.cap h2{font-size:18px;font-weight:600}
+.cap p{grid-column:1/-1;font-size:16px;color:#55504c;min-height:2.8em}
+.cap a{color:inherit;font-weight:600;min-height:24px;text-underline-offset:4px}
+.view{flex:1;min-height:0;position:relative;overflow:hidden;background:#d9d5d2}
+iframe{position:absolute;top:0;left:50%;border:0;background:#fff;transform-origin:0 0}
+.three.is-laptop{grid-template-columns:1fr;grid-auto-rows:max-content;overflow-y:auto}
+.is-laptop .view{flex:none;height:calc((100vw - 44px)*.56)}
+.is-laptop .cap p{min-height:0}
+@media (max-width:900px){.three.is-laptop{flex-direction:column;height:auto}.three.is-laptop .one{min-height:0;flex:none}html,body{height:auto}.three{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;height:78vh}.one{flex:0 0 86vw;scroll-snap-align:center;min-height:640px}.bar{gap:4px 16px}}
+</style></head>
+<body>
+<div class="bar">
+  <h1>Three font pairs</h1>
+  <fieldset data-set="lang"><legend>Language</legend><button value="en" aria-pressed="true">English</button><button value="kn" lang="kn" aria-pressed="false">ಕನ್ನಡ</button><button value="hi" lang="hi" aria-pressed="false">हिन्दी</button></fieldset>
+  <fieldset data-set="go"><legend>Show</legend><button value=".hero">First screen</button><button value=".ppl-grid li:nth-child(3)">Rajan sir</button><button value="#plans">Prices</button><button value="#reviews">Reviews</button><button value="#talk">Form</button></fieldset>
+  <fieldset data-set="view"><legend>Screen</legend><button value="phone" aria-pressed="true">Phone</button><button value="laptop" aria-pressed="false">Laptop</button></fieldset>
+</div>
+<main class="three">
+  <section class="one" data-pair="a"><div class="cap"><h2>A. Saudagar + Anek</h2><a target="_blank">Open full page</a><p>Finest and most like the logo. English only, so Kannada and Hindi headings use Anek. Needs a web licence.</p></div><div class="view"><iframe title="Pair A"></iframe></div></section>
+  <section class="one" data-pair="b"><div class="cap"><h2>B. Tiro + Anek</h2><a target="_blank">Open full page</a><p>Like a well-made book. Drawn for all three languages. Free.</p></div><div class="view"><iframe title="Pair B"></iframe></div></section>
+  <section class="one" data-pair="c"><div class="cap"><h2>C. Anek + Noto Sans</h2><a target="_blank">Open full page</a><p>Wide and strong, like a painted sign. Easiest to read. All three languages. Free.</p></div><div class="view"><iframe title="Pair C"></iframe></div></section>
+</main>
+<script>
+(() => {
+  'use strict';
+  const $$ = (s) => [...document.querySelectorAll(s)];
+  const now = { lang: 'en', view: 'phone' };
+  const ones = $$('.one').map((el) => ({ el, frame: el.querySelector('iframe'), box: el.querySelector('.view'), link: el.querySelector('a'), pair: el.dataset.pair }));
+  const SIZES = { phone: 390, laptop: 1440 };
+  const fit = () => ones.forEach(({ frame, box }) => {
+    const w = SIZES[now.view];
+    const k = Math.min(now.view === 'phone' ? 1 : 9, box.clientWidth / w);
+    Object.assign(frame.style, { width: `${w}px`, height: `${box.clientHeight / k}px`, transform: `scale(${k}) translateX(-50%)` });
+  });
+  const load = () => ones.forEach(({ frame, link, pair }) => {
+    const to = `${now.lang}.html?pair=${pair}`;
+    link.href = to;
+    if (frame.getAttribute('src') !== to) frame.src = to;
+  });
+  const press = (set, value) => {
+    $$(`[data-set=${set}] button`).forEach((b) => b.setAttribute('aria-pressed', String(b.value === value)));
+    now[set] = value;
+    document.querySelector('.three').classList.toggle('is-laptop', now.view === 'laptop');
+    load();
+    fit();
+  };
+  $$('[data-set=lang] button,[data-set=view] button').forEach((b) => b.addEventListener('click', () => press(b.closest('fieldset').dataset.set, b.value)));
+  let jumped = 0;
+  $$('[data-set=go] button').forEach((b) => b.addEventListener('click', () => {
+    jumped = Date.now();
+    ones.forEach(({ frame }) => frame.contentWindow.postMessage({ go: b.value }, '*'));
+  }));
+  let lead = null;
+  let rest = 0;
+  addEventListener('message', ({ source, data }) => {
+    if (!ones.some(({ frame }) => frame.contentWindow === source)) return;
+    if (data.lang) { press('lang', data.lang); return; }
+    if (data.i === undefined || Date.now() - jumped < 900 || (lead && lead !== source)) return;
+    lead = source;
+    clearTimeout(rest);
+    rest = setTimeout(() => { lead = null; }, 250);
+    ones.forEach(({ frame }) => { if (frame.contentWindow !== source) frame.contentWindow.postMessage(data, '*'); });
+  });
+  addEventListener('resize', fit);
+  load();
+  fit();
+})();
+</script>
+</body></html>

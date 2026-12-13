@@ -1,0 +1,37 @@
+/* Three font pairs. One name per pair covers English, Kannada and Hindi. */
+html[data-fonts=a]{--head:'Saudagar','Anek Kannada','Anek Devanagari',Georgia,serif;--read:'Anek Latin','Anek Kannada','Anek Devanagari',system-ui,sans-serif}
+html[data-fonts=b]{--head:'Tiro Kannada','Tiro Devanagari Hindi',Georgia,serif;--read:'Anek Latin','Anek Kannada','Anek Devanagari',system-ui,sans-serif}
+html[data-fonts=c]{--head:'Anek Latin','Anek Kannada','Anek Devanagari',system-ui,sans-serif;--read:'Noto Sans','Noto Sans Kannada','Noto Sans Devanagari',system-ui,sans-serif}
+html[lang=hi][data-fonts=b]{--head:'Tiro Devanagari Hindi',Georgia,serif}
+html[data-fonts] body{font-family:var(--read)}
+/* A: Saudagar is a fine, light letter, so Kannada and Hindi headings are set light to match */
+html[data-fonts=a]:not(:lang(en)) :is(h1,h2,.sv-plant h3,.quote p,.rev li:first-child blockquote p){font-weight:300;-webkit-text-stroke:0}
+/* B: a book letter, drawn for each script */
+html[data-fonts=b] :is(h1,h2,.sv-plant h3,.quote p,.rev li:first-child blockquote p){-webkit-text-stroke:0}
+html[data-fonts=b]:lang(en) :is(h1,h2){letter-spacing:-.02em}
+/* C: wide and strong, like painted signs */
+html[data-fonts=c] :is(h1,h2,.sv-plant h3,.quote p,.rev li:first-child blockquote p){font-weight:700;font-stretch:112%;-webkit-text-stroke:0;letter-spacing:-.025em}
+html[data-fonts=c] h1{font-size:clamp(36px,4.5vw,76px)}
+html[data-fonts=c] h2{font-size:clamp(32px,4.1vw,68px)}
+/* Kannada and Hindi letters reach higher and lower than English, and words run longer */
+html:not([lang=en]) body{line-height:1.6}
+html:not([lang=en]) :is(h1,h2,h3,.quote p,blockquote p){line-height:1.28;letter-spacing:0!important;text-wrap:balance}
+html[lang=kn] h1{font-size:clamp(34px,4.3vw,72px)}html[lang=kn] h2{font-size:clamp(30px,3.7vw,60px)}
+html[lang=hi] h1{font-size:clamp(38px,4.9vw,82px)}html[lang=hi] h2{font-size:clamp(34px,4.2vw,70px)}
+html[lang=kn][data-fonts=c] h1{font-size:clamp(31px,3.6vw,62px)}html[lang=kn][data-fonts=c] h2{font-size:clamp(28px,3.2vw,54px)}
+html[lang=hi][data-fonts=c] h1{font-size:clamp(34px,4.2vw,70px)}html[lang=hi][data-fonts=c] h2{font-size:clamp(30px,3.6vw,60px)}
+html:not([lang=en]) .rev li:first-child blockquote p,html:not([lang=en]) .quote p{font-size:clamp(30px,3.6vw,60px)}
+html:not([lang=en]) .sv-plant h3{font-size:clamp(30px,3.2vw,52px)}
+html:not([lang=en]) .nav{font-size:16px}html:not([lang=en]) .btn,html:not([lang=en]) .nav button,html:not([lang=en]) .nav a{line-height:1.4}
+@media (min-width:801px){html:not([lang=en]) .hero h1{max-width:40vw}}
+/* the switch */
+.langs{display:flex;margin-left:auto;font-size:16px;font-weight:600}
+.langs a{display:flex;align-items:center;min-height:44px;padding:0 9px;text-decoration:none;font-family:'Anek Latin','Anek Kannada','Anek Devanagari',sans-serif}
+.langs [aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+.langs a:hover{text-decoration:underline;text-underline-offset:6px}
+@media (min-width:1001px){.site-header nav{order:1}.langs{order:2;margin-left:0}.site-header .btn-head{order:3}.site-header{gap:20px}}
+@media (min-width:1001px) and (max-width:1400px){.site-header .btn-head{display:none!important}}
+@media (max-width:1000px){.js .menu-btn{margin-left:0}}
+@media (max-width:420px){.langs{font-size:15px}.langs a{padding:0 6px}}
+@media (min-width:801px) and (max-width:1200px){html[lang=kn] .talk h2{font-size:2.6vw}}
+@media (max-width:360px){html[data-fonts=c] .cloth dd{font-size:52px}}

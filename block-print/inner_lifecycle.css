@@ -1,0 +1,44 @@
+/* Sandalwood basics and Seed to heartwood as visual guides (lc-): the picture strip, the step-through, the dark stage that follows the wood from edge to heart */
+.lc-g .gd>section.hl-wide{display:block}
+.lc .wrap{padding-block:0}
+.lc-stage{display:flex;align-items:center;justify-content:center;min-height:clamp(180px,26vw,300px);padding:clamp(16px,3vw,32px);background:var(--paper-2);color:var(--madder);margin:0 0 14px}
+.lc-big{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:clamp(12px,2vw,28px);align-items:flex-end;justify-content:center}
+.lc-big li{display:block}
+.lc-big .print{display:block;height:clamp(72px,10vw,120px);width:auto;color:inherit}
+.lc-big .cut{display:block;width:clamp(72px,10vw,120px);height:auto;-webkit-mask:none!important;mask:none!important}.lc-big .cut svg{display:block;width:100%}.lc .cut .sap{fill:#f3dfd2;stroke:#450d13}.lc .cut .heart{fill:#7f1a22}
+.lc-dark .lc-stage{background:#f3dfd2}
+.lc-track{list-style:none;margin:0 0 6px;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:4px}
+.lc-track i{display:block;height:8px;background:rgba(52,16,15,.18);transition:background-color var(--change) var(--e)}
+.lc-flow{margin-top:12px!important}
+@media(min-width:900px){.lc-flow{grid-template-columns:repeat(var(--n),minmax(0,1fr))}}
+@media(min-width:900px){.lc-g .lc-flow{gap:10px}}
+.lc-flow li>b{font-size:19px;padding-right:44px}
+.lc-we{font-weight:600;color:var(--indigo)}
+.lc-flow li[aria-current=step] .lc-we{color:var(--sapw)}
+.lc-more{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+.lc-more li{margin:0}
+.lc-more .link{display:inline-flex;align-items:center;min-height:44px}
+.lc-photo{margin:20px 0 0}.lc-photo img{display:block;width:100%;max-width:none;height:auto;aspect-ratio:16/9;object-fit:cover}
+.lc-before.hl-pts>li a{display:flex;align-items:center;min-height:44px;font-weight:600;color:var(--indigo)}
+/* with script only the current stage's picture and link show; the strip of every picture and every link is the no-script form */
+.lc[data-step] .lc-big li,.lc[data-step] .lc-more li{display:none}
+.lc[data-step] .lc-big .print{height:clamp(140px,22vw,230px)}.lc[data-step] .lc-big .cut{width:clamp(140px,22vw,230px)}
+.lc[data-step="1"] .lc-big li:nth-child(1),.lc[data-step="1"] .lc-more li[data-for="1"]{display:block}
+.lc-dark[data-step="1"] .lc-stage{background:#f3dfd2;color:#7f1a22}.lc[data-step="1"] .lc-track li:nth-child(-n+1) i{background:var(--madder)}
+.lc[data-step="2"] .lc-big li:nth-child(2),.lc[data-step="2"] .lc-more li[data-for="2"]{display:block}
+.lc-dark[data-step="2"] .lc-stage{background:#efd2c0;color:#7f1a22}.lc[data-step="2"] .lc-track li:nth-child(-n+2) i{background:var(--madder)}
+.lc[data-step="3"] .lc-big li:nth-child(3),.lc[data-step="3"] .lc-more li[data-for="3"]{display:block}
+.lc-dark[data-step="3"] .lc-stage{background:#e7bfa8;color:#7f1a22}.lc[data-step="3"] .lc-track li:nth-child(-n+3) i{background:var(--madder)}
+.lc[data-step="4"] .lc-big li:nth-child(4),.lc[data-step="4"] .lc-more li[data-for="4"]{display:block}
+.lc-dark[data-step="4"] .lc-stage{background:#dba78b;color:#7f1a22}.lc[data-step="4"] .lc-track li:nth-child(-n+4) i{background:var(--madder)}
+.lc[data-step="5"] .lc-big li:nth-child(5),.lc[data-step="5"] .lc-more li[data-for="5"]{display:block}
+.lc-dark[data-step="5"] .lc-stage{background:#9c3b38;color:#f3dfd2}.lc[data-step="5"] .lc-track li:nth-child(-n+5) i{background:var(--madder)}
+.lc[data-step="6"] .lc-big li:nth-child(6),.lc[data-step="6"] .lc-more li[data-for="6"]{display:block}
+.lc-dark[data-step="6"] .lc-stage{background:#7f1a22;color:#efd2c0}.lc[data-step="6"] .lc-track li:nth-child(-n+6) i{background:var(--madder)}
+.lc[data-step="7"] .lc-big li:nth-child(7),.lc[data-step="7"] .lc-more li[data-for="7"]{display:block}
+.lc-dark[data-step="7"] .lc-stage{background:#450d13;color:#e2b39d}.lc[data-step="7"] .lc-track li:nth-child(-n+7) i{background:var(--madder)}
+.lc-dark .lc-stage{transition:background-color var(--change) var(--e)}
+@media(prefers-reduced-motion:reduce){.lc-dark .lc-stage{transition:none}}
+@media print{.lc-stage{background:none!important;color:#000!important}.lc-big li,.lc-more li{display:block!important}.lc-track{display:none}.lc[data-step] .lc-big .print{height:80px}}
+.lc .hl-flow.lc-flow{grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));align-items:stretch}
+.lc-flow li>.hl-sbtn{height:100%;align-content:start}

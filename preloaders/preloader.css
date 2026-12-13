@@ -1,0 +1,11 @@
+/* Preloader. html.pl = about to play or playing; html.pl-on = the animation is covering the screen; html.pl-land = the logo has landed on the hero picture. */
+.pl:not(.pl-on)::before{content:'';position:fixed;inset:0;z-index:9997;background:var(--pl-start)}
+.pl-canvas{position:fixed;inset:0;z-index:9998;width:100%;height:100%;animation:pl-in .25s}
+.pl-skip{position:fixed;z-index:9999;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));min-width:72px;min-height:44px;padding:0 20px;border:0;border-radius:4px;background:#34100fd9;color:#fbeee5;font:600 16px/1 'Anek Latin','Anek Fallback',system-ui,sans-serif;cursor:pointer}
+.pl-skip:hover{background:#34100f}
+.pl-skip:focus-visible{outline:3px solid #fbeee5;outline-offset:2px;box-shadow:0 0 0 6px #34100f}
+.pl .block,.pl .emblem{animation-play-state:paused!important}
+.pl .block{visibility:hidden}
+.js.pl-land .emblem{animation:none}
+.js.pl-land .block{animation:pl-in .6s}
+@keyframes pl-in{from{opacity:0}}

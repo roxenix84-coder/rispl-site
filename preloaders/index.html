@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Preloaders</title>
+<style>
+@font-face{font-family:'Anek Latin';src:url(../shared/fonts/anek-latin-400-700-latin.woff2);font-weight:400 700}
+:root{--bar:88px}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f6e6db;font:400 16px/1.4 'Anek Latin',system-ui,sans-serif;color:#fbeee5}
+iframe{position:fixed;inset:0;width:100%;height:calc(100% - var(--bar));border:0}
+footer{position:fixed;inset:auto 0 0;height:var(--bar);background:#1c0908;display:flex;align-items:center;gap:32px;padding:0 24px}
+#list{display:flex;gap:4px;flex:none}
+button{font:inherit;color:inherit;background:none;border:0;min-width:44px;height:44px;border-radius:4px;cursor:pointer}
+button:hover{background:#ffffff1a}button:focus-visible{outline:2px solid #fbeee5;outline-offset:2px}[aria-current=true]{background:#fbeee5!important;color:#34100f;font-weight:600}
+.t{flex:1;min-width:0;max-width:76ch}.t b{font-weight:600;font-size:18px}.t p{margin:0;color:#e3c6b7}
+#again{border:1px solid #fbeee566;padding:0 20px;flex:none;margin-left:auto}
+@media(max-width:1180px){:root{--bar:184px}footer{flex-wrap:wrap;gap:4px 12px;padding:8px 16px;align-content:center}#list{overflow-x:auto;width:100%;order:2}.t{flex:1 1 70%}.t p{font-size:14px}.t b{font-size:16px}#again{padding:0 14px}}
+</style></head><body>
+<iframe title="Homepage" src="about:blank"></iframe>
+<footer><div id="list" role="group" aria-label="Choose a preloader"></div><div class="t" aria-live="polite"><b id="name"></b><p id="say"></p></div><button id="again" type="button">Replay</button></footer>
+<script src="list.js"></script><script>
+(() => {
+  'use strict';
+  const $ = (q) => document.querySelector(q);
+  const all = window.PRELOADERS;
+  let n = Math.min(all.length, Math.max(1, Number(new URLSearchParams(location.search).get('n')) || 1));
+  const choose = (i) => {
+    n = ((i - 1 + all.length) % all.length) + 1;
+    const one = all[n - 1];
+    document.querySelectorAll('[data-n]').forEach((b) => b.setAttribute('aria-current', String(Number(b.dataset.n) === n)));
+    $('#name').textContent = `${n}. ${one.name}`;
+    $('#say').textContent = one.say;
+    document.title = `${n}. ${one.name}`;
+    $('iframe').src = `pages/${one.slug}.html?preloader=${Date.now()}`;
+  };
+  $('#list').innerHTML = all.map((c, i) => `<button type="button" data-n="${i + 1}" aria-label="${i + 1}. ${c.name}">${i + 1}</button>`).join('');
+  $('#list').addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) choose(Number(b.dataset.n)); });
+  $('#again').addEventListener('click', () => choose(n));
+  addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') choose(n + 1); if (e.key === 'ArrowLeft') choose(n - 1); });
+  choose(n);
+})();
+</script>
+</body></html>
