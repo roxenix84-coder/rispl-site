@@ -85,9 +85,9 @@ def state(i, s):
 </main>'''
 
 
-PAGES = [{'path': '/sandalwood-farming/', 'name': HUB[0], 'title': 'Sandalwood Farming Rules by State | RISPL', 'desc': 'See whether you can grow, cut and sell sandalwood in your State.', 'main': hub, 'crumbs': []}]
+PAGES = [{'path': '/sandalwood-farming/', 'name': HUB[0], 'title': 'Sandalwood Farming Rules by State | RISPL', 'desc': 'See whether you can grow, cut, move and sell sandalwood in your State, and who to ask first.', 'main': hub, 'crumbs': []}]
 PAGES += [{'path': f'/sandalwood-farming/{s["slug"]}/', 'name': s['name'], 'title': f'Sandalwood Farming in {s["name"]}: Rules and Guide | RISPL',
-           'desc': f'Can you grow sandalwood in {s["name"]}? See the rules on planting, cutting and selling.', 'main': state(i, s), 'crumbs': [HUB]} for i, s in enumerate(STATES)]
+           'desc': f'Can you grow sandalwood in {s["name"]}? See the rules on planting, cutting, moving and selling, and who to ask first.', 'main': state(i, s), 'crumbs': [HUB]} for i, s in enumerate(STATES)]
 PAGES = [upgrade_karnataka(pg) if pg['path'] == '/sandalwood-farming/karnataka/' else pg for pg in PAGES]
 _BY_PATH = {f'/sandalwood-farming/{s["slug"]}/': s for s in STATES}
 PAGES = [upgrade_state(pg, _BY_PATH[pg['path']], WORD, steps_of(_BY_PATH[pg['path']]), CHECKED) if pg['path'] in _BY_PATH and _BY_PATH[pg['path']]['slug'] != 'karnataka'
