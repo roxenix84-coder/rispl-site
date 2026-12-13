@@ -32,7 +32,7 @@ STATES = [
     dict(name='Telangana', slug='telangana', short='We found rules on holding sandalwood in Telangana: you need a licence for more than 10 kg. We couldn’t find the rules on planting, cutting or selling, so get legal advice first.',
          grow=MAYBE, rules=[LOST, LOST, KEEP, LOST], keep=True),
     dict(name='Gujarat', slug='gujarat', short='Sandalwood is a reserved tree in Gujarat. Cutting it needs forest department permission, and moving it needs a pass. We couldn’t find rules on planting or selling, so get legal advice first.',
-         grow=MAYBE, rules=[LOST, PERMIT, PASS, LOST], checked='We haven’t yet checked these against the official rules.'),
+         grow=MAYBE, rules=[LOST, PERMIT, PASS, LOST]),
 ]
 
 
