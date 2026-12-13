@@ -91,9 +91,10 @@
 #main.hl-g .sv-steps .hl-sbtn>b{font:400 clamp(22px,2vw,28px)/1.15 var(--head);color:var(--indigo);padding:0 36px 0 0}
 #main.hl-g .sv-steps .hl-sbtn>span{padding:0}
 #main.hl-g .sv-steps .hl-flow>li::before{content:counter(hl);position:absolute;top:10px;right:14px;font:400 26px/1 var(--head);color:var(--madder)}
-#main.hl-g .sv-steps[data-step] .hl-flow>li:not([aria-current=step]){opacity:.62}
 #main.hl-g .sv-steps .hl-flow>li[aria-current=step]{background:var(--ink);color:var(--paper)}
 #main.hl-g .sv-steps .hl-flow>li[aria-current=step]>b,#main.hl-g .sv-steps .hl-flow>li[aria-current=step] .hl-sbtn>b{color:var(--paper)}
 #main.hl-g .sv-steps .hl-flow>li[aria-current=step]::before{color:var(--sapw)}
 #main.hl-g .sv-steps .hl-ctl{flex-wrap:wrap;margin:0 0 4px}
 @media print{#main.hl-g .sv-steps .hl-flow>li{opacity:1!important;background:none!important;color:inherit!important}}
+.sv-rules .ours{margin-top:24px}
+.st-top .short-ans.sv-lead{margin:0;padding:0;background:none;border:0}

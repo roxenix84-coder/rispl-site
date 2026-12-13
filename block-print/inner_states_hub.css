@@ -45,3 +45,4 @@
 #main.hl-g .sh-pts>li{font-size:clamp(18px,1.6vw,22px)}
 .sh-true .ours{max-width:40em;margin-top:20px}
 @media print{.sh-bar i{clip-path:none!important}}
+.sh-head,.sh-true,.sh-end{scroll-margin-top:140px}

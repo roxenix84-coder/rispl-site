@@ -52,5 +52,7 @@ def upgrade_state(page, s, word, steps, checked):
     body = (f'<section class="sv-rules wrap" aria-labelledby="rules-h"><h2 id="rules-h">What are the rules?</h2>{_path(steps, rules)}'
             f'<p class="ours">{s.get("checked", checked)} This is our own reading of the rules, so please check with a lawyer before you act on it.</p></section>')
     main = _swap(page['main'], r'<section class="rules"', _glance(steps, rules, word) + body)
-    main = main.replace('</main>', _defs(lead[1]) + '</main>', 1)
+    defs = _defs(lead[1])
+    if defs:  # the kit looks for glossary words inside .short-ans; the wrapper is reset to plain in CSS (.sv-lead)
+        main = main.replace(lead[0], f'<div class="short-ans sv-lead">{lead[0]}</div>', 1).replace('</main>', defs + '</main>', 1)
     return {**page, 'main': main.replace('<main id="main" class="state">', '<main id="main" class="state hl-g">', 1)}

@@ -21,6 +21,7 @@ LANGS_CHECKED = set() # 'kn' and 'hi' once a native reader has corrected every l
 # -----------------------------------
 
 # Each design's opening animation: paste, smoke, oil, first-light, cloth, screen, air, kolam, names, inlay. '' = none.
+SITE_PRELOADER = False  # the owner removed the opening animation from the Block Print site (13 Dec 2026); True brings it back
 PRELOADERS = {'block-print': 'paste', 'terracotta': 'first-light', 'bare-land': 'kolam', 'treetops': 'air'}
 EXTRA_CSS = {'block-print': ['block-print/ink.css']}
 
@@ -270,7 +271,7 @@ def site_styles(files):
         shared = re.sub(rf"url\('?{re.escape(f)}'?\)", f'url({fonts[f]})', shared)
     name = f'assets/site.{fingerprint((shared + inner).encode())}.css'
     files[name] = (shared + inner).encode()
-    home = re.sub(r'url\(([\w.-]+\.woff2)\)', r'url(assets/\1)', shared + squeeze_css(preloaders.css(PRELOADERS['block-print'])))
+    home = re.sub(r'url\(([\w.-]+\.woff2)\)', r'url(assets/\1)', shared + (squeeze_css(preloaders.css(PRELOADERS['block-print'])) if SITE_PRELOADER else ''))
     return name, home, fonts
 
 
@@ -287,8 +288,8 @@ def build_site():
     vg_name = add(f'assets/visual-guide.{fingerprint(vg)}.js', vg)
     lu = (ROOT / 'shared/learn-ui.js').read_bytes()  # the second Learn kit (filters, tap-by-part, folding cards, video): only pages whose <main> has class hl-u
     lu_name = add(f'assets/learn-ui.{fingerprint(lu)}.js', lu)
-    pl = preloaders.script(PRELOADERS['block-print']).encode()
-    pl_name = add(f'assets/preloader.{fingerprint(pl)}.js', pl)
+    pl = preloaders.script(PRELOADERS['block-print']).encode() if SITE_PRELOADER else b''
+    pl_name = add(f'assets/preloader.{fingerprint(pl)}.js', pl) if SITE_PRELOADER else ''
     pages = site.all_pages()
     built = {p['path'] for p in pages}
     if not LIVE:
@@ -327,7 +328,8 @@ def build_site():
 
             if p['path'] == '/':
                 page = page.replace('<!--styles-->', f'<style>{home_css.replace("url(assets/", f"url({up}assets/")}</style>')
-                page = preloaders.add_to_page(page, f'{up}{pl_name}', 'block-print', LIVE)
+                if SITE_PRELOADER:
+                    page = preloaders.add_to_page(page, f'{up}{pl_name}', 'block-print', LIVE)
             else:
                 page = page.replace('<!--styles-->', f'<link rel="stylesheet" href="{up}{css_name}">')
             page = page.replace('<!--about-->', f'<script type="application/ld+json">{about(logo)}</script>')
