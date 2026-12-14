@@ -1,0 +1,113 @@
+/* Chhaap: guides group (14 visual guides under learn/guides/). Own classes use the gd- prefix. Loaded after theme-chhaap.css.
+   The guide body keeps its production markup and hooks (hl-*, fig, data-*); this file only re-dresses it. */
+
+/* ---------- guide top ---------- */
+.gd-ctop{padding-bottom:clamp(28px,3.4vw,52px)}
+.gd-ctop h1{max-width:18ch;text-wrap:balance}
+.gd-ctop .lead{max-width:32em}
+.gd-ctop .c-acts .btn{min-width:min(100%,260px)}
+.gd-pic{rotate:1.2deg;width:min(100%,520px);aspect-ratio:4/3;justify-self:center;background:var(--pale);padding:12px;border:2px solid var(--ink);box-shadow:10px 10px 0 var(--terra)}
+.gd-pic img{position:static;inset:auto;width:100%;height:100%;object-fit:cover;border:2px solid var(--ink)}
+.gd-print{justify-self:center;width:min(70%,340px)}
+
+/* ---------- band rhythm: alternating cloth fields with stitched edges ----------
+   Sections keep their production parents (the old rules count on ".gd > section"), so a field is painted
+   with a full-bleed shadow and a clip, and the stitch is a dashed pseudo line drawn across it. */
+#main.gd-g :is(.hl-glance,.short-ans,.gd>section,.gd-band){position:relative;isolation:isolate}
+#main.gd-g .gd>section{padding-bottom:clamp(36px,4.4vw,68px);border-top:0}
+#main.gd-g .gd>section::before{content:"";position:absolute;z-index:-1;left:-100vmax;right:-100vmax;top:0;bottom:0;background:var(--gd-bg,transparent);border-top:2px solid var(--ink)}
+#main.gd-g .gd>section::after{content:"";position:absolute;z-index:-1;left:-100vmax;right:-100vmax;top:9px;border-top:2px dashed var(--terra);pointer-events:none}
+#main.gd-g .gd>section:nth-child(odd){--gd-bg:var(--paper-2);--gd-card:var(--pale)}
+#main.gd-g .gd>section:nth-child(even){--gd-bg:var(--paper);--gd-card:var(--paper-2)}
+#main.gd-g .gd{overflow-x:clip}
+#main.gd-g .gd>section#sources{--gd-bg:var(--paper-2)}
+#main.gd-g{overflow-x:clip}
+
+/* section numeral: a stamped disc in the second face instead of the small old label */
+#main.gd-g .gd>section>h2{align-self:start;display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;color:var(--ink)}
+#main.gd-g .gd>section>h2::before{display:inline-grid;place-items:center;flex:none;width:clamp(48px,4.6vw,64px);height:clamp(48px,4.6vw,64px);margin:0;border:2px solid var(--ink);border-radius:50%;background:var(--madder);color:var(--pale);box-shadow:3px 3px 0 var(--terra);font:400 clamp(20px,1.9vw,26px)/1 var(--font-2);letter-spacing:0;-webkit-text-stroke:0}
+#main.gd-g .gd>section#sources>h2::before,#main.gd-g .gd>section[id="left-out"]>h2::before,#main.gd-g .gd>section#leaves-out>h2::before{background:var(--indigo)}
+
+/* inner cards take the paler tone so they stay visible on the darker field */
+#main.gd-g .gd>section :is(.hl-ticks>li,.hl-taps>li,.hl-pqs>li,.hl-flow>li,.wt-path>li,.hl-panels>li,.hl-rown,.hl-warn,.so-cards>li,.th-measures>li,.hl-pts>li,.hl-cards>li){background:var(--gd-card,var(--pale))}
+
+/* figures and charts sit on pale mats with an ink edge */
+#main.gd-g .fig.dw:not(.lens):not(.young),#main.gd-g figure.hl-fig,#main.gd-g .gd .fig:not(.lens){background:var(--pale);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--terra);padding:clamp(14px,2vw,28px)}
+#main.gd-g .gd .hl-photo{border:2px solid var(--ink);box-shadow:7px 7px 0 var(--terra);padding:10px;background:var(--pale)}
+#main.gd-g .fig.dw .wrap,#main.gd-g figure .wrap{padding-inline:0}
+
+/* ---------- at a glance: printed cards ---------- */
+#main.gd-g .hl-glance{padding-block:clamp(30px,3.6vw,54px)}
+#main.gd-g .hl-glance::before{content:"";position:absolute;z-index:-1;inset-block:0;left:-100vmax;right:-100vmax;background:var(--paper-2);border-bottom:2px solid var(--ink)}
+#main.gd-g .hl-gbox{background:var(--pale);border:2px solid var(--ink)!important;border-top:10px solid var(--madder)!important;box-shadow:8px 8px 0 var(--terra)}
+#main.gd-g .hl-stats>li{background:var(--paper);border:2px solid var(--ink)}
+#main.gd-g .hl-stats>li:nth-child(2){box-shadow:6px 6px 0 var(--madder)}
+#main.gd-g .hl-stats>li:nth-child(3){box-shadow:6px 6px 0 var(--indigo)}
+
+/* short answer: a pale pamphlet plate */
+#main.gd-g .short-ans{padding-block:clamp(34px,4vw,60px)}
+#main.gd-g .short-ans.wrap{background:none!important;border:0!important;box-shadow:none}
+
+/* ---------- warnings and notes: dashed note cards ---------- */
+#main.gd-g :is(.note,.hl-note,.hl-warn,.hl-evid,.upd,.safe,.sp-warn,.cp-note,.ak-note,.pick-note){border-style:dashed;border-left-style:solid}
+
+/* ---------- in-page index: kept as a usable bar, in cloth ---------- */
+#main.gd-g .hl-index{background:var(--pale);border-block:2px solid var(--ink)}
+#main.gd-g .hl-index a{color:var(--ink)}
+#main.gd-g .hl-index a:hover{background:var(--paper-2)}
+
+/* ---------- sources: neat ---------- */
+#main.gd-g .hl-src summary{min-height:56px;padding-inline:18px}
+#main.gd-g .src-list li{border-bottom:2px dotted rgba(52,16,15,.35)}
+
+/* ---------- next-step band ---------- */
+.gd-cta{background:var(--madder)}
+
+@media (max-width:640px){
+  .gd-pic{rotate:.8deg;padding:8px;box-shadow:6px 6px 0 var(--terra)}
+  #main.gd-g .fig.dw:not(.lens):not(.young),#main.gd-g figure.hl-fig{padding:12px}
+}
+
+/* money guides: the numbers get no extra emphasis, only the plain card treatment */
+.gd-money .hl-stats b,.gd-money .hl-stats-long b{font-size:clamp(24px,2.2vw,32px)!important}
+
+/* talk heading: the round stamp and "Ready to talk?" side by side (the shared rule let the stamp overlap the first word) */
+#main.gd-g .c-talk h2{display:flex;align-items:center;gap:16px;max-width:none}
+#main.gd-g .c-talk h2 .c-stamp{flex:none;margin:0}
+
+/* spike disease: the warning at the top is a dashed alert plate */
+#main.gd-g .sp-warn.wrap{margin-block:clamp(24px,3vw,40px) 0;padding:clamp(18px,2.4vw,30px);background:var(--pale);border:3px dashed var(--madder);border-left:3px dashed var(--madder);box-shadow:6px 6px 0 var(--ink)}
+
+/* breadcrumb links: 44 px wide as well as tall */
+.gd-ctop .c-trail a{min-width:44px;justify-content:center}
+
+/* phone tables that stack into cards: the header row stays for screen readers, its cells are visually hidden one by one */
+@media (max-width:699px){
+  .hp-tbl thead th,.sp-tbl thead th{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+}
+
+/* printable question card: 44 px tick boxes on screen (print keeps the old sizes) */
+@media screen{
+  #main.gd-g .ak-card li{grid-template-columns:44px minmax(0,1fr)}
+  #main.gd-g .ak-card li>input[type=checkbox]{appearance:none;-webkit-appearance:none;width:44px;height:44px;margin:0;border:0;border-radius:0;background:linear-gradient(var(--pale),var(--pale)) center/22px 22px no-repeat,linear-gradient(var(--ink),var(--ink)) center/28px 28px no-repeat;cursor:pointer}
+  #main.gd-g .ak-card li>input[type=checkbox]:checked{background:linear-gradient(var(--madder),var(--madder)) center/22px 22px no-repeat,linear-gradient(var(--ink),var(--ink)) center/28px 28px no-repeat}
+  #main.gd-g .ak-card li>input[type=checkbox]:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+}
+
+/* 14 Dec (orchestrator): on phones the calculator rows ran flush to the edge */
+@media (max-width:700px){body.chhaap #main .cp-calc .cp-tbl tbody :is(th,td){padding-left:14px;padding-right:14px}}
+
+/* ===== Hindi and Kannada only (English untouched) ===== */
+/* back and next buttons of the region stepper: the longer words wrap to two lines and must stay inside a 320 px column */
+@media (max-width:420px){
+  html:lang(hi) #main.gd-g .hl-ctl,html:lang(kn) #main.gd-g .hl-ctl{gap:8px}
+  html:lang(hi) #main.gd-g .hl-ctl .hl-btn,html:lang(kn) #main.gd-g .hl-ctl .hl-btn{flex:1 1 0;min-width:0;padding-inline:10px;overflow-wrap:anywhere;text-align:center;justify-content:center}
+}
+/* bar rows on phones: the value ("3 ... 20 ... और ज़्यादा") is longer than in English and was nowrap, so it ran over the label column; let it wrap in its own column */
+@media (max-width:699px){
+  html:lang(hi) #main.gd-g .hl-rows .hl-row,html:lang(kn) #main.gd-g .hl-rows .hl-row{grid-template-columns:minmax(0,1fr) minmax(0,9.5em)}
+  html:lang(hi) #main.gd-g .hl-rows .hl-row .hl-v,html:lang(kn) #main.gd-g .hl-rows .hl-row .hl-v{white-space:normal;overflow-wrap:anywhere;min-width:0}
+}
+@media (max-width:380px){
+  html:lang(hi) #main.gd-g .hl-rows .hl-row,html:lang(kn) #main.gd-g .hl-rows .hl-row{grid-template-columns:minmax(0,1fr) minmax(0,7.2em);column-gap:8px}
+}

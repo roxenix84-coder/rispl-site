@@ -1,0 +1,124 @@
+/* ==== group: services ==== (services pages, contact, newsletter; linked after theme-original.css) */
+
+/* Shared-component fix: the stepper's "Next" button carries the class "next", which site.css styles as the pale page-end band
+   (paper-2 ground, madder text, big top margin). Make it a solid button like the homepage's. */
+.enq .nav-st{align-items:stretch}
+.enq .nav-st .btn{margin:0;min-height:56px}
+.enq .nav-st .btn.next{position:static;display:flex;align-items:center;justify-content:center;overflow:visible;background:var(--madder);color:#fff}
+.enq .nav-st .btn.next:hover{background:var(--ink)}
+
+/* slim proof band: three short facts under a rule */
+.g-slim{padding-top:clamp(48px,5vw,72px)}
+.g-facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:28px clamp(24px,4vw,64px)}
+.g-facts>div{border-top:var(--o-rule);padding-top:18px}
+.g-facts dt{font-size:18px;font-weight:var(--w-label);color:var(--madder)}
+.g-facts dd{margin:8px 0 0;max-width:28em}
+
+/* a big plain statement */
+.g-say{margin:0;max-width:22em;padding-left:clamp(20px,3vw,40px);border-left:4px solid var(--terra);font-size:clamp(26px,2.8vw,42px);line-height:1.2;letter-spacing:-.03em;font-weight:var(--w-display)}
+.o-sec--madder .g-say,.o-sec--indigo .g-say{color:var(--pale)}
+.g-band{padding-block:clamp(48px,6vw,88px)}
+
+/* prints */
+.g-print{display:block;fill:currentColor;color:var(--madder)}
+.g-headrow{display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.g-headrow .g-print{height:clamp(72px,9vw,128px);width:auto;flex:none}
+.g-panel{display:grid;place-items:center;padding:clamp(24px,4vw,56px)}
+.g-panel .g-print{height:clamp(200px,26vw,360px);width:auto;max-width:100%}
+.g-panel--cloth .g-print{color:#9b3a3f}
+
+/* rows that are whole links (hub paths, contact choices) */
+.g-rows{border-top:var(--o-rule)}
+.g-rows a{--fg:var(--madder);display:grid;grid-template-columns:clamp(56px,8vw,112px) minmax(0,1fr) auto;gap:4px clamp(16px,3vw,40px);align-items:center;padding:clamp(18px,2.2vw,30px) 0;border-bottom:var(--o-rule);color:var(--ink);text-decoration:none}
+.g-rows .g-print{width:100%;height:clamp(56px,6vw,88px)}
+.g-rows h2{font-size:clamp(26px,2.8vw,40px);line-height:1.15;font-weight:var(--w-display);letter-spacing:-.03em;color:var(--madder)}
+.g-rows h3{margin-top:6px;font-size:18px;font-weight:var(--w-label)}
+.g-rows p{margin-top:2px;max-width:34em}
+.g-rows a:hover .gob,.g-rows a:focus-visible .gob{background:var(--madder);color:var(--paper)}
+.g-rows--opts a{grid-template-columns:minmax(0,1fr) auto;font-size:clamp(20px,1.8vw,26px);font-weight:var(--w-head);color:var(--madder);padding:18px 0}
+.g-rows--tint{border-top-color:var(--madder)}
+
+/* small pages: state, what next, one way on */
+.g-small{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);min-height:clamp(460px,calc(100svh - 160px),620px)}
+.g-small-tx{align-self:center;padding:clamp(16px,3vw,40px) clamp(24px,4vw,72px) clamp(40px,5vw,72px) var(--pad)}
+.g-small .trail{margin-bottom:clamp(20px,2.4vw,32px)}
+.g-small h1{max-width:12em}
+.g-small .lead{margin-top:20px;max-width:28em}
+.g-small-tx>p:not(.lead){margin-top:16px;max-width:32em}
+.g-small-tx .link{margin-top:24px}
+.g-small .g-rows{margin-top:28px;max-width:30em}
+.g-small .news{margin-top:28px;max-width:34em}
+.g-panel--tint{background:var(--paper-2)}
+@media (max-width:900px){
+  .g-small{display:block;min-height:0}
+  .g-small-tx{padding:8px var(--pad) 32px}
+  .g-small .g-panel{padding:24px}
+  .g-small .g-panel .g-print{height:140px}
+}
+
+/* expert advice: questions in the asker's own words */
+.g-asks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,5vw,80px);border-top:var(--o-rule)}
+.g-asks li{padding:clamp(22px,2.6vw,36px) 0;border-bottom:var(--o-rule);font-family:var(--font-2);font-size:clamp(24px,2.5vw,36px);line-height:1.22;color:var(--madder)}
+.g-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.g-people .o-ph{aspect-ratio:1}
+.g-people h3{margin-top:14px;font-size:clamp(19px,1.7vw,23px)}
+.g-people p{margin-top:4px}
+@media (max-width:640px){.g-asks{grid-template-columns:minmax(0,1fr)}}
+
+/* definition rows: a term on the left, its answer on the right */
+.g-dl{border-top:var(--o-rule)}
+.g-dl>div{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:8px clamp(24px,5vw,80px);padding:clamp(20px,2.4vw,32px) 0;border-bottom:var(--o-rule)}
+.g-dl dt{font-size:clamp(20px,1.9vw,26px);font-weight:var(--w-head);line-height:1.25;color:var(--madder)}
+.g-dl dd{margin:0}
+@media (max-width:800px){.g-dl>div{grid-template-columns:minmax(0,1fr)}}
+
+/* tree maturity: three things we look at, unequal on purpose */
+.g-trio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.g-trio .o-ph{display:block}
+.g-trio h3{margin-top:16px}
+.g-trio p{margin-top:4px}
+@media (max-width:800px){.g-trio{grid-template-columns:minmax(0,1fr)}}
+.g-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,40px);padding:clamp(20px,3vw,40px);background:var(--pale);box-shadow:8px 10px 0 #34100f2e}
+.g-pair>div{text-align:center}
+.g-pair svg{display:block;width:100%;max-width:240px;margin:0 auto}
+.g-pair .sap{fill:var(--paper-2);stroke:var(--terra);stroke-width:2}
+.g-pair .heart{fill:var(--madder)}
+.g-pair p{margin-top:12px}
+.g-pair b{font-family:var(--font-2);font-size:clamp(26px,2.6vw,34px);font-weight:400;color:var(--madder)}
+
+/* contact */
+.g-contact .talk{margin-top:0}
+.g-contact .talk .trail{margin-bottom:clamp(20px,3vw,40px)}
+.g-contact .talk .trail,.g-contact .talk .trail a{color:var(--paper-2)}
+.g-reach{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,48px)}
+.g-reach a{display:block;padding:18px 0 22px;border-top:var(--o-rule);text-decoration:none;color:var(--madder)}
+.g-reach span{display:block;font-size:16px;color:var(--ink)}
+.g-reach b{display:block;margin-top:6px;font-size:clamp(24px,2.4vw,34px);font-weight:var(--w-display);line-height:1.15;letter-spacing:-.02em;overflow-wrap:anywhere}
+.g-reach .em{font-size:clamp(19px,1.7vw,24px);font-weight:var(--w-head)}
+.g-reach a:hover b,.g-reach a:focus-visible b{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:1px}
+@media (max-width:800px){.g-reach{grid-template-columns:minmax(0,1fr)}}
+.g-addr{font-style:normal}
+/* ==== /group ==== */
+/* ==== group: services (addendum) ==== */
+.o-page .o-steps,.o-page .o-qa{padding-left:0}
+.o-page .o-qa li>div{padding-top:.5em}
+.o-steps li>span b{color:var(--madder);font-weight:var(--w-strong)}
+/* ==== /group ==== */
+/* ==== group: services (addendum 2) ==== */
+.o-rel a{--fg:var(--madder)}
+.g-dl dd{font-size:18px}
+/* ==== /group ==== */
+/* ==== group: services (addendum 3) ==== */
+.g-print--md{height:clamp(120px,13vw,190px);width:auto;max-width:100%}
+/* ==== /group ==== */
+/* ==== group: services (addendum 4) ==== */
+.link.g-inl{display:inline}
+.link.g-inl .arw{display:inline;margin-left:6px;vertical-align:-3px}
+/* ==== /group ==== */
+/* ==== group: services (addendum 5) ==== */
+@media (max-width:800px){.g-trio .o-ph{aspect-ratio:3/2!important}.g-trio{gap:28px}}
+/* ==== /group ==== */
+/* ==== group: services (addendum 6) ==== */
+.g-contact .enq{align-self:start}
+.g-contact .talk-tx .print{width:min(100%,340px)}
+/* ==== /group ==== */

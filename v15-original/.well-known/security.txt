@@ -1,0 +1,4 @@
+Contact: mailto:info@royalindiansandalwood.com
+Expires: 2027-12-13T00:00:00.000Z
+Preferred-Languages: en, kn, hi
+Canonical: https://royalindiansandalwood.com/.well-known/security.txt

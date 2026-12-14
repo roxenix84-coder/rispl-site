@@ -1,0 +1,59 @@
+/* Hindi and Kannada faces (SIL OFL). 'Chhaap Dv' = Poppins Devanagari scaled 106% (its x-height sits small beside Latin); 'Chhaap Kn' = Anek Kannada (variable 300-700);
+   the two Serif faces are Noto Serif (variable 400-700) and stand in for Young Serif on Hindi/Kannada words only: Latin digits and letters keep Young Serif. Unicode ranges keep each face to its own script. */
+@font-face{font-family:'Chhaap Dv';font-style:normal;font-weight:400;font-display:swap;size-adjust:106%;src:url(fonts/poppins-400-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Chhaap Dv';font-style:normal;font-weight:500;font-display:swap;size-adjust:106%;src:url(fonts/poppins-500-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Chhaap Dv';font-style:normal;font-weight:600;font-display:swap;size-adjust:106%;src:url(fonts/poppins-600-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Chhaap Kn';font-style:normal;font-weight:300 700;font-display:swap;src:url(fonts/anek-kannada-var.woff2) format('woff2');unicode-range:U+0C80-0CFF,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+25CC}
+@font-face{font-family:'Chhaap Dv Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-serif-devanagari-var.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CF9,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Chhaap Kn Serif';font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/noto-serif-kannada-var.woff2) format('woff2');unicode-range:U+0C80-0CFF,U+1CD0,U+1CD2-1CD3,U+1CDA,U+1CF2,U+1CF4,U+200C-200D,U+25CC}
+/* ===== HINDI AND KANNADA (written with the home page's plain class names; build_indic.py renames them c- for inner pages).
+   Everything is scoped by html:lang(hi) / html:lang(kn), so English is untouched.
+   Rules of type for both scripts: no tracking, no uppercase, no italics, roomy line height (matras and vattus never clip), Indic words are long so
+   sizes come down a step, second face = Noto Serif (Young Serif keeps Latin digits and letters). ===== */
+html:lang(hi){--font:'Chhaap Dv','Poppins','Poppins Fallback',system-ui,'Segoe UI',Arial,sans-serif;--font-2:'Chhaap Dv Serif','Young Serif','Young Serif Fallback',Georgia,serif;--head:var(--font);--body:var(--font);--track-display:0;--track-head:0;--hw:600}
+html:lang(kn){--font:'Poppins','Chhaap Kn','Poppins Fallback',system-ui,'Segoe UI',Arial,sans-serif;--font-2:'Young Serif','Chhaap Kn Serif','Young Serif Fallback',Georgia,serif;--head:var(--font);--body:var(--font);--track-display:0;--track-head:0;--hw:600}
+html:lang(hi) *,html:lang(kn) *,html:lang(hi) *::before,html:lang(kn) *::before,html:lang(hi) *::after,html:lang(kn) *::after{letter-spacing:0!important;text-transform:none!important;font-style:normal!important;font-synthesis:none}
+html:lang(hi) body,html:lang(kn) body{font-family:var(--font);font-weight:400;line-height:1.75}
+html:lang(hi) :is(h1,h2,h3,h4),html:lang(kn) :is(h1,h2,h3,h4){font-family:var(--font);font-weight:600;line-height:1.3;text-wrap:balance}
+html:lang(hi) :is(p,li,dd,dt,figcaption,label,summary,td,th,address,blockquote),html:lang(kn) :is(p,li,dd,dt,figcaption,label,summary,td,th,address,blockquote){line-height:1.75}
+html:lang(hi) .lead,html:lang(kn) .lead{line-height:1.7;max-width:32em}
+html:lang(hi) :is(.btn,.link,.nav>li>a,.nav>li>button,.menu-btn,.langs a),html:lang(kn) :is(.btn,.link,.nav>li>a,.nav>li>button,.menu-btn,.langs a){line-height:1.45}
+html:lang(hi) .btn,html:lang(kn) .btn{white-space:normal;text-align:center}
+/* page tops and section heads */
+html:lang(hi) .hero h1{font-size:clamp(34px,4.1vw,68px);line-height:1.28;max-width:none}
+html:lang(kn) .hero h1{font-size:clamp(32px,3.7vw,62px);line-height:1.3;max-width:none}
+html:lang(hi) h2{font-size:clamp(27px,3.2vw,48px);line-height:1.28;max-width:34ch}
+html:lang(kn) h2{font-size:clamp(26px,3vw,44px);line-height:1.32;max-width:34ch}
+html:lang(hi) .lead,html:lang(kn) .lead{font-size:clamp(18px,.8vw + 14px,22px)}
+/* second-face roles: heavier for the Noto Serif stand-in, which is lighter than Young Serif; roomy lines */
+html:lang(hi) :is(.plans h3,.cloth dd),html:lang(kn) :is(.plans h3,.cloth dd){font-weight:400}
+html:lang(hi) .plans h3,html:lang(kn) .plans h3{font-weight:600;line-height:1.25;font-size:clamp(40px,5.6vw,88px)}
+html:lang(hi) :is(.quote p,.rc blockquote p,.loop ol,.shelf .t,.cw-chair .ln),html:lang(kn) :is(.quote p,.rc blockquote p,.loop ol,.shelf .t,.cw-chair .ln){font-weight:500;line-height:1.5}
+html:lang(hi) .quote p,html:lang(kn) .quote p{font-size:clamp(22px,2.1vw,32px)}
+html:lang(hi) .loop ol,html:lang(kn) .loop ol{font-size:clamp(21px,2vw,29px)}
+html:lang(hi) .shelf .t,html:lang(kn) .shelf .t{font-size:clamp(21px,2.1vw,30px);line-height:1.45}
+html:lang(hi) .cw-chair .ln,html:lang(kn) .cw-chair .ln{font-size:clamp(19px,1.7vw,25px)}
+html:lang(hi) .cloth dt,html:lang(kn) .cloth dt{line-height:1.5}
+html:lang(hi) .cw-chair h3,html:lang(kn) .cw-chair h3{font-size:clamp(30px,3.6vw,56px);line-height:1.3}
+html:lang(hi) .bands h3,html:lang(kn) .bands h3{font-size:clamp(25px,3vw,46px);line-height:1.3}
+html:lang(hi) .sv h3,html:lang(kn) .sv h3{font-size:clamp(21px,2vw,30px);line-height:1.35}
+html:lang(hi) .sv p,html:lang(kn) .sv p{font-size:clamp(16px,1.1vw,17.5px)}
+html:lang(hi) .crew li h3,html:lang(kn) .crew li h3{font-size:clamp(19px,1.6vw,24px);line-height:1.4}
+html:lang(hi) .card .nm,html:lang(kn) .card .nm{font-size:clamp(19px,1.7vw,25px);line-height:1.4}
+html:lang(hi) .enq h3,html:lang(kn) .enq h3{font-size:clamp(22px,2.1vw,29px);line-height:1.4}
+html:lang(hi) .site-footer h2,html:lang(kn) .site-footer h2{font-size:clamp(23px,2.2vw,32px);line-height:1.4}
+html:lang(hi) .site-footer h3,html:lang(kn) .site-footer h3{line-height:1.5}
+html:lang(hi) .or .link,html:lang(kn) .or .link{font-size:clamp(18px,1.8vw,25px);line-height:1.5}
+html:lang(hi) .plans-end p,html:lang(kn) .plans-end p{font-size:clamp(18px,1.55vw,23px);line-height:1.55}
+html:lang(hi) .ssi b,html:lang(kn) .ssi b{font-size:clamp(17px,1.7vw,24px);line-height:1.5}
+html:lang(hi) .cloth dd,html:lang(kn) .cloth dd{line-height:1.1}
+/* stamps, mats, ribbons: allow longer words to wrap instead of overflowing */
+html:lang(hi) :is(.stamp,.mat,.nm,.ln,.t,.role,.by,.smp,.gold,.prem,.min,.amt),html:lang(kn) :is(.stamp,.mat,.nm,.ln,.t,.role,.by,.smp,.gold,.prem,.min,.amt){overflow-wrap:anywhere;hyphens:manual}
+html:lang(hi) .smp,html:lang(kn) .smp{font-size:14px;line-height:1.4;white-space:normal}
+html:lang(hi) .prem h3 span,html:lang(kn) .prem h3 span{padding-bottom:.12em}
+html:lang(kn) .gold h3 span{display:inline-block;padding-bottom:.3em}
+/* the rupee sign and Latin words keep Poppins at the size of the line */
+html:lang(hi) :is(.amt b,.price),html:lang(kn) :is(.amt b,.price){font-weight:600}
+/* Poppins Devanagari 400 is thin at body size: running text in Hindi is 500. Bold stays 600 everywhere (Poppins has no 700 file). */
+html:lang(hi) :is(p,li,td,address,figcaption):not([class]),html:lang(hi) .lead{font-weight:500}
+html:lang(hi) :is(b,strong,th),html:lang(kn) :is(b,strong,th){font-weight:600}

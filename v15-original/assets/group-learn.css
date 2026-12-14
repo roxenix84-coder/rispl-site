@@ -1,0 +1,248 @@
+/* group-learn.css: the Learn group (15 pages) in the Original theme. Linked after theme-original.css on those pages only.
+   Visual-guide markup (figures, charts, tickers, popovers, filters) is kept; this file restyles it into the theme's type and rhythm.
+   Built by _tools/build_learn.py. */
+
+/* ---- The old guide script and styles ask for 'Anek Latin'; on English pages that name now resolves to Poppins ---- */
+@font-face{font-family:'Anek Latin';font-weight:100 499;font-display:swap;src:url(fonts/poppins-400-latin.woff2) format('woff2');unicode-range:U+0000-20B8,U+20BA-FFFF}
+@font-face{font-family:'Anek Latin';font-weight:500 599;font-display:swap;src:url(fonts/poppins-500-latin.woff2) format('woff2');unicode-range:U+0000-20B8,U+20BA-FFFF}
+@font-face{font-family:'Anek Latin';font-weight:600 900;font-display:swap;src:url(fonts/poppins-600-latin.woff2) format('woff2');unicode-range:U+0000-20B8,U+20BA-FFFF}
+@font-face{font-family:'Anek Latin';font-weight:100 499;font-display:swap;src:url(fonts/poppins-400-latin-ext.woff2) format('woff2');unicode-range:U+20B9}
+@font-face{font-family:'Anek Latin';font-weight:500 599;font-display:swap;src:url(fonts/poppins-500-latin-ext.woff2) format('woff2');unicode-range:U+20B9}
+@font-face{font-family:'Anek Latin';font-weight:600 900;font-display:swap;src:url(fonts/poppins-600-latin-ext.woff2) format('woff2');unicode-range:U+20B9}
+
+/* ==================== page top ==================== */
+.lp-top .lead{max-width:30em}
+.lp-top .find{margin:0 0 28px;max-width:34em}
+.lp-top.o-top--plain .o-top-tx{padding-top:clamp(8px,2vw,24px)}
+.lp-top .btn{align-self:flex-start}
+
+/* ==================== shared guide pieces ==================== */
+#main.lp{padding-bottom:0}
+#main.lp .gd.wrap,#main.lp .hl-glance.wrap,#main.lp .short-ans.wrap{max-width:none}
+/* body text: the theme's measure and size, not the old big guide size */
+#main.lp .gd :is(p,li):not(figure *),#main.lp .short-ans :is(p,li):not(.hl-toc,.upd){font-size:var(--o-body);line-height:1.65}
+#main.lp .gd :is(p,li):not(figure *){max-width:40em}
+#main.lp .short-ans :is(p,li):not(.hl-toc,.upd){max-width:42em}
+#main.lp .gd>section>div>p:first-child{font-size:clamp(19px,1.2vw + 5px,22px);line-height:1.5;font-weight:400;color:var(--ink)}
+#main.lp .gd li:not(figure *){padding-block:10px;font-weight:400}
+#main.lp .gd li:not(figure *) b:first-child,#main.lp .short-ans li b:first-child{font-weight:600}
+#main.lp .gd h2,#main.lp .short-ans h2{font-family:var(--font);font-weight:var(--w-display);font-size:var(--o-h2);line-height:1.12;letter-spacing:var(--track-display);color:var(--ink)}
+#main.lp .gd h3,#main.lp .short-ans h3,#main.lp .hl-g .gd h3{font-family:var(--font);font-weight:var(--w-head);font-size:var(--o-h3);line-height:1.25;color:var(--madder);letter-spacing:var(--track-head)}
+#main.lp .gd>section>h2::before{content:none}
+.lp .gd>section{border-top:var(--o-rule);padding-top:clamp(40px,4.6vw,72px)}
+#main.lp .gd{padding-top:clamp(8px,2vw,24px);padding-bottom:clamp(24px,3vw,48px)}
+.lp .gd>section>h2{padding-right:16px}
+.lp .gd a:not(.link,.btn,.hl-btn){text-underline-offset:4px;text-decoration-thickness:1px}
+
+/* at a glance: a slim proof band, numerals in the second face */
+.lp .hl-glance{margin-top:clamp(8px,2vw,24px);margin-bottom:clamp(24px,3vw,40px)}
+.lp .hl-gbox{padding:clamp(20px,2.4vw,32px);background:var(--paper-2);border-top:var(--o-rule);border-bottom:var(--o-rule);border-left:0}
+#main .hl-ghead h2{font:400 clamp(24px,2vw,30px)/1.15 var(--font);letter-spacing:var(--track-head)}
+.lp .hl-stats>li{background:var(--paper)!important}
+.lp .hl-stats b{font-family:var(--font-2);font-weight:400;letter-spacing:-.01em;font-size:clamp(28px,2.6vw,40px)}
+.lp .hl-stats-long b{font-size:clamp(24px,2.2vw,32px)!important}
+/* money: no emphasis. Rupee figures sit in the body face at a plain size, with their source line beside them */
+.lp.price-g .hl-stats b,.lp.worth-g .hl-stats b,.lp.crore-g.price-g .hl-stats b{font-family:var(--font);font-weight:500;font-size:clamp(19px,1.5vw,22px)!important;line-height:1.3;letter-spacing:0;font-variant-numeric:normal}
+.lp.price-g .hl-stats>li,.lp.worth-g .hl-stats>li{gap:8px}
+
+/* the short answer: a note band */
+#main.lp .short-ans{background:none;border:0;padding:0;margin:0 0 clamp(16px,2vw,32px)}
+#main.lp .short-ans.wrap{padding-inline:var(--pad)}
+#main.lp .short-ans>*{margin-inline:0}
+.lp .short-ans>h2{margin:0 0 20px;max-width:20em}
+.lp .short-ans>p:first-of-type{font-size:clamp(19px,1.2vw + 5px,22px)!important;line-height:1.5;max-width:36em}
+.lp .short-ans .upd{max-width:46em;margin-top:20px;font-size:15.5px;line-height:1.5;color:#5a3a35}
+.lp .hl-cards li,.lp .hl-facts li{font-size:var(--o-small)}
+.lp .hl-index{margin-block:0 24px}
+.lp .hl-index a{display:inline-flex;align-items:center;min-height:44px}
+
+/* figures and explainers: same figures, quieter surround */
+.lp .hl-fig{margin-block:32px}
+.lp .hl-cap b{font-family:var(--font);font-weight:600}
+.lp .hl-btn,.lp .lu-chip{font-family:var(--font);font-weight:500;border-radius:4px}
+.lp .hl-btn{min-height:44px}
+.lp .gd figure figcaption,.lp .hl-hint,.lp .hl-nodata{font-size:15.5px;line-height:1.5}
+.lp .hl-key{font-size:15.5px}
+.lp .gd .hl-fig li:not(.hl-flow li){font-size:16px}
+
+/* long reading: sources, notes and numbers keep their source beside them */
+.lp .src-list{margin-top:16px}
+.lp .src-list li{font-size:15.5px;line-height:1.5}
+.lp .upd,.lp .hl-note{font-size:15.5px}
+
+/* tables inside guides scroll in their own box (the old pages already wrap them; keep the box visible by keyboard) */
+.lp .hl-tbl,.lp [role=region][tabindex="0"]{overflow-x:auto}
+
+/* ==================== articles: long form reads in the serif ==================== */
+.lp.article .gd :is(p),.lp.article section:not(.wise):not(.hl-glance) p:not(.lead):not(.big){font-family:var(--font-2);font-size:clamp(18px,.5vw + 14px,20px);line-height:1.75}
+.lp .wise ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3vw,48px);margin:clamp(24px,3vw,40px) var(--pad)}
+.lp .wise li{display:grid;grid-template-columns:minmax(120px,38%) minmax(0,1fr);gap:20px;align-items:center;padding:0;background:var(--paper-2);border-top:var(--o-rule)}
+.lp .wise .ph{display:block;aspect-ratio:1;overflow:hidden}
+.lp .wise .ph img{width:100%;height:100%;object-fit:cover}
+.lp .wise li>div{padding:20px 20px 24px 0}
+.lp .wise h2{font-size:clamp(24px,2.2vw,32px)}
+.lp .wise .big{font-family:var(--font-2);font-size:clamp(20px,1.8vw,26px);color:var(--madder);margin-top:6px}
+.lp .go{margin:clamp(24px,3vw,40px) var(--pad);display:flex;flex-wrap:wrap;gap:8px 28px}
+@media (max-width:800px){.lp .wise ul{grid-template-columns:minmax(0,1fr)}}
+
+/* ==================== learn hub ==================== */
+.lp-hub .lu-need{padding-block:clamp(36px,4vw,64px) 0}
+.lp-hub .lu-need h2{font:400 var(--o-h2)/1.12 var(--font);letter-spacing:var(--track-display);color:var(--ink);margin:0 0 24px}
+.lp-hub .lu-needs{gap:10px 12px}
+.lp-hub .lu-needs .hl-btn{min-height:52px;padding:10px 22px;font-size:18px;background:var(--pale);border:1.5px solid var(--madder);color:var(--madder);border-radius:4px}
+.lp-hub .lu-needs .hl-btn[aria-pressed=true]{background:var(--madder);color:var(--pale)}
+.lp-hub .lu-go{gap:0 32px;border-top:var(--o-rule);margin-top:20px}
+.lp-hub .lu-go li{background:none;border-left:0;border-bottom:1px solid #34100f33}
+.lp-hub .lu-go a{min-height:60px;padding:12px 4px;font-size:19px;font-weight:500;color:var(--madder);justify-content:space-between}
+.lp-hub .lu-go a::after,.lp-topic li a::after{content:'';flex:none;width:22px;height:22px;margin-left:12px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M13 6l6 6-6 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.lp-start{padding-block:clamp(56px,6vw,96px) 0}
+.lp-start h2{font-size:var(--o-h2)}
+.lp-start .shelf .t{font-size:clamp(23px,2.2vw,32px)}
+.lp-start .shelf .sub{display:block;margin-top:10px;font-size:var(--o-small);line-height:1.45;font-weight:400}
+.lp-start .shelf .l1 .sub,.lp-start .shelf .l2 .sub{color:var(--pale)}
+.lp-start .shelf .l3 .sub{color:var(--ink)}
+.lp-start .shelf li a{text-decoration:none}
+.lp-start .shelf .arw{stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lp-topics{padding-top:clamp(56px,6vw,96px)}
+.lp-topic{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:8px clamp(32px,5vw,96px);padding:clamp(28px,3.4vw,48px) 0;border-top:var(--o-rule)}
+.lp-topic:last-child{border-bottom:var(--o-rule)}
+.lp-topic h2{font-size:clamp(26px,2.4vw,38px)}
+.lp-topic ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
+.lp-topic li{border-bottom:1px solid #34100f33;background:none}
+.lp-topic li a{display:flex;align-items:center;justify-content:space-between;min-height:56px;padding:10px 0;font-size:18px;font-weight:500;line-height:1.35;color:var(--madder);text-decoration:none}
+.lp-topic li a:hover,.lp-topic li a:focus-visible{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+@media (max-width:900px){.lp-topic{grid-template-columns:minmax(0,1fr)}.lp-topic ul{grid-template-columns:minmax(0,1fr)}}
+
+/* ==================== questions ==================== */
+.lp .qa .wrap{max-width:none}
+.lp .qa-set{grid-template-columns:minmax(0,4fr) minmax(0,8fr);padding-top:clamp(28px,3.4vw,48px);border-top:var(--o-rule)}
+.lp .qa-set+.qa-set{margin-top:clamp(32px,4vw,56px)}
+.lp .qa-set h2{position:static;font-size:clamp(26px,2.4vw,38px);color:var(--ink);padding-top:0}
+.lp .lu-q{border-bottom:1px solid #34100f33;background:none}
+.lp .lu-q summary{display:block;min-height:64px;padding:16px 56px 16px 0}
+.lp .qa summary::before,.lp .qa summary::after{right:10px;width:20px;height:2px}
+.lp .lu-q summary .big{font-family:var(--font);font-weight:500;font-size:clamp(18px,1.5vw,22px);line-height:1.35;color:var(--ink)}
+.lp .lu-q>div{padding:0 56px 20px 0;max-width:40em}
+.lp .lu-q .lead{font-size:var(--o-body);line-height:1.6}
+.lp .lu-q .link{margin-top:6px}
+.lp .lu-find{background:var(--paper-2);border-top:var(--o-rule);margin-bottom:clamp(20px,3vw,36px)}
+@media (max-width:900px){.lp .qa-set{grid-template-columns:minmax(0,1fr)}}
+
+/* ==================== research cards ==================== */
+.lp.rs-g .gd .rs-c{background:var(--paper-2);border:0;border-top:var(--o-rule);margin-bottom:16px}
+.lp.rs-g .gd .rs-c h3{font-family:var(--font);font-weight:500;color:var(--ink);font-size:clamp(19px,1.6vw,23px)}
+.lp.rs-g .gd .rs-c p{font-size:17px;max-width:42em}
+
+/* ==================== glossary: a dictionary you can scan and jump in ==================== */
+.lp.gl-g .gd{padding-top:0}
+.lp.gl-g .gl-az,.lp.gl-g .gl-grp{display:flex!important;margin-inline:0;max-width:none}
+.lp.gl-g .gl-az{padding-top:8px;margin-bottom:8px}
+.lp.gl-g .gl-az ol{gap:8px}
+.lp.gl-g .gl-az a{width:48px;height:48px;font:500 20px/1 var(--font);border-radius:4px;color:var(--madder)}
+.lp.gl-g .gl-grp a{font:500 16px/1 var(--font);border-radius:4px;background:var(--paper-2);color:var(--madder);border:1.5px solid var(--madder)}
+.lp.gl-g .gl-grp a:hover{background:var(--madder);color:var(--pale)}
+.lp.gl-g .gd>section.gl-sec{display:grid;grid-template-columns:minmax(80px,1.2fr) minmax(0,10fr);gap:0 clamp(20px,3vw,56px);padding-top:clamp(24px,3vw,40px)}
+.lp.gl-g .gl-sec>h2{font-family:var(--font-2);font-weight:400;font-size:clamp(56px,6vw,96px);line-height:.9;color:var(--madder);letter-spacing:0}
+.lp.gl-g .gl-sec dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,3vw,56px)}
+.lp.gl-g .gl-t{padding:20px 0 24px;border-bottom:1px solid #34100f33;scroll-margin-top:96px}
+.lp.gl-g .gd .gl-t dt{font-family:var(--font);font-weight:500;font-size:clamp(20px,1.7vw,24px);line-height:1.25;color:var(--madder)}
+.lp.gl-g .gd .gl-t dt .gl-n{color:var(--madder)}
+.lp.gl-g .gl-tag{background:none;display:inline-block;margin-left:8px;padding:2px 8px;border:1px solid var(--madder);border-radius:3px;font-size:14px;font-weight:500;line-height:1.4;color:var(--madder);vertical-align:middle}
+.lp.gl-g .gl-t dd{margin:8px 0 0}
+.lp.gl-g .gd .gl-t dd p{font-size:17px;line-height:1.55}
+.lp.gl-g .gl-w{font-size:16px}
+.lp.gl-g .gl-see li{padding-block:0}
+@media (max-width:1000px){.lp.gl-g .gl-sec dl{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:700px){.lp.gl-g .gd>section.gl-sec{grid-template-columns:minmax(0,1fr)}.lp.gl-g .gl-sec>h2{font-size:56px}}
+
+/* ==================== videos ==================== */
+.lp .vd-top{display:none}
+.lp .two-up,.lp .reels{padding-top:clamp(32px,4vw,56px)}
+.lp .reels h2{margin-bottom:8px}
+.lp .lu-vc{background:var(--paper-2);border-left:0;border-top:var(--o-rule);padding:14px}
+.lp .reels .cap b,.lp .two-up .cap b{font-family:var(--font);font-weight:500}
+.lp .safe{margin-top:24px;font-size:15.5px}
+.lp-other{padding-top:var(--gap)}
+.lp-other>.wrap>p{margin-top:12px;max-width:40em}
+.lp-other-list{margin-top:24px;border-top:var(--o-rule)}
+.lp-other-list li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:14px 0;border-bottom:1px solid #34100f33}
+.lp-other-list .link{font-size:18px;max-width:40em}
+.lp-other-list .ch{font-size:var(--o-small);color:#5a3a35}
+
+/* ==================== government support: the Budget sentence as a quote on indigo ==================== */
+.lp .gs-quote{margin:24px 0;padding:clamp(24px,3vw,40px);max-width:38em}
+.lp .gs-quote blockquote p{font-family:var(--font-2);font-size:clamp(21px,2vw,28px);line-height:1.35;color:var(--pale);max-width:none}
+.lp .gs-quote figcaption{font-size:16px;color:var(--paper-2)}
+
+/* pamphlets: on phones the title, line and arrow share one row beside the print */
+.lp-start .shelf .tx{display:block;flex:1;min-width:0}
+.lp-start .shelf .tx .t{display:block}
+
+/* tick boxes in the checklists: the box itself is a 44 px target */
+.lp .hl-tickb{display:block;position:relative;padding-left:76px}
+.lp .hl-tickb input{position:absolute;left:18px;top:50%;width:44px;height:44px;margin:-22px 0 0}
+.lp .hl-tickb input::after{width:20px;height:11px}
+/* video reels: as many columns as fit, never a clipped duration */
+.lp .reels ul{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+@media (max-width:800px){.lp .reels ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lp .reels .cap{flex-wrap:wrap}
+
+/* hub search sits under the title with air; filter boxes align to the page margin */
+.lp-top .find{margin-top:28px}
+.lp .lu-find.wrap,.lp .lu-find{margin-inline:var(--pad);max-width:none;width:auto}
+.lp .lu-find{padding:clamp(16px,2vw,24px) clamp(16px,2.4vw,32px)}
+/* a photo beside the first paragraphs instead of under them */
+.lp .hl-photo{margin:0}
+.lp .hl-photo img{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover}
+@media (min-width:900px){
+  .lp .hl-wide>div:has(>.hl-photo){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(32px,5vw,80px);align-items:start}
+  .lp .hl-wide>div:has(>.hl-photo)>:not(.hl-photo){grid-column:1}
+  .lp .hl-wide>div:has(>.hl-photo)>.hl-photo{grid-column:2;grid-row:1/span 4;box-shadow:10px 10px 0 var(--terra)}
+}
+@media (max-width:899px){.lp .hl-photo{margin-top:20px}}
+.lp .o-top+.short-ans,.lp .o-top+.lu-find{margin-top:clamp(40px,5vw,72px)}
+#main.lp .hl-photo img{width:100%;max-width:none;height:auto;aspect-ratio:16/10;object-fit:cover}
+#main.lp .hl-photo{width:100%;max-width:none}
+
+/* 14 Dec: the article statement was oversized; set it as a Lora pull line */
+.lp .told .big.say{font-family:var(--font-2);font-size:clamp(24px,2.3vw,34px);line-height:1.3;letter-spacing:0;color:var(--ink);max-width:24ch;margin-bottom:.9em}
+
+/* ==================== Hindi and Kannada: taller glyphs and longer words (English is untouched) ==================== */
+:root:lang(hi),:root:lang(kn){--lp-lh:1.75;--lp-lh-s:1.7}
+:root:lang(kn){--lp-lh:1.8;--lp-lh-s:1.75}
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .gd :is(p,li):not(figure *),
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .short-ans :is(p,li):not(.hl-toc,.upd),
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .gd>section>div>p:first-child,
+:is(:root:lang(hi),:root:lang(kn)) .lp .short-ans>p:first-of-type,
+:is(:root:lang(hi),:root:lang(kn)) .lp .lu-q .lead,
+:is(:root:lang(hi),:root:lang(kn)) .lp.gl-g .gd .gl-t dd p{line-height:var(--lp-lh)!important}
+:is(:root:lang(hi),:root:lang(kn)) .lp .short-ans .upd,
+:is(:root:lang(hi),:root:lang(kn)) .lp .gd figure figcaption,
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-hint,
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-nodata,
+:is(:root:lang(hi),:root:lang(kn)) .lp .src-list li,
+:is(:root:lang(hi),:root:lang(kn)) .lp.gl-g .gl-w,
+:is(:root:lang(hi),:root:lang(kn)) .lp-start .shelf .sub,
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-cards li,
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-facts li{line-height:var(--lp-lh-s)}
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .gd h2,
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .short-ans h2,
+:is(:root:lang(hi),:root:lang(kn)) #main .hl-ghead h2,
+:is(:root:lang(hi),:root:lang(kn)) .lp-hub .lu-need h2,
+:is(:root:lang(hi),:root:lang(kn)) .lp-topic h2,
+:is(:root:lang(hi),:root:lang(kn)) .lp .qa-set h2,
+:is(:root:lang(hi),:root:lang(kn)) .lp .wise h2,
+:is(:root:lang(hi),:root:lang(kn)) .lp .told .big.say{line-height:var(--lh-d,1.35);letter-spacing:0}
+:is(:root:lang(hi),:root:lang(kn)) #main.lp .gd h3,
+:is(:root:lang(hi),:root:lang(kn)) .lp.gl-g .gd .gl-t dt,
+:is(:root:lang(hi),:root:lang(kn)) .lp.rs-g .gd .rs-c h3,
+:is(:root:lang(hi),:root:lang(kn)) .lp .lu-q summary .big,
+:is(:root:lang(hi),:root:lang(kn)) .lp-topic li a,
+:is(:root:lang(hi),:root:lang(kn)) .lp .gs-quote blockquote p,
+:is(:root:lang(hi),:root:lang(kn)) .lp.price-g .hl-stats b,
+:is(:root:lang(hi),:root:lang(kn)) .lp.worth-g .hl-stats b{line-height:1.5!important;letter-spacing:0}
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-stats b{letter-spacing:0}
+:is(:root:lang(hi),:root:lang(kn)) .lp.gl-g .gl-tag{line-height:1.6}
+:is(:root:lang(hi),:root:lang(kn)) .lp-hub .lu-needs .hl-btn{height:auto;line-height:1.5;padding-block:10px}
+:is(:root:lang(hi),:root:lang(kn)) .lp .hl-btn,:is(:root:lang(hi),:root:lang(kn)) .lp .lu-chip{height:auto;line-height:1.5;overflow-wrap:anywhere}
+:is(:root:lang(hi),:root:lang(kn)) .lp-top .btn{height:auto}
