@@ -832,3 +832,16 @@ html:not(.js) .site-header .menu-btn{order:1}
   .js .gal-st li.on{transform:none;opacity:1;transition:opacity .5s linear}
   .js .gal-st li.pv{z-index:3;transition:opacity .5s linear}
 }
+
+/* Sandaura (round 4, 14 Dec): a running strip. Nine product photos in one row, edge to edge, each whole at its own shape,
+   moving slowly to the left and looping. Without script, or under reduced motion, the same row can be scrolled sideways by hand. */
+.gal{max-width:none;min-width:0;width:auto;margin-inline:calc(var(--gut)*-1)}
+.gal-run{--h:clamp(230px,31vw,420px);--mat:clamp(7px,.8vw,12px);--sp:clamp(16px,2vw,30px);overflow-x:auto;padding:6px 0 18px}
+.gal-run ul{display:flex;width:max-content;list-style:none;margin:0;padding:0 0 0 var(--gut)}
+.gal-run li{flex:none;margin-right:var(--sp);padding:var(--mat);background:var(--pale);border:2px solid var(--ink);box-shadow:7px 7px 0 var(--terra)}
+.gal-run li:nth-child(3n+2){box-shadow:7px 7px 0 var(--indigo)}
+.gal-run img{display:block;height:var(--h);width:auto;max-width:none}
+.gal-run.is-run{overflow:hidden}
+.gal-run.is-run ul{padding-left:0;animation:gal-run var(--dur,60s) linear infinite;will-change:transform}
+.gal.is-held .gal-run ul{animation-play-state:paused}
+@keyframes gal-run{to{transform:translateX(-50%)}}
