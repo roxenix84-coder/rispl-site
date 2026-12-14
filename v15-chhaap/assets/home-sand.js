@@ -1,38 +1,47 @@
-/* home-sand.js: the Sandaura photo diptych on the home page.
-   Two plates (tall photos, wide photos), each a quiet cross-dissolve, taking turns every ~4 s. No visible controls.
-   Pauses (WCAG 2.2.2): while hovered, while anything in it has focus, after a tap (tap again to play), when off screen, when the
-   tab is hidden, and with a Pause/Play button that stays invisible until it takes keyboard focus. Under reduced motion nothing moves
-   (the css shows a still arrangement). Without script the css shows the same still arrangement. */
+/* home-sand.js: the Sandaura slideshow on the home page.
+   One frame. The photos slide across on their own, one every few seconds, and loop. No visible buttons; the small bars under
+   the frame only show which photo is up.
+   It stops (WCAG 2.2.2): while anything in it has keyboard focus, after a finger tap (tap again to play), when it is off screen,
+   when the tab is hidden, and with a Pause/Play button that stays invisible until it takes keyboard focus.
+   Under reduced motion the photos still change, but with a plain short fade and no sliding (css).
+   Without script the css shows the five photos as a still arrangement. */
 (() => {
   'use strict';
   const gal = document.querySelector('[data-gal]');
   if (!gal) return;
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const stage = gal.querySelector('.gal-st');
+  const slides = stage ? [...stage.querySelectorAll('li')] : [];
+  if (slides.length < 2) return;
   const words = JSON.parse(document.getElementById('words')?.textContent || '{}');
   const say = (en) => words[en] || en;
-  const TURN = 3800;      /* one plate changes every TURN ms, the plates alternate */
-  const FADE = 2000;      /* a little longer than the css dissolve (1.8 s) */
-  const stages = [...gal.querySelectorAll('.gal-st')].map((el) => ({ el, slides: [...el.querySelectorAll('li')], at: 0 }))
-    .filter((s) => s.slides.length > 1);
-  if (!stages.length) return;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TURN = calm ? 5000 : 3600;   /* a new photo every TURN ms */
+  const MOVE = 1000;                 /* a little longer than the css slide (0.95 s) */
   const btn = gal.querySelector('.gal-pp');
-  /* Like any slideshow, only the photo in view is exposed to assistive technology; with script off or still, all are. */
-  const expose = (s) => s.slides.forEach((li) => li.setAttribute('aria-hidden', String(!li.classList.contains('on'))));
-  stages.forEach(expose);
-  let turn = 0, timer = 0, hover = false, focus = false, tapped = false, userPaused = false, away = document.hidden, offscreen = true;
-  const held = () => hover || focus || tapped || userPaused;
+  const dots = document.createElement('p');
+  dots.className = 'gal-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  slides.forEach(() => dots.appendChild(document.createElement('i')));
+  gal.appendChild(dots);
+  let at = Math.max(0, slides.findIndex((li) => li.classList.contains('on')));
+  /* Like any slideshow, only the photo in view is exposed to assistive technology; with script off, all are. */
+  const show = () => {
+    slides.forEach((li, i) => li.setAttribute('aria-hidden', String(i !== at)));
+    [...dots.children].forEach((dot, i) => dot.classList.toggle('on', i === at));
+  };
+  show();
+  let timer = 0, focus = false, tapped = false, userPaused = false, away = document.hidden, offscreen = true;
+  const held = () => focus || tapped || userPaused;
   const running = () => !held() && !away && !offscreen;
   const advance = () => {
-    const s = stages[turn % stages.length];
-    const from = s.slides[s.at];
-    s.at = (s.at + 1) % s.slides.length;
-    const to = s.slides[s.at];
-    s.slides.forEach((li) => li.classList.remove('pv'));
-    from.classList.remove('on'); from.classList.add('pv');
-    to.classList.add('on');
-    expose(s);
-    setTimeout(() => from.classList.remove('pv'), FADE);
-    turn += 1;
+    const from = slides[at];
+    at = (at + 1) % slides.length;
+    slides.forEach((li) => li.classList.remove('pv'));
+    from.classList.remove('on');
+    from.classList.add('pv');
+    slides[at].classList.add('on');
+    show();
+    setTimeout(() => from.classList.remove('pv'), MOVE);
   };
   const arm = () => {
     clearTimeout(timer);
@@ -45,11 +54,9 @@
     label();
     btn.addEventListener('click', () => { userPaused = !userPaused; label(); arm(); });
   }
-  gal.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hover = true; arm(); } });
-  gal.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hover = false; arm(); } });
   gal.addEventListener('focusin', () => { focus = true; arm(); });
   gal.addEventListener('focusout', (e) => { if (!gal.contains(e.relatedTarget)) { focus = false; arm(); } });
-  /* A finger tap holds the photos still; the next tap lets them go again. */
+  /* A finger tap holds the photo still; the next tap lets the slideshow go again. */
   gal.addEventListener('click', (e) => {
     if ((e.pointerType === 'touch' || e.pointerType === 'pen') && !e.target.closest('button,a')) { tapped = !tapped; arm(); }
   });
