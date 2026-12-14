@@ -1,0 +1,36 @@
+/* home-calm.css: the "calm" version of the Chhaap home page (home-calm.html), made 14 Dec 2026 after a reviewer said the
+   home page had no consistency in font and style and that its animations felt like an old puzzle game.
+   Same content, same colours, same photos. What changes:
+   1. ONE type family (Poppins; the Hindi and Kannada sans in those languages), one size for every section heading,
+      one for every card heading.
+   2. ONE surface style: a flat panel with a thin ink line. No offset shadows, no dashed frames, no tilted plates or stamps.
+   3. Motion: a soft fade for the hero mark, the gentle fade already used by the story, and the Sandaura strip. Nothing drops,
+      pops, presses or tilts. The running line of six promises stands still.
+   Loaded last, only by home-calm.html (the html element has class "calm"). */
+:root.calm:not(#_){--font-2:var(--font);--head:var(--font);--body:var(--font);--hw:var(--w-head)}
+
+/* 1. type */
+.calm main h2{font-family:var(--font)!important;font-weight:var(--w-head)!important;font-size:clamp(30px,3.4vw,50px)!important;line-height:1.14!important;letter-spacing:-.01em}
+.calm main h3{font-family:var(--font)!important;font-weight:var(--w-head)!important;font-size:clamp(20px,1.65vw,24px)!important;line-height:1.28!important}
+.calm main blockquote,.calm main blockquote p{font-family:var(--font)!important;font-weight:var(--w-body)!important}
+.calm:lang(hi) main h2,.calm:lang(kn) main h2{line-height:1.32!important;letter-spacing:0}
+.calm:lang(hi) main h3,.calm:lang(kn) main h3{line-height:1.42!important}
+
+/* 2. surfaces: flat panels, one line, nothing tilted */
+.calm body *{box-shadow:none!important}
+.calm body :not(svg,svg *){rotate:0deg!important}
+.calm body :not(:focus-visible){outline-style:none!important}
+.calm .stamp{opacity:1!important;scale:1!important;transition:none!important;border-width:1.5px}
+
+/* 3. motion */
+@keyframes calm-fade{from{opacity:0}to{opacity:1}}
+.calm .hero .block{animation:none!important;opacity:0!important}
+.calm .pre .emblem{opacity:1}
+.calm .hero .emblem{animation:calm-fade .9s ease both!important}
+.calm .btn,.calm .sand-hero,.calm .gal-run li a,.calm .sv a,.calm .sv a *,.calm .logo img,.calm .vid .play,.calm .bands a .ph img{transition-property:background-color,color,border-color,opacity!important}
+.calm .btn:hover,.calm .sv>a:hover,.calm .sv a:hover .print,.calm .sv a:hover .gob,.calm .sand-hero:hover,.calm .sand-x .gal-run li a:hover,.calm .logo:hover img,.calm .vid .play:hover,.calm .bands a:hover .ph img{transform:none!important}
+.calm .sand-x .btn:hover{background:#fff}
+@media (prefers-reduced-motion:reduce){.calm .hero .emblem{animation:none!important}}
+/* the six promises stand still, so on a narrow phone each may wrap instead of running off the side */
+.calm .loop li{white-space:normal;text-align:center}
+@media (max-width:480px){.calm .loop ol{flex-direction:column;align-items:center}.calm .loop li::after{display:none}}

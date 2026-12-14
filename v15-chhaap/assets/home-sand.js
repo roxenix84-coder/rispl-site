@@ -18,6 +18,7 @@
     const copy = li.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     copy.querySelectorAll('img').forEach((img) => { img.alt = ''; });
+    copy.querySelectorAll('a').forEach((a) => { a.tabIndex = -1; });
     row.appendChild(copy);
   });
   const pace = () => run.style.setProperty('--dur', `${Math.max(20, Math.round(row.scrollWidth / 2 / SPEED))}s`);

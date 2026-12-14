@@ -298,3 +298,45 @@ html:lang(kn) body.chhaap .ab-n{margin-bottom:6px}
 html:lang(hi) .ab-film-cap b,html:lang(kn) .ab-film-cap b{overflow-wrap:anywhere}
 html:lang(hi) body.chhaap .ab-where a,
 html:lang(kn) body.chhaap .ab-where a{min-width:44px;justify-content:center}
+
+/* ---------- About merge (14 Dec 2026): People, Society and Our logo are sections of About ---------- */
+.ab-story [id]{scroll-margin-top:calc(var(--hh,80px) + 24px)}
+.ab-jump-sec{padding-block:clamp(16px,2.4vw,28px)}
+.ab-jump{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px}
+.ab-jump-h{margin:0;font-weight:var(--w-strong,600);font-size:16.5px}
+.ab-jump ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 8px}
+.ab-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;color:var(--ink);background:var(--pale);border:2px solid var(--ink);box-shadow:3px 3px 0 var(--terra);font-weight:var(--w-label,500);font-size:16.5px;line-height:1.3;text-decoration:none}
+.ab-jump a:hover{box-shadow:1px 1px 0 var(--terra);translate:2px 2px}
+.ab-jump a:focus-visible{outline:3px solid var(--indigo);outline-offset:3px}
+.ab-sub{display:block;font-size:clamp(24px,2.6vw,38px);line-height:1.1;letter-spacing:var(--track-head,-.02em);font-weight:var(--w-head,600);margin:0 0 12px}
+.ab-society .ab-soc-top{align-items:center;margin-bottom:clamp(36px,4.4vw,64px)}
+.ab-society .ab-soc-rec{align-items:center;margin-bottom:clamp(28px,3.4vw,48px)}
+.ab-society .st-rec{margin-bottom:clamp(36px,4.4vw,60px)}
+.ab-mean{max-width:34em;margin-bottom:clamp(16px,2vw,28px)}
+.ab-gos--soc{margin-bottom:clamp(8px,1vw,16px)}
+.ab-story .st-folk .ab-prize{max-width:34em}
+.ab-story .st-wrap .c-cta{margin-top:clamp(34px,4vw,56px)}
+.ab-story .ab-society .c-cta{margin-top:clamp(20px,2.4vw,32px)}
+/* the logo: same seven rows as the old page, a little calmer inside About */
+.ab-in-about .ab-logo-top{align-items:center}
+.ab-in-about .ab-emblem-wrap{width:min(100%,420px)}
+.ab-in-about .ab-m{padding-block:clamp(24px,3.6vw,52px)}
+.ab-in-about .ab-n{font-size:clamp(48px,6vw,92px)}
+.ab-in-about .ab-m h3{font-size:clamp(28px,3.4vw,52px);line-height:1;letter-spacing:var(--track-display);max-width:none;font-weight:var(--w-display,600)}
+.ab-in-about .ab-pr--xl{width:min(100%,clamp(150px,22vw,320px));height:clamp(150px,22vw,320px)}
+.ab-in-about ol{border-top:2px solid var(--ink)}
+@media (max-width:980px){.ab-in-about .ab-m .ab-pr--xl{width:min(55vw,220px);height:min(55vw,220px)}}
+html:lang(hi):not(#_) body.chhaap .ab-in-about .ab-m h3,
+html:lang(kn):not(#_) body.chhaap .ab-in-about .ab-m h3,
+html:lang(hi):not(#_) body.chhaap .ab-sub,
+html:lang(kn):not(#_) body.chhaap .ab-sub{line-height:1.3}
+html:lang(hi) body.chhaap .ab-in-about .ab-m h3,
+html:lang(kn) body.chhaap .ab-in-about .ab-m h3{font-size:clamp(26px,3.2vw,46px);padding-top:.12em}
+html:lang(hi):not(#_) body.chhaap .ab-jump a,
+html:lang(kn):not(#_) body.chhaap .ab-jump a,
+html:lang(hi):not(#_) body.chhaap .ab-jump-h,
+html:lang(kn):not(#_) body.chhaap .ab-jump-h{line-height:1.45}
+html:lang(hi) body.chhaap .ab-jump a,html:lang(kn) body.chhaap .ab-jump a{padding-block:6px}
+/* the old site css parks sections from the 3rd on with a 1000px placeholder, so a long page grew while it was read; About is long, so its sections just render */
+.js:not(.all) main.ab-story>section{content-visibility:visible;contain-intrinsic-size:auto}
+.ab-story .c-split{border-bottom:0}
