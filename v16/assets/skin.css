@@ -1,0 +1,502 @@
+/* skin.css: the Sandal look (v16). Palette and type follow the Sandaura shop: ivory, beige, near-black, gold; one deep green for plants.
+   Titles: a light flared face (Marcellus, free; the shop's Arpona needs an Adobe Fonts licence for this domain, then change --title only).
+   Everything else: Archivo, the shop's own text face. Source: _tools/skin.css; built by _tools/build_sandal.py. */
+/* digits, comma and plus are left out of Marcellus on purpose: its 0 looks like O and its 1 like I; Archivo draws them */
+@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(fonts/marcellus-latin.woff2) format('woff2');unicode-range:U+0000-002A,U+002D-002F,U+003A-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Marcellus';font-weight:400;font-display:swap;src:url(fonts/marcellus-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+1E00-1E9F,U+1EF2-1EFF}
+@font-face{font-family:'Archivo';font-weight:400 700;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:'Archivo';font-weight:400 700;font-display:swap;src:url(fonts/archivo-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113}
+/* the old production sheet asks for 'Anek Latin' and 'Chhaap Head' by name */
+:root:root{
+  --paper:#fcf6ec;--paper-2:#f5e8d5;--paper-3:#f0e2c8;--pale:#fffdf9;--ink:#27221a;--black:#191511;--espresso:#241e16;
+  --madder:#27221a;--madder-dk:#3d3529;--terra:#d2942d;--bronze:#85550f;--indigo:#1f3d2b;--leaf:#4d7a3a;--soft:#e6d8c0;--mute:#665948;
+  --line:#dfd0b6;--edge-in:#8f8067;
+  --title:'Marcellus','Archivo',Georgia,serif;--text:'Archivo',system-ui,'Segoe UI',Arial,sans-serif;
+  --font:var(--text);--body:var(--text);--font-2:var(--title);--head:var(--title);
+  --w-display:400;--w-head:400;--hw:400;--w-label:500;--w-strong:600;--track-display:-.022em;--track-head:-.018em;
+  --rule:#dfd0b6;--f-bg:#fcf6ec;--f-ink:#27221a;--f-soft:#665948}
+:root:root:lang(hi){--title:'Chhaap Dv Serif','Marcellus','Archivo',Georgia,serif;--text:'Chhaap Dv','Archivo',system-ui,'Segoe UI',Arial,sans-serif;--track-display:0;--track-head:0;--w-head:500;--w-display:500;--hw:500}
+:root:root:lang(kn){--title:'Marcellus','Chhaap Kn Serif','Archivo',Georgia,serif;--text:'Archivo','Chhaap Kn',system-ui,'Segoe UI',Arial,sans-serif;--track-display:0;--track-head:0;--w-head:500;--w-display:500;--hw:500}
+body{font-family:var(--text);color:var(--ink);background:var(--paper)}
+:root:root :is(h1,h2,h3,h4){font-family:var(--title);font-weight:400}
+:root:root:is(:lang(hi),:lang(kn)) :is(h1,h2,h3,h4){font-weight:500}
+html:lang(en) :is(h1,h2){letter-spacing:-.022em;line-height:1.12}
+html:lang(en) h3{letter-spacing:-.012em;line-height:1.2}
+::selection{background:var(--terra);color:var(--black)}
+:root:root .band,:root:root [class*="c-edge"],:root:root .field,:root:root .site-footer::before{display:none}
+
+/* buttons: the shop's small black capitals */
+:root:root .btn{background:var(--black);color:var(--pale);border:1px solid var(--black);border-radius:5px;min-height:50px;padding:0 26px;font-family:var(--text);font-weight:600;font-size:14px;transform:none;transition:background-color .2s,color .2s,border-color .2s}
+html:lang(en) .btn,html:lang(en) .menu-btn{letter-spacing:.045em;text-transform:uppercase}
+:root:root:is(:lang(hi),:lang(kn)) .btn{font-size:16px}
+:root:root .btn:hover{background:var(--madder-dk);border-color:var(--madder-dk);transform:none}
+:root:root .btn:active{transform:translateY(1px)}
+:root:root .btn:disabled{background:#cfc4b3;color:#4a4234;border-color:#8f8371}
+:root:root .btn-ghost{background:transparent;color:var(--ink);border-color:var(--edge-in)}
+:root:root .btn-ghost:hover{background:var(--paper-2);border-color:var(--ink);color:var(--ink)}
+:root:root .btn-head{min-height:46px;padding:0 20px;font-size:13px}
+:root:root:is(:lang(hi),:lang(kn)) .btn-head{font-size:15px}
+:root:root :is(.link,.c-link){text-decoration-thickness:1px;text-decoration-color:var(--terra)}
+
+/* header */
+:root:root .site-header{background:var(--paper);border-bottom:1px solid var(--line)}
+:root:root .site-header .lang summary{border:1px solid var(--line);background:transparent;border-radius:5px;font-weight:500}
+:root:root .site-header .lang details[open]>summary{background:var(--paper-2);color:var(--ink)}
+:root:root .has-sub>ul,:root:root .lang-list{border:1px solid var(--line);border-radius:6px;background:var(--pale);box-shadow:0 18px 40px -18px rgba(39,34,26,.35)}
+:root:root :is(.has-sub>ul,.lang-list) a{border-radius:4px}
+:root:root :is(.has-sub>ul,.lang-list) a:hover{background:var(--paper-2);color:var(--ink)}
+@media (min-width:1181px){html:lang(en) .site-header .nav>li>:is(a,button){font-size:15px;font-weight:500}
+  :root:root .site-header .nav>li>:is(a,button):hover{color:var(--bronze)}}
+@media (max-width:1180px){
+  :root:root .menu-btn{background:var(--black);border:1px solid var(--black);border-radius:5px;font-size:14px}
+  .js:root .site-header #nav,:root:root .site-header.is-open{background:var(--espresso)}
+  :root:root .site-header.is-open{border-bottom-color:var(--espresso)}
+  :root:root .is-open .lang summary{color:var(--pale);border-color:rgba(255,253,249,.5)}
+  :root:root .is-open .lang details[open]>summary{background:var(--pale);color:var(--ink)}
+  :root:root .has-sub>ul{background:none;border:0;box-shadow:none}
+  :root:root .has-sub>ul a:hover{background:none;color:var(--pale)}
+  :root:root .nav-act .btn{background:var(--pale);color:var(--black);border-color:var(--pale)}}
+
+/* footer: light, like the shop */
+:root:root .site-footer{background:var(--paper);color:var(--ink);border-top:1px solid var(--line)}
+:root:root .site-footer :is(a,ul li a,.f-visit>a,.f-links a,.f-phone){color:var(--ink)}
+:root:root .site-footer a:hover{color:var(--bronze)}
+:root:root .site-footer h3{font-family:var(--text);font-weight:600;font-size:14px;color:var(--bronze);border-bottom:1px solid var(--line)}
+html:lang(en) .site-footer h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+:root:root .site-footer :is(address,.f-legal,.f-links p){color:var(--mute)}
+:root:root .site-footer .news{background:var(--paper-2);border:0;border-radius:6px}
+:root:root .site-footer .news .btn{color:var(--pale)}
+:root:root .f-end{border-top:1px solid var(--line)}
+:root:root .site-footer .f-logo img{border:0;background:none;padding:0}
+:root:root .f-phone{font-family:var(--title);font-weight:400}
+
+/* fields */
+:root:root :is(.enq,.c-enq,.news) :is(input:not([type=checkbox],[type=radio]),select,textarea){border:1px solid var(--edge-in);border-radius:5px;background-color:var(--pale)}
+:root:root :is(.enq,.c-enq,.news) :is(input,select,textarea):focus{outline:2px solid var(--indigo);outline-offset:2px;border-color:var(--indigo)}
+:root:root :is(.enq,.c-enq,.news) [aria-invalid=true]{border:2px solid #b3261e;background-color:#fbe6e0}
+
+/* small capital labels, where the page already has a label (English only: the other scripts have no capitals) */
+html:lang(en) :is(.cloth dt,.gl,.c-gl,.st-tag,.stepn,.role,.c-role,.st-role,.trail,.c-trail,.vn,.c-vn){font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+html:lang(en) :is(.cloth dt,.c-cloth dt){max-width:42ch;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+/* the story: three names */
+:root:root .st{background:var(--paper-2)}
+:root:root .st-chain::before{border-top:1px solid var(--terra)}
+:root:root .st-tag{background:var(--paper);border:1px solid var(--line);border-radius:5px;min-height:38px;font-weight:600}
+:root:root .st-mat{border:1px solid var(--line);border-radius:6px}
+:root:root .st-chain>li:nth-child(n) .st-mat{margin-top:0}
+:root:root .st-chain>li:nth-child(2) .st-mat{background:var(--indigo);border-color:var(--indigo)}
+:root:root .st-chain>li:nth-child(3) .st-mat{background:var(--espresso);border-color:var(--espresso)}
+:root:root .st-mat p{font-weight:400}
+:root:root .st-mat .st-pr{color:var(--bronze)}
+:root:root .st-chain>li:nth-child(n+2) .st-mat .st-pr{color:var(--terra)}
+:root:root .st-ph{border:0;border-radius:6px;padding:0;overflow:hidden;background:var(--paper-2)}
+:root:root .st .st-ph{background:var(--paper-3)}
+:root:root .st-role{color:var(--bronze);background:none;border:0;padding:0}
+:root:root :is(.st-note,.st-also){border:1px solid var(--line);border-radius:6px}
+:root:root .st-go{text-decoration-thickness:1px;text-decoration-color:var(--terra)}
+
+/* ===== inner pages ===== */
+/* buttons that stand on a dark ground turn light, as on the shop's photos */
+:root:root :is(.c-top--madder,.c-top--indigo,.c-sec--indigo,.c-sec--madder,.c-sec--ink,.top-cloth,.c-cta) .btn:not(.enq .btn,.c-enq .btn){background:var(--pale);color:var(--black);border-color:var(--pale)}
+:root:root :is(.c-top--madder,.c-top--indigo,.c-sec--indigo,.c-sec--madder,.c-sec--ink,.top-cloth) .btn:not(.enq .btn,.c-enq .btn):hover{background:var(--terra);border-color:var(--terra)}
+:root:root :is(.c-top--madder,.c-sec--madder,.c-sec--ink){background:var(--espresso)}
+:root:root #shop.c-sec--indigo{background:var(--espresso)}
+:root:root .c-top{border-bottom:1px solid var(--line)}
+:root:root :is(.c-top-pic,.c-fig .c-fig-img,.c-mats .c-mat){border:0;border-radius:6px;padding:0;overflow:hidden}
+:root:root .c-top-print svg{color:#96651a}
+:root:root .c-top--indigo .c-top-print svg,:root:root .c-top--madder .c-top-print svg{color:var(--terra)}
+/* section headings: a title over a hairline, nothing more */
+:root:root .c-head{border-bottom:1px solid var(--line)}
+:root:root .c-head::after{display:none}
+:root:root :is(.c-sec--indigo,.c-sec--madder,.c-sec--ink) .c-head{border-bottom-color:rgba(255,253,249,.3)}
+:root:root .c-head .c-stamp,:root:root h2 .c-stamp{display:none}
+:root:root .lp-edge.c-sec--paper2{background-image:none}
+/* the Learn shelf: three flat cards */
+:root:root .lp-shelf{border-bottom:0;padding:0;align-items:stretch;gap:clamp(18px,2vw,28px)}
+:root:root .lp-shelf li a{border:1px solid var(--line);border-radius:6px;min-height:clamp(280px,24vw,360px);background:var(--paper-3);color:var(--ink)}
+:root:root .lp-shelf li:nth-child(2) a{background:var(--indigo);color:var(--pale);border-color:var(--indigo)}
+:root:root .lp-shelf li a:is(:hover,:focus-visible){translate:0 0}
+:root:root .lp-shelf li svg:not(.arw){color:var(--bronze)}
+:root:root .lp-shelf li:nth-child(2) svg:not(.arw){color:var(--terra)}
+/* the Learn topics: one gold hairline each */
+:root:root .lp-topic{border-top:2px solid var(--terra)}
+:root:root .lp-topic li{border-radius:5px}
+/* contact page: the same light ground as "talk to us" on the home page */
+:root:root .sv-contact h1{color:var(--ink)}
+:root:root .sv-contact .sv-cprint svg{color:var(--bronze);fill:currentColor}
+:root:root .c-sheet.sv-addr{padding:0}
+:root:root .c-sheet.sv-addr .c-sheet-in{border:0}
+/* loud gold slabs become quiet beige panels with a gold line */
+:root:root :is(.sv-say,.st-say){background:var(--paper-3);border:0;border-left:2px solid var(--terra);border-radius:6px}
+:root:root :is(.sv-r3 a,.sv-t1 a,.sv-tags li:nth-child(3n+1),.st-tiles>.st-s-govt,.st-card--paper .st-ch,.c-b3 .c-tx){background:var(--paper-3);color:var(--ink)}
+:root:root .sv-r3 a .c-print{color:var(--bronze)}
+:root:root :is(.sv-reach,.sv-ways,.sv-next) a{border-radius:6px}
+:root:root .st-band.c-sec--indigo{background:var(--paper-3);color:var(--ink)}
+:root:root :is(.c-mats .c-mat,.c-mats>*,.c-mats li){translate:0 0}
+/* service cards: title, then the service name as a quiet subtitle (title, subtitle, info) */
+html:lang(en) .sv-ask+h3{font-family:var(--text);font-weight:600!important;font-size:17px;letter-spacing:0;line-height:1.4}
+:root:root .sv-look li:nth-child(2){margin-top:0}
+/* Our Work: the photo fills its card, edge to edge */
+:root:root .ww-card-ph{display:block;padding:0;min-height:0;height:clamp(230px,21vw,320px)}
+:root:root .ww-card-mats{height:100%;gap:3px;align-items:stretch}
+:root:root .ww-card-mats .ww-mat{flex:1 1 0;min-width:0;height:100%;padding:0;border:0;margin:0;translate:0 0}
+:root:root .ww-card-mats .ww-mat .ww-ph{height:100%;width:100%;aspect-ratio:auto}
+:root:root .ww-card-mats,:root:root .ww-card-mats :is(.ww-mat,.ww-ph){max-width:none;width:100%}
+:root:root .ww-card-print{display:none}
+:root:root .ww-say{border-top:0;padding-top:0}
+:root:root .ww-ledger{outline:0;border-radius:6px}
+:root:root .ww-ledger::before,:root:root .ww-ledger::after{display:none}
+:root:root .ww-next-ph .ww-mat{padding:0;border:0;border-radius:6px;overflow:hidden}
+:root:root .ww-card{border-radius:6px;overflow:hidden}
+:root:root .ww-table .ww-mat{translate:0 0;padding:0;border:0;border-radius:6px;overflow:hidden}
+:root:root .ww-pick button{border-radius:5px;translate:0 0}
+/* guides: one hairline between chapters, dotted words underlined under the word */
+:root:root #main.gd-g .gd>section::after{display:none}
+:root:root #main.gd-g .gd>section#sources>h2::before,:root:root #main.gd-g .gd>section>h2::before{background:var(--espresso)}
+:root:root .hl-term{border:0;text-decoration:underline dotted var(--bronze) 1.5px;text-underline-offset:4px}
+:root:root #main.lp .lc-flow li[aria-current=step] .lc-we{color:var(--pale)!important}
+:root:root #main.gd-g :is(.hl-glance,.hl-glance::before){border-top-width:1px}
+:root:root .st-law .st-tag{background:var(--espresso);color:var(--pale)}
+:root:root .ww-ledger dd,:root:root .rw-pair b{font-family:var(--title);font-weight:400!important}
+:root:root .sv-pair p b{font-weight:400}
+:root:root .hl-flow li[aria-current=step] .hl-sbtn{background:var(--espresso);color:var(--pale)}
+:root:root .hl-flow li[aria-current=step] .hl-sbtn *{color:var(--pale)!important}
+:root:root .c-cta{background:var(--indigo);color:var(--pale);border:0}
+:root:root .c-cta .c-print{color:#7fa08a;opacity:.4}
+/* figures and questions in the guides: the title weight, never heavy */
+html:lang(en) :is(.lu-count,.hp-cap,.ak-card-h,.hl-pickq,.hl-sx,.cp-pt,.so-zp,.rw-head,.hp-rn) b,html:lang(en) :is(.lu-count,.sp-warn h2,.ww-facts dd,.rw-foot,.sv-safe,.hp-rn a){font-weight:500!important}
+:root:root .c-cta small{color:var(--soft)}
+html:lang(en) .c-cta small{font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+:root:root :is(.c-prevnext a,.c-acc details,.c-note,.c-scroll,.c-sheet,.c-roots,.chhaap main details){border-radius:6px}
+
+/* ===== the sections ===== */
+/* section titles stand alone, as in the shop; the stamped picture beside them goes */
+:root:root h2 .stamp{display:none}
+
+/* hero */
+:root:root .emblem{fill:#96651a}
+:root:root .press::before{background:var(--paper-2)}
+:root:root .emblem a:is(:hover,:focus-visible){fill:var(--indigo)}
+html:lang(en) .hero h1{font-size:clamp(40px,4.9vw,74px);line-height:1.1}
+:root:root .hero .lead{color:var(--mute)}
+
+/* numbers */
+:root:root .cloth{background:var(--paper-2);color:var(--ink);border-top:1px solid var(--line)}
+:root:root .cloth dl>div{border-color:var(--line)}
+:root:root .cloth dd{font-weight:400}
+:root:root .cloth dt{color:var(--mute)}
+:root:root .cloth :focus-visible{outline-color:var(--indigo)}
+/* the running line: the shop's gold strip */
+:root:root .steps{background:var(--terra);color:var(--black);border:0}
+html:lang(en) .loop ol{font-size:clamp(18px,1.5vw,22px);letter-spacing:0}
+:root:root .loop li::after{width:6px;height:6px;border:0;background:var(--black);scale:1}
+:root:root .steps .pp{background:transparent;color:var(--black);border:1px solid var(--black);border-radius:5px;font-size:14px;min-height:44px}
+:root:root .steps .pp:hover{background:var(--black);color:var(--pale)}
+:root:root .steps :focus-visible{outline-color:var(--black)}
+
+/* who we help */
+:root:root .bands{border-top:0}
+:root:root .bands li{border-bottom:0}
+:root:root .bands li .ph{border:0}
+:root:root .bands .tx{background:var(--paper-2);color:var(--ink)}
+:root:root .bands .b2 .tx,:root:root .bands .b3 .tx{background:var(--paper-3)}
+:root:root .bands a:hover .tx{background:#ebdab9}
+:root:root .bands .print{color:var(--bronze);opacity:.2}
+:root:root .bands .b2 .print,:root:root .bands .b4 .print{color:var(--leaf);opacity:.24}
+:root:root .bands .tx p{color:var(--mute)}
+:root:root .bands :focus-visible,:root:root .bands a:focus-visible{outline-color:var(--indigo)}
+:root:root .gob{border:1px solid currentColor}
+:root:root .bands a:hover .gob{background:var(--black);color:var(--pale);border-color:var(--black)}
+
+/* services */
+:root:root .svc{background:var(--pale)}
+:root:root .sv>a{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;transform:none;transition:background-color .2s}
+:root:root .sv>a:hover{background:var(--paper-2);transform:none}
+:root:root .sv-plant>a{background:var(--espresso);color:var(--pale);border-color:var(--espresso)}
+:root:root .sv-plant>a:hover{background:#322a1f}
+:root:root li.sv-mature>a,:root:root li.sv-advice>a{background:var(--paper-2)}
+:root:root :is(li.sv-mature,li.sv-advice)>a:hover{background:var(--paper-3)}
+:root:root .sv .print{color:var(--bronze)}
+:root:root .sv-plant .print{color:var(--terra)}
+:root:root :is(.sv-land,.sv-care,.sv-train) .print{color:var(--leaf)}
+:root:root .sv a:hover .print{transform:none}
+:root:root .sv p{color:var(--mute)}
+:root:root .sv-plant p{color:var(--soft)}
+:root:root .sv .price,:root:root .plans .amt{border:1px solid currentColor;border-radius:5px;color:inherit}
+:root:root .sv .gob{background:transparent;color:inherit;border:1px solid currentColor}
+:root:root .sv a:hover .gob{background:var(--black);color:var(--pale);border-color:var(--black);transform:none}
+:root:root .sv-plant a:hover .gob{background:var(--pale);color:var(--black);border-color:var(--pale)}
+
+/* plans */
+:root:root .plans li{border:1px solid var(--line);border-radius:6px}
+:root:root .plans li.gold{background:var(--paper-3);color:var(--ink)}
+:root:root .plans li.prem{background:var(--espresso);color:var(--pale);border-color:var(--espresso);margin-top:0}
+:root:root .plans h3{font-weight:400}
+html:lang(en) .plans h3{font-size:clamp(40px,4.6vw,68px);line-height:1.1}
+:root:root .gold h3 span{background:none;color:inherit;border:0;padding:0}
+:root:root .prem h3 span{color:#e3ae52;border:0;padding:0}
+:root:root .plans .pp-print{color:var(--bronze);opacity:.16}
+:root:root .plans .prem .pp-print{color:var(--terra);opacity:.22}
+:root:root .plans .min{background:transparent;color:inherit;border:0;padding:0;font-size:15px}
+:root:root .plans .x{border-top:1px solid currentColor}
+:root:root .plans-end{border-top:1px solid var(--line)}
+:root:root .plans-end p{font-family:var(--text);font-weight:400;color:var(--mute)}
+html:lang(en) .plans-end p{font-size:18px;letter-spacing:0}
+
+/* why: the one green section */
+:root:root .why{background:var(--indigo);color:var(--pale)}
+:root:root .why li{border-color:rgba(255,253,249,.28)}
+:root:root .why li::before{width:8px;height:8px;top:24px;left:4px;border:0;background:var(--terra)}
+:root:root .why-pr .print{color:var(--terra)}
+:root:root .quote{background:var(--paper);border:0;border-radius:6px}
+:root:root .quote figcaption{border-top:1px solid var(--line);color:var(--mute)}
+
+/* work */
+:root:root .work{background:var(--paper)}
+:root:root .mat{background:none;border:0;padding:0}
+:root:root .mat+.mat{margin-left:10px}
+:root:root .mat:nth-child(2){translate:0 0}
+:root:root .mat .ph{border-radius:5px}
+:root:root .mat .kph{background:var(--paper-2);color:var(--leaf);border-radius:5px}
+:root:root .pile{padding:0 0 18px}
+:root:root .card{background:none;border:0;padding:0}
+:root:root .card .nm{font-family:var(--title);font-weight:400}
+:root:root .card .ln{color:var(--mute);margin-top:4px}
+
+/* reviews */
+:root:root .rev{background:var(--pale)}
+:root:root .rc>figure{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+:root:root .vid{border-bottom:0}
+:root:root .vid .play{background:var(--pale);color:var(--black);border:0;border-radius:5px;min-height:50px;font-size:15px;padding:0 22px 0 16px}
+:root:root .vid .play:hover{background:var(--terra);transform:none}
+:root:root .vid .play svg{width:20px;height:20px}
+:root:root .vn{background:rgba(25,21,17,.78);color:var(--pale);border:0;border-radius:0 0 5px 0;font-size:14px}
+:root:root .smp{background:var(--paper-3);border:0;border-radius:4px;font-weight:500;font-size:13px}
+:root:root .qm{fill:var(--terra)}
+:root:root .rc blockquote+.by,:root:root .rc-t .by{border-top:1px solid var(--line)}
+:root:root .rc .by{color:var(--mute);font-size:15px}
+:root:root .rc .by b{color:var(--ink)}
+:root:root .rc-p .pic{border:0}
+
+/* people */
+:root:root .ppl{background:var(--paper);color:var(--ink)}
+:root:root .ppl .ph{background:var(--paper-2);border:0;border-radius:6px;padding:0;overflow:hidden}
+:root:root .ppl :is(.role,.fact){color:var(--mute)}
+:root:root .ppl .role{color:var(--bronze)}
+:root:root .cw-chair .role{background:none;border:0;padding:0}
+:root:root .cw-chair .fact{border-left:0;padding-left:0}
+:root:root .gl{border-bottom:1px solid var(--line);font-weight:500;color:var(--mute);font-size:15px}
+:root:root .gl::before,:root:root .gl::after{display:none}
+:root:root .ppl .link{color:var(--ink)}
+:root:root .ppl .link:hover{color:var(--bronze)}
+:root:root .ppl :focus-visible{outline-color:var(--indigo)}
+:root:root .ssi{background:var(--paper-2);border:0;border-radius:6px}
+:root:root .ssi:hover{background:var(--paper-3)}
+
+/* learn */
+:root:root .shelf{border-bottom:0;padding:0;align-items:stretch;gap:clamp(18px,2vw,28px)}
+:root:root .shelf a{border:1px solid var(--line);border-radius:6px;min-height:clamp(280px,24vw,360px);transition:background-color .2s}
+:root:root .shelf .l1 a{background:var(--paper-3);color:var(--ink)}
+:root:root .shelf .l2 a{background:var(--indigo);color:var(--pale);border-color:var(--indigo)}
+:root:root .shelf .l3 a{background:var(--paper-3);color:var(--ink)}
+:root:root .shelf :is(.l1,.l3) a:hover{background:#ebdab9}
+:root:root .shelf .l2 a:hover{background:#2a5039}
+:root:root .shelf a:is(:hover,:focus-visible){translate:0 0}
+:root:root .shelf .pb svg{color:var(--bronze);opacity:1}
+:root:root .shelf .l2 .pb svg{color:var(--terra)}
+
+/* Sandaura: dark, so the gold and the photos carry it */
+:root:root .sand.sand-x{background:var(--espresso);color:var(--pale)}
+:root:root .sand-x .btn{background:var(--pale);color:var(--black);border-color:var(--pale);min-height:56px;padding:0 32px}
+:root:root .sand-x .btn:hover{background:var(--terra);border-color:var(--terra);color:var(--black)}
+html:lang(en) .sand-x h2{font-size:clamp(40px,4.6vw,68px);line-height:1.1}
+:root:root .sand-x .lead{color:var(--soft)}
+:root:root .sand-x .tagl{border-left:0;padding-left:0;color:#e3ae52;font-weight:500}
+:root:root .sand-hero,:root:root .sand-x .gal-run li a{background:none;border:0;padding:0;border-radius:6px;overflow:hidden}
+:root:root .sand-hero:hover,:root:root .sand-x .gal-run li a:hover{transform:none}
+:root:root .sand-hero img,:root:root .gal-run li img{transition:transform .6s var(--e)}
+:root:root .sand-hero:hover img,:root:root .gal-run li a:hover img{transform:scale(1.03)}
+:root:root .sand-hero::after,:root:root .gal-run li a::after{border:0;border-radius:0 0 0 6px;background-color:var(--pale)}
+
+/* talk */
+:root:root .talk{background:var(--paper-2);color:var(--ink);border:0}
+:root:root .talk .link{color:var(--ink)}
+:root:root .talk .link:hover{color:var(--bronze)}
+:root:root .talk .or .link{font-family:var(--title);font-weight:400}
+:root:root .talk :focus-visible{outline-color:var(--indigo)}
+:root:root .talk .enq{background:var(--pale);border:1px solid var(--line);border-radius:6px}
+:root:root .stepn{color:var(--bronze)}
+@media (max-width:700px){
+:root:root .bands .print,:root:root .bands .b2 .print,:root:root .bands .b4 .print{opacity:.13}
+:root:root .cloth dl>div:last-child{border-left:0;padding-left:0}
+}
+/* Hindi and Kannada titles: the same light weight on every page as on the home page */
+html:is(:lang(hi),:lang(kn)):not(#_) body :is(h1,h2,h3,h4,.big,.st-nm a,.st-h3t,.lp-pt b,.c-cta b,.ak-card-h b,.hl-pickq b,.cp-pt b,.so-zp b,.hp-cap b,.hp-rn a){font-weight:500!important;font-family:var(--title)!important}
+:root:root :is(.trail,.c-trail) a{min-width:44px}
+
+/* the same rules with the inner pages' c- class names */
+
+/* ===== the sections ===== */
+/* section titles stand alone, as in the shop; the stamped picture beside them goes */
+:root:root h2 .c-stamp{display:none}
+
+/* hero */
+:root:root .emblem{fill:#96651a}
+:root:root .press::before{background:var(--paper-2)}
+:root:root .emblem a:is(:hover,:focus-visible){fill:var(--indigo)}
+html:lang(en) .hero h1{font-size:clamp(40px,4.9vw,74px);line-height:1.1}
+:root:root .hero .lead{color:var(--mute)}
+
+/* numbers */
+:root:root .c-cloth{background:var(--paper-2);color:var(--ink);border-top:1px solid var(--line)}
+:root:root .c-cloth dl>div{border-color:var(--line)}
+:root:root .c-cloth dd{font-weight:400}
+:root:root .c-cloth dt{color:var(--mute)}
+:root:root .c-cloth :focus-visible{outline-color:var(--indigo)}
+/* the running line: the shop's gold strip */
+:root:root .c-steps{background:var(--terra);color:var(--black);border:0}
+html:lang(en) .c-loop ol{font-size:clamp(18px,1.5vw,22px);letter-spacing:0}
+:root:root .c-loop li::after{width:6px;height:6px;border:0;background:var(--black);scale:1}
+:root:root .c-steps .c-pp{background:transparent;color:var(--black);border:1px solid var(--black);border-radius:5px;font-size:14px;min-height:44px}
+:root:root .c-steps .c-pp:hover{background:var(--black);color:var(--pale)}
+:root:root .c-steps :focus-visible{outline-color:var(--black)}
+
+/* who we help */
+:root:root .c-bands{border-top:0}
+:root:root .c-bands li{border-bottom:0}
+:root:root .c-bands li .c-ph{border:0}
+:root:root .c-bands .c-tx{background:var(--paper-2);color:var(--ink)}
+:root:root .c-bands .c-b2 .c-tx,:root:root .c-bands .c-b3 .c-tx{background:var(--paper-3)}
+:root:root .c-bands a:hover .c-tx{background:#ebdab9}
+:root:root .c-bands .c-print{color:var(--bronze);opacity:.2}
+:root:root .c-bands .c-b2 .c-print,:root:root .c-bands .c-b4 .c-print{color:var(--leaf);opacity:.24}
+:root:root .c-bands .c-tx p{color:var(--mute)}
+:root:root .c-bands :focus-visible,:root:root .c-bands a:focus-visible{outline-color:var(--indigo)}
+:root:root .c-gob{border:1px solid currentColor}
+:root:root .c-bands a:hover .c-gob{background:var(--black);color:var(--pale);border-color:var(--black)}
+
+/* services */
+:root:root .c-svc{background:var(--pale)}
+:root:root .c-sv>a{background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:6px;transform:none;transition:background-color .2s}
+:root:root .c-sv>a:hover{background:var(--paper-2);transform:none}
+:root:root .c-sv-plant>a{background:var(--espresso);color:var(--pale);border-color:var(--espresso)}
+:root:root .c-sv-plant>a:hover{background:#322a1f}
+:root:root li.c-sv-mature>a,:root:root li.c-sv-advice>a{background:var(--paper-2)}
+:root:root :is(li.c-sv-mature,li.c-sv-advice)>a:hover{background:var(--paper-3)}
+:root:root .c-sv .c-print{color:var(--bronze)}
+:root:root .c-sv-plant .c-print{color:var(--terra)}
+:root:root :is(.c-sv-land,.c-sv-care,.c-sv-train) .c-print{color:var(--leaf)}
+:root:root .c-sv a:hover .c-print{transform:none}
+:root:root .c-sv p{color:var(--mute)}
+:root:root .c-sv-plant p{color:var(--soft)}
+:root:root .c-sv .c-price,:root:root .c-plans .c-amt{border:1px solid currentColor;border-radius:5px;color:inherit}
+:root:root .c-sv .c-gob{background:transparent;color:inherit;border:1px solid currentColor}
+:root:root .c-sv a:hover .c-gob{background:var(--black);color:var(--pale);border-color:var(--black);transform:none}
+:root:root .c-sv-plant a:hover .c-gob{background:var(--pale);color:var(--black);border-color:var(--pale)}
+
+/* plans */
+:root:root .c-plans li{border:1px solid var(--line);border-radius:6px}
+:root:root .c-plans li.c-gold{background:var(--paper-3);color:var(--ink)}
+:root:root .c-plans li.c-prem{background:var(--espresso);color:var(--pale);border-color:var(--espresso);margin-top:0}
+:root:root .c-plans h3{font-weight:400}
+html:lang(en) .c-plans h3{font-size:clamp(40px,4.6vw,68px);line-height:1.1}
+:root:root .c-gold h3 span{background:none;color:inherit;border:0;padding:0}
+:root:root .c-prem h3 span{color:#e3ae52;border:0;padding:0}
+:root:root .c-plans .c-pp-print{color:var(--bronze);opacity:.16}
+:root:root .c-plans .c-prem .c-pp-print{color:var(--terra);opacity:.22}
+:root:root .c-plans .c-min{background:transparent;color:inherit;border:0;padding:0;font-size:15px}
+:root:root .c-plans .c-x{border-top:1px solid currentColor}
+:root:root .c-plans-end{border-top:1px solid var(--line)}
+:root:root .c-plans-end p{font-family:var(--text);font-weight:400;color:var(--mute)}
+html:lang(en) .c-plans-end p{font-size:18px;letter-spacing:0}
+
+/* why: the one green section */
+:root:root .c-why{background:var(--indigo);color:var(--pale)}
+:root:root .c-why li{border-color:rgba(255,253,249,.28)}
+:root:root .c-why li::before{width:8px;height:8px;top:24px;left:4px;border:0;background:var(--terra)}
+:root:root .c-why-pr .c-print{color:var(--terra)}
+:root:root .c-quote{background:var(--paper);border:0;border-radius:6px}
+:root:root .c-quote figcaption{border-top:1px solid var(--line);color:var(--mute)}
+
+/* work */
+:root:root .c-work{background:var(--paper)}
+:root:root .c-mat{background:none;border:0;padding:0}
+:root:root .c-mat+.c-mat{margin-left:10px}
+:root:root .c-mat:nth-child(2){translate:0 0}
+:root:root .c-mat .c-ph{border-radius:5px}
+:root:root .c-mat .c-kph{background:var(--paper-2);color:var(--leaf);border-radius:5px}
+:root:root .c-pile{padding:0 0 18px}
+:root:root .c-card{background:none;border:0;padding:0}
+:root:root .c-card .c-nm{font-family:var(--title);font-weight:400}
+:root:root .c-card .c-ln{color:var(--mute);margin-top:4px}
+
+/* reviews */
+:root:root .c-rev{background:var(--pale)}
+:root:root .c-rc>figure{background:var(--paper);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+:root:root .c-vid{border-bottom:0}
+:root:root .c-vid .c-play{background:var(--pale);color:var(--black);border:0;border-radius:5px;min-height:50px;font-size:15px;padding:0 22px 0 16px}
+:root:root .c-vid .c-play:hover{background:var(--terra);transform:none}
+:root:root .c-vid .c-play svg{width:20px;height:20px}
+:root:root .c-vn{background:rgba(25,21,17,.78);color:var(--pale);border:0;border-radius:0 0 5px 0;font-size:14px}
+:root:root .c-smp{background:var(--paper-3);border:0;border-radius:4px;font-weight:500;font-size:13px}
+:root:root .c-qm{fill:var(--terra)}
+:root:root .c-rc blockquote+.c-by,:root:root .c-rc-t .c-by{border-top:1px solid var(--line)}
+:root:root .c-rc .c-by{color:var(--mute);font-size:15px}
+:root:root .c-rc .c-by b{color:var(--ink)}
+:root:root .c-rc-p .c-pic{border:0}
+
+/* people */
+:root:root .c-ppl{background:var(--paper);color:var(--ink)}
+:root:root .c-ppl .c-ph{background:var(--paper-2);border:0;border-radius:6px;padding:0;overflow:hidden}
+:root:root .c-ppl :is(.c-role,.c-fact){color:var(--mute)}
+:root:root .c-ppl .c-role{color:var(--bronze)}
+:root:root .cw-chair .c-role{background:none;border:0;padding:0}
+:root:root .cw-chair .c-fact{border-left:0;padding-left:0}
+:root:root .gl{border-bottom:1px solid var(--line);font-weight:500;color:var(--mute);font-size:15px}
+:root:root .gl::before,:root:root .gl::after{display:none}
+:root:root .c-ppl .link{color:var(--ink)}
+:root:root .c-ppl .link:hover{color:var(--bronze)}
+:root:root .c-ppl :focus-visible{outline-color:var(--indigo)}
+:root:root .c-ssi{background:var(--paper-2);border:0;border-radius:6px}
+:root:root .c-ssi:hover{background:var(--paper-3)}
+
+/* learn */
+:root:root .c-shelf{border-bottom:0;padding:0;align-items:stretch;gap:clamp(18px,2vw,28px)}
+:root:root .c-shelf a{border:1px solid var(--line);border-radius:6px;min-height:clamp(280px,24vw,360px);transition:background-color .2s}
+:root:root .c-shelf .c-l1 a{background:var(--paper-3);color:var(--ink)}
+:root:root .c-shelf .c-l2 a{background:var(--indigo);color:var(--pale);border-color:var(--indigo)}
+:root:root .c-shelf .c-l3 a{background:var(--paper-3);color:var(--ink)}
+:root:root .c-shelf :is(.c-l1,.c-l3) a:hover{background:#ebdab9}
+:root:root .c-shelf .c-l2 a:hover{background:#2a5039}
+:root:root .c-shelf a:is(:hover,:focus-visible){translate:0 0}
+:root:root .c-shelf .c-pb svg{color:var(--bronze);opacity:1}
+:root:root .c-shelf .c-l2 .c-pb svg{color:var(--terra)}
+
+/* Sandaura: dark, so the gold and the photos carry it */
+:root:root .c-sand.sand-x{background:var(--espresso);color:var(--pale)}
+:root:root .sand-x .btn{background:var(--pale);color:var(--black);border-color:var(--pale);min-height:56px;padding:0 32px}
+:root:root .sand-x .btn:hover{background:var(--terra);border-color:var(--terra);color:var(--black)}
+html:lang(en) .sand-x h2{font-size:clamp(40px,4.6vw,68px);line-height:1.1}
+:root:root .sand-x .lead{color:var(--soft)}
+:root:root .sand-x .c-tagl{border-left:0;padding-left:0;color:#e3ae52;font-weight:500}
+:root:root .sand-hero,:root:root .sand-x .gal-run li a{background:none;border:0;padding:0;border-radius:6px;overflow:hidden}
+:root:root .sand-hero:hover,:root:root .sand-x .gal-run li a:hover{transform:none}
+:root:root .sand-hero img,:root:root .gal-run li img{transition:transform .6s var(--e)}
+:root:root .sand-hero:hover img,:root:root .gal-run li a:hover img{transform:scale(1.03)}
+:root:root .sand-hero::after,:root:root .gal-run li a::after{border:0;border-radius:0 0 0 6px;background-color:var(--pale)}
+
+/* talk */
+:root:root .c-talk{background:var(--paper-2);color:var(--ink);border:0}
+:root:root .c-talk .link{color:var(--ink)}
+:root:root .c-talk .link:hover{color:var(--bronze)}
+:root:root .c-talk .c-or .link{font-family:var(--title);font-weight:400}
+:root:root .c-talk :focus-visible{outline-color:var(--indigo)}
+:root:root .c-talk .c-enq{background:var(--pale);border:1px solid var(--line);border-radius:6px}
+:root:root .c-stepn{color:var(--bronze)}
+@media (max-width:700px){
+:root:root .c-bands .c-print,:root:root .c-bands .c-b2 .c-print,:root:root .c-bands .c-b4 .c-print{opacity:.13}
+:root:root .c-cloth dl>div:last-child{border-left:0;padding-left:0}
+}
+/* Hindi and Kannada titles: the same light weight on every page as on the home page */
+html:is(:lang(hi),:lang(kn)):not(#_) body :is(h1,h2,h3,h4,.big,.st-nm a,.st-h3t,.lp-pt b,.c-cta b,.ak-card-h b,.hl-pickq b,.cp-pt b,.so-zp b,.hp-cap b,.hp-rn a){font-weight:500!important;font-family:var(--title)!important}
+:root:root :is(.trail,.c-trail) a{min-width:44px}
