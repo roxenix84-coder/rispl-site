@@ -1,0 +1,268 @@
+/* inner.css: the pages inside. Each stands at one hour of the day the home page travels through: the ground is that hour's colour and
+   the light is still. Loaded after first-light.css and evening.css, whose parts these pages share. html.live = inner.js is running;
+   nothing waits for it, so a page whose script never arrives is still complete. */
+body.inner{--ground:var(--morning);--rule:rgba(133,85,15,.32);--in:clamp(64px,7.4vw,124px);background:var(--ground)}
+body.inner[data-hour=dawn]{--ground:#fbefe1}
+body.inner[data-hour=noon]{--ground:var(--noon)}
+body.inner[data-hour=after]{--ground:var(--after)}
+body.inner[data-hour=gold]{--ground:var(--goldlight)}
+body.inner[data-hour=amber]{--ground:var(--amberlight)}
+body.inner[data-hour=mist]{--ground:#fbf1df}
+html.mo.js:not(.live) body.inner [data-lit]{-webkit-mask-image:none;mask-image:none}
+
+/* header: a band of the page's own ground. The menu group this page belongs to is marked */
+.inner .top:not(.is-open):not(.is-night){background:var(--ground);background:color-mix(in srgb,var(--ground) 95%,transparent)}
+.nav .is-here>:is(a,button){text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:7px}
+.sub>ul [aria-current=page]{font-weight:600}
+
+/* the first screen: the page's name, one sentence, what to do, and one real photo running off the right edge.
+   The drawing from RISPL's logo that belongs to this page lies on the photo's corner, poured in sandalwood powder */
+.open{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);column-gap:clamp(28px,4.6vw,88px);padding-left:max(var(--gut),(100% - var(--max))/2);min-height:min(100vh - var(--top),940px);min-height:min(100svh - var(--top),940px);margin-bottom:clamp(40px,6vh,84px)}
+/* the shade of a tree that stands outside the page falls across its upper left corner: leaves and twigs, crisp by the corner, gone before the words end */
+.open::before{content:"";position:absolute;left:0;top:0;width:min(58vw,880px);height:100%;background:url(in/shade-a.webp) no-repeat 0 0/100% auto;opacity:.17;mix-blend-mode:multiply;pointer-events:none;-webkit-mask-image:linear-gradient(100deg,#000 46%,transparent 90%),linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(100deg,#000 46%,transparent 90%),linear-gradient(#000 62%,transparent 98%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.open-tx{--mute:#574b3b} /* small words that lie in the shade keep 4.5:1 on the darkest hour */
+.open-tx{position:relative;z-index:1;align-self:center;padding-block:clamp(24px,4.4vh,56px) clamp(48px,8vh,104px)}
+.open h1{font-size:clamp(44px,min(6vw,11.4vh),108px);line-height:.98;letter-spacing:-.035em;max-width:8.6em}
+.open h1.is-long{font-size:clamp(38px,min(4.6vw,9vh),84px);max-width:10.6em}
+.trail{margin-bottom:clamp(10px,2vh,24px);font-size:15.5px;color:var(--mute)}
+.trail ol{display:flex;flex-wrap:wrap;align-items:center}
+.trail li{display:flex;align-items:center}
+.trail li:not(:last-child)::after{content:"/";content:"/" / "";margin-inline:10px;color:var(--edge)} /* the stroke is not read out; it stays with the name before it when the line breaks */
+.trail a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;text-decoration:none}
+.trail a:hover{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:5px}
+.trail [aria-current]{color:var(--ink)}
+.aka{margin-top:14px;font-size:17px;color:var(--mute)}
+.open .lead{margin-top:clamp(16px,2.8vh,30px)}
+.facts-w{margin-top:14px;overflow-x:clip} /* cuts away the dot in front of the first fact on each line */
+.open .facts{margin-top:0}
+.open .calls{margin-top:clamp(20px,3.4vh,38px)}
+.open-pic{position:relative;min-height:clamp(380px,48vw,640px);background:var(--paper-3)}
+.open-pic>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 50%)}
+.open-fig{position:absolute;left:0;bottom:clamp(14px,3.4vh,40px);z-index:2;width:clamp(200px,min(24vw,40vh),400px);height:auto;transform:translateX(-54%);pointer-events:none}
+@media (max-width:1199px){.open-fig{width:clamp(170px,19vw,230px);transform:translateX(-32%)}}
+/* a page of words has no photo: its first screen is the words alone */
+.open--text{grid-template-columns:minmax(0,1fr);min-height:0;margin-bottom:0;padding-right:max(var(--gut),(100% - var(--max))/2)}
+.open--text .open-tx{align-self:start;padding-block:clamp(48px,9vh,116px) clamp(8px,2vh,24px)}
+.open--text h1{max-width:12em}
+.open--text::before{height:auto;aspect-ratio:800/608} /* a short first screen: the shade runs on past it and fades by itself, it is never cut off */
+.inner [data-print][hidden]{display:none}
+/* the photo comes up into its own light once; the drawing is poured from its middle outwards */
+@property --pour{syntax:"<number>";inherits:false;initial-value:1.3}
+@keyframes firstlight{from{filter:brightness(.6) saturate(.55) sepia(.3)}}
+@keyframes pour{from{--pour:0}}
+html.mo .open-pic>img:first-child{animation:firstlight 1.9s cubic-bezier(.3,.1,.2,1) both}
+html.mo .open-fig{--pour:1.3;-webkit-mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--pour)*76% - 18%),transparent calc(var(--pour)*76%));mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--pour)*76% - 18%),transparent calc(var(--pour)*76%));animation:pour 1.7s .35s cubic-bezier(.3,.1,.2,1) both}
+
+/* a part of the page */
+.inner .sec{padding-block:var(--in)}
+.sec-h h2{max-width:13em}
+.sec-h .lead{margin-top:clamp(16px,1.8vw,28px)}
+.sec-b{margin-top:clamp(32px,4vw,68px)}
+.sec-b>.link{margin-top:clamp(16px,2vw,28px)}
+.inner .sec--tight{padding-block:calc(var(--in)*.56)} /* a page made for paper keeps its parts close */
+.sec--split>.wrap{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1fr);gap:clamp(32px,6vw,120px);align-items:center}
+.sec--split .sec-b{margin-top:0}
+.sec--split h2{font-size:clamp(34px,min(3.9vw,7.6vh),64px)}
+.sec--state h2{font-size:clamp(28px,min(3.3vw,6.4vh),54px);line-height:1.1;max-width:19em}
+.sec--voice .rev-q{margin-top:0}
+.sec--terms .terms{width:min(100%,940px);margin-left:auto}
+.terms{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,3.2vw,52px) clamp(24px,3.4vw,64px)}
+.terms>div{padding-top:20px;border-top:1px solid var(--gold)}
+.terms dt{font:600 16px/1.3 var(--text);color:var(--bronze)}
+.terms dd .link{display:inline-block;margin-top:10px;font:400 17px/1.4 var(--text);letter-spacing:0}
+.terms dd{margin-top:10px;font:400 clamp(21px,1.8vw,28px)/1.28 var(--title);letter-spacing:-.01em;max-width:19em}
+.dark .by{color:#f3dfc2}
+.dark .by b{color:var(--pale)}
+
+/* a lined list: the large line, its answer, one link. The row being read keeps the light (hand.js) */
+.rows>li{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,1fr);gap:clamp(18px,4vw,80px);align-items:baseline;padding-block:clamp(20px,2.4vw,38px);border-top:1px solid var(--rule)}
+.rows>li:last-child{border-bottom:1px solid var(--rule)}
+.rows>li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+html.mo .rows>li::before{transition:transform .9s var(--out)}
+.rows.spot>li.is-on::before{transform:scaleX(1)}
+.rows h3{font-size:clamp(28px,3.3vw,56px);line-height:1.03;letter-spacing:-.028em}
+html.mo .rows h3{transition:color .4s}
+.rows.spot>li:not(.is-on) h3{color:var(--mute)}
+.row-a p{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:26em}
+.row-a .link{margin-top:6px}
+.asks{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(24px,4vw,80px)}
+.asks li{padding-block:clamp(20px,2.4vw,36px);border-top:1px solid var(--rule)}
+.asks p{font:400 clamp(26px,2.9vw,48px)/1.08 var(--title);letter-spacing:-.025em;max-width:11em;text-wrap:balance}
+/* a handful of words set large, a gold dot between them; the dot at the start of a line is cut away */
+.sec-b:has(>.tags){overflow-x:clip}
+.tags{display:flex;flex-wrap:wrap;margin-left:-.9em;font:400 clamp(30px,4.3vw,74px)/1.14 var(--title);letter-spacing:-.03em;max-width:17em}
+.tags li{position:relative;padding-left:.9em}
+.tags li::before{content:"";position:absolute;left:.37em;top:.5em;width:.16em;height:.16em;border-radius:50%;background:var(--gold)}
+.say p{font:400 clamp(31px,min(4.5vw,8.4vh),74px)/1.07 var(--title);letter-spacing:-.028em;max-width:15em;text-wrap:balance}
+.nums{counter-reset:n;display:grid;grid-auto-flow:column;grid-template:repeat(3,auto)/1fr 1fr;gap:0 clamp(24px,4vw,80px)}
+.nums li{counter-increment:n;display:grid;grid-template-columns:1.9em 1fr;align-items:baseline;padding-block:clamp(16px,1.8vw,26px);border-top:1px solid var(--rule);font:400 clamp(22px,2.1vw,34px)/1.15 var(--title);letter-spacing:-.015em}
+.nums li::before{content:counter(n);color:var(--bronze)}
+
+/* what happens, in order, along the sun's line. With inner.js the sun goes down the line as the steps are read */
+.way--pics{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,6vw,112px);align-items:start}
+.way-l{--wp:clamp(40px,4.4vw,72px);position:relative;counter-reset:w;padding-left:var(--wp)}
+.way-l::before{content:"";position:absolute;left:6px;top:14px;bottom:14px;width:1px;background:currentColor;opacity:.28}
+.way-l li{position:relative;counter-increment:w;padding-block:clamp(14px,1.9vw,28px)}
+.way-l li::before{content:"";position:absolute;left:calc(1.5px - var(--wp));top:calc(clamp(14px,1.9vw,28px) + .58em);width:10px;height:10px;border-radius:50%;background:var(--ground);border:1.5px solid var(--edge)}
+html.mo .way-l li::before{transition:background-color .3s,border-color .3s}
+.way-l.live li.is-past::before{background:var(--gold);border-color:var(--gold)}
+.way-l.live::after{content:"";position:absolute;left:0;top:0;width:13px;height:13px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(210,148,45,.22);transform:translateY(var(--sun,0px))}
+.way-l span{display:grid;grid-template-columns:1.5em 1fr;font:400 clamp(25px,2.7vw,46px)/1.08 var(--title);letter-spacing:-.025em;max-width:15em}
+.way-l span::before{content:counter(w);color:var(--bronze)}
+.way-p{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(12px,1.4vw,24px);align-items:start}
+.way-p img{width:100%;object-fit:cover}
+.way-p img:first-child{aspect-ratio:3/4}
+.way-p img:last-child{aspect-ratio:4/5;margin-top:clamp(40px,7vw,120px)}
+
+/* pictures inside a part */
+.pair{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(14px,1.8vw,30px);align-items:start}
+.pair img{width:100%;object-fit:cover}
+.pair img:first-child{aspect-ratio:3/2}
+.pair img:last-child{aspect-ratio:4/5;margin-top:clamp(36px,7vw,120px)}
+.look{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:clamp(16px,2vw,34px);align-items:start}
+.look li:nth-child(2){margin-top:clamp(36px,6vw,104px)}
+.look li:nth-child(3){margin-top:clamp(12px,2vw,36px)}
+.look img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.look li:first-child img{aspect-ratio:5/6}
+.look h3{margin-top:20px;font-size:clamp(28px,2.8vw,46px);letter-spacing:-.025em}
+.look p{margin-top:8px;max-width:20em}
+.look h3 a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:.16em}
+.look h3:has(a){margin-top:10px}
+.look h3:has(a)+p{margin-top:2px}
+.wide-p{margin-top:clamp(36px,4.4vw,72px)}
+.wide-p img{width:100%;aspect-ratio:21/9;object-fit:cover}
+.duo-p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,32px)}
+.duo-p h3{margin-top:18px;font-size:clamp(24px,2.2vw,36px)}
+.duo-p p{margin-top:6px;font-size:17px;color:var(--mute)}
+.teach{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end}
+.teach-n{font:400 clamp(22px,2vw,32px)/1.25 var(--title);letter-spacing:-.01em}
+.next .lead{max-width:26em}
+.next .calls{margin-top:24px}
+
+/* drawings */
+.roots svg,.trunks svg{width:100%;height:auto;overflow:visible}
+.roots text,.trunks text{font:400 26px var(--title);fill:var(--ink)}
+.roots .plant path{fill:none;stroke:var(--green);stroke-width:3;stroke-linecap:round}
+.roots .plant .lf{fill:var(--leaf);stroke:none}
+.roots .hp .lf{fill:var(--green)}
+.roots .gr{stroke:var(--edge);stroke-width:1.5}
+.roots .rt path{fill:none;stroke:#9a6a2c;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0}
+.roots .rt.b path{stroke:#6d4421}
+.roots .rt .reach{stroke:var(--gold);stroke-width:4.5}
+.roots .join{fill:none;stroke:var(--gold);stroke-width:3;transform-box:fill-box;transform-origin:50% 50%}
+/* the roots grow once, when the drawing comes into view, and then the two meet */
+html.mo.live .roots .rt path{transition:stroke-dashoffset 1.7s cubic-bezier(.4,.1,.2,1)}
+html.mo.live .roots .rt path:nth-child(2n){transition-delay:.18s}
+html.mo.live .roots .rt path:nth-child(3n){transition-delay:.32s}
+html.mo.live .roots .join{transition:opacity .5s 1.8s,transform .9s 1.8s var(--out)}
+html.mo.live .roots:not(.seen) .rt path{stroke-dashoffset:1}
+html.mo.live .roots:not(.seen) .join{opacity:0;transform:scale(.3)}
+.trunks .bark{fill:#f0dcb4;stroke:#a87b43;stroke-width:3;stroke-linejoin:round}
+.trunks .check{fill:none;stroke:#4d2610;stroke-width:1.6;stroke-linecap:round}
+.trunks .pith{fill:#4d2610}
+.trunks .ring{fill:none;stroke:rgba(133,85,15,.3);stroke-width:1.3}
+.trunks .core{fill:#7a3f1c}
+.trunks .ring.in{stroke:rgba(255,236,196,.24)}
+
+/* proof: real photos as prints on a dark table, as on the home page */
+body.inner .past.dark{padding-block:var(--in);background:var(--dusk)}
+.proof .sec-b{margin-top:10px}
+.proof .rev-q{margin-top:clamp(48px,6vw,104px)}
+@media (min-width:861px){
+  .table--3 .tp-1{grid-column:1/7;--tilt:-.9deg}
+  .table--3 .tp-2{grid-column:7/10;margin-top:clamp(40px,7vw,120px);--tilt:1deg}
+  .table--3 .tp-3{grid-column:10/13;margin-top:clamp(8px,1.4vw,24px);--tilt:-1.3deg}
+}
+
+/* the way on: the next page's own picture, and its name */
+.door{position:relative;display:block;width:min(100% - 2*var(--gut),var(--max));margin:var(--in) auto;overflow:hidden;background:var(--black);color:var(--pale);text-decoration:none}
+.sec:not(.dark)+.door{margin-top:clamp(8px,1.4vw,24px)} /* after a dark part (and its photo frame) the door keeps its full distance */
+.door-p{display:block}
+.door-p img{width:100%;height:clamp(300px,54vh,560px);object-fit:cover}
+html.mo .door-p img{transition:transform 1.2s var(--out),filter .5s}
+/* the fade under the words is only as tall as the words need, so the upper part of the photo stays as it was taken.
+   Measured: the small line keeps 4.5:1 on the lightest photo, also while the photo brightens under the pointer */
+.door::after{content:"";position:absolute;inset:auto 0 0;height:min(100%,330px);background:linear-gradient(transparent,rgba(16,10,6,.78) 42%,rgba(16,10,6,.93));pointer-events:none}
+.door-tx{position:absolute;left:clamp(20px,3vw,52px);right:clamp(20px,3vw,52px);bottom:clamp(20px,2.8vw,44px);z-index:1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px}
+.door small{flex:0 0 100%;font-size:17px;color:#f3e7d2}
+.door b{font:400 clamp(32px,4.6vw,78px)/1 var(--title);letter-spacing:-.03em}
+.door .ar{width:clamp(30px,3vw,48px);height:auto;aspect-ratio:16/10;stroke-width:1}
+.door:hover img{filter:brightness(1.08)}
+html.mo .door:hover img{transform:scale(1.035)}
+html.mo .door:hover .ar{transform:translateX(8px)}
+.door:focus-visible{outline:3px solid var(--green);outline-offset:4px}
+
+/* the ways on from a page, as lined links set large */
+.ways-on li{border-top:1px solid var(--rule)}
+.ways-on li:last-child{border-bottom:1px solid var(--rule)}
+.ways-on a{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:clamp(18px,2.2vw,34px);font:400 clamp(28px,3.3vw,56px)/1.03 var(--title);letter-spacing:-.028em;text-decoration:none}
+.ways-on a:hover{color:var(--bronze)}
+.ways-on .ar{flex:none;width:clamp(28px,3vw,48px);height:auto;aspect-ratio:16/10;stroke-width:1}
+html.mo .ways-on a:hover .ar{transform:translateX(8px)}
+.fine{margin-top:clamp(16px,2vw,28px);max-width:34em;color:var(--mute)}
+.fine a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+
+/* talk: the page's ground turns to morning mist */
+.inner .talk{background:linear-gradient(var(--ground),#fbf1df 260px)}
+.inner .talk>.still{-webkit-mask-image:linear-gradient(transparent,#000 220px);mask-image:linear-gradient(transparent,#000 220px)}
+
+@media (max-width:860px){
+  body.inner{--in:68px}
+  .open{display:flex;flex-direction:column;padding-left:0;min-height:0;margin-bottom:8px}
+  .open::before{display:none}
+  .open-pic{order:-1;height:min(64vw,44vh);height:min(64vw,44svh);min-height:230px}
+  .open-fig{left:calc(var(--gut) - 16px);bottom:0;width:128px;transform:translateY(47%)}
+  .open-tx{align-self:stretch;padding:74px var(--gut) 20px} /* short words keep the left edge */
+  .open:not(:has(.open-fig)) .open-tx{padding-top:30px} /* no drawing overlaps the photo, so no room is kept for one */
+  .open h1{font-size:clamp(40px,11.6vw,60px)}
+  .open h1.is-long{font-size:clamp(34px,9.4vw,48px)}
+  .open .calls{flex-wrap:wrap}
+  .open .calls .btn{white-space:nowrap}
+  .sec--split>.wrap,.way--pics{display:block}
+  .sec--split .sec-b{margin-top:30px}
+  .way-p{margin-top:36px}
+  .rows>li{grid-template-columns:1fr;gap:8px}
+  .asks,.terms{grid-template-columns:1fr}
+  .terms{row-gap:26px}
+  .open--text{padding-right:0}
+  .open--text .open-tx{padding-top:26px}
+  .nums{grid-auto-flow:row;grid-template:none/1fr}
+  .tags{font-size:clamp(28px,8vw,38px)}
+  .look{grid-template-columns:1fr;gap:34px}
+  .look li:nth-child(n){margin-top:0}
+  .look img,.look li:first-child img{aspect-ratio:4/3}
+  .wide-p img{aspect-ratio:4/3}
+  .teach{grid-template-columns:.62fr 1fr}
+  .door-p img{height:min(104vw,460px)}
+  .key{flex-wrap:wrap;gap:6px 28px}
+  .key-t{flex:0 0 100%}
+  .roots text,.trunks text{font-size:30px}
+}
+/* the round button gives way to the page's own buttons on a phone (inner.js), unless its panel is open or it holds the keyboard */
+@media (max-width:720px){.chat.is-aside:not(:focus-within):has(.chat-p[hidden]){visibility:hidden}}
+/* on paper: the words and the pictures. Nothing that can only be pressed, nothing that waits for a scroll, and ink on white
+   whether or not the printer is told to print backgrounds */
+@media print{
+  @page{margin:12mm}
+  html,body.inner{background:#fff}
+  body.inner{--gut:0px;--in:20pt} /* the sheet's own margin is the gutter; a screen's breathing room is wasted paper */
+  .skip,.day,.chat,.door,.top .nav,.top .lang,.top .top-cta,.top .burger,.open::before,.talk>.still,.talk .enq,.foot .news,.foot-g,.foot-name,.foot-e img,.rail-nav{display:none!important}
+  .top{position:static}
+  body.inner *,body.inner *::before,body.inner *::after{animation:none!important;transition:none!important}
+  body.inner [data-lit]{-webkit-mask-image:none!important;mask-image:none!important}
+  .roots .rt path{stroke-dashoffset:0!important}
+  .roots .join{opacity:1!important;transform:none!important}
+  body.inner :is(.dark,.foot,.talk){background:none!important}
+  body.inner :is(.dark,.foot),body.inner :is(.dark,.foot) :is(h2,h3,p,li,a,b,span,small,figcaption,blockquote,cite,address,dt,dd){color:#27221a!important}
+  body.inner .btn{background:none!important;color:#27221a!important;border-color:#27221a!important}
+  .open-pic{height:76mm;min-height:0}
+  .inner .talk{min-height:0;padding-block:18pt 0}
+  .inner .foot{padding-block:10pt 0;border-top:1px solid #cdbfa6}
+  .foot-e{border-top:0;padding-top:0}
+  .rail-w{overflow:visible}
+  .rail-w>ul{flex-wrap:wrap;width:auto}
+  .rail-w>ul>li{flex:0 1 calc(33.3% - var(--rail-gap,20px))}
+  .rail-w>ul>li img{width:100%;height:auto}
+  h1,h2,h3{break-after:avoid;break-inside:avoid}
+  li,figure,tr,blockquote{break-inside:avoid}
+}

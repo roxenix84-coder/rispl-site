@@ -1,0 +1,241 @@
+/* states.css: Sandalwood farming by State. The index of seven State guides, and one page for each. Loaded after inner.css
+   (and work.css, for the project rows), by these pages only. Pages for reading: noon, no photo on the first screen, text no wider than 62 characters. */
+
+/* every guide's name at one size, however long the State's name is */
+.open h1,.open h1.is-long{font-size:clamp(38px,min(4.6vw,9vh),84px);max-width:11.5em}
+.open .lead{max-width:34em}
+
+/* the sign beside a rule: an open ring, a half, a full round, and a hatched round where the rule is not clear.
+   Its words always stand beside it */
+.st-m{flex:none;display:inline-block;width:15px;height:15px;border:1.5px solid;border-radius:50%;background:var(--ground)}
+.st-m--free{color:var(--green)}
+.st-m--ask{color:var(--bronze);background:linear-gradient(90deg,currentColor 50%,var(--ground) 0)}
+.st-m--govt{color:var(--ink);background:currentColor}
+.st-m--dark{color:var(--edge);background:repeating-linear-gradient(135deg,currentColor 0 1.5px,var(--ground) 1.5px 4.5px)}
+.st-s{display:block;font:600 16px/1.3 var(--text);color:var(--bronze)}
+
+/* a State's four rules along one line, from planting to selling: the sign on the line is the rule's reading */
+.st-path{--h:clamp(28px,3.3vw,56px);--pd:clamp(16px,2vw,30px);--rail:clamp(36px,4vw,64px)}
+.st-path>li{position:relative;display:grid;grid-template-columns:minmax(0,clamp(210px,23vw,330px)) minmax(0,46ch);gap:8px clamp(18px,3vw,56px);align-items:baseline;padding:var(--pd) 0 var(--pd) var(--rail)}
+.st-path>li::before{content:"";position:absolute;left:8px;top:0;bottom:0;width:1px;background:currentColor;opacity:.28}
+.st-path>li:first-child::before{top:calc(var(--pd) + var(--h)*.52)}
+.st-path>li:last-child::before{bottom:auto;height:calc(var(--pd) + var(--h)*.52)}
+.st-path .st-m{position:absolute;z-index:1;left:0;top:calc(var(--pd) + var(--h)*.52 - 8.5px);width:17px;height:17px}
+.st-path h3{font-size:var(--h);line-height:1.03;letter-spacing:-.028em}
+.st-pa p{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:26em}
+.st-pa .st-v{font-weight:600}
+
+/* can it grow here: one answer, set large */
+.st-told{font:400 clamp(24px,2.4vw,40px)/1.18 var(--title);letter-spacing:-.02em;max-width:19em;text-wrap:balance}
+
+/* RISPL's projects in this State: the rows of Our Work, without the column that names the State */
+.st-work .ow>li{grid-template-columns:minmax(0,1fr)}
+.st-work .ow h3,.st-work .ow-d{grid-column:1}
+
+/* the other States, and the way on */
+.st-others{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,80px)}
+.st-others li{border-top:1px solid var(--rule)}
+.st-others a{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:44px;padding-block:clamp(14px,1.6vw,24px);font:400 clamp(24px,2.3vw,38px)/1.05 var(--title);letter-spacing:-.02em;text-decoration:none}
+.st-others a:hover{color:var(--bronze)}
+.st-others .ar{width:clamp(22px,2.2vw,34px);height:auto;aspect-ratio:16/10;stroke-width:1}
+html.mo .st-others a:hover .ar{transform:translateX(6px)}
+.inner .st-on{padding-top:0}
+.st-on small{display:block;margin-bottom:8px;font:400 17px/1.4 var(--text);letter-spacing:0;color:var(--mute)}
+
+/* figures set large, each over the line that says what it counts */
+.st-nums{display:grid;gap:clamp(22px,2.4vw,36px)}
+.st-nums>div{display:flex;flex-direction:column-reverse;justify-content:flex-end;padding-top:18px;border-top:1px solid var(--gold)}
+.st-nums dd{font:400 clamp(48px,5.4vw,92px)/1 var(--title);letter-spacing:-.035em}
+.st-nums dt{margin-top:8px;font-size:17px;line-height:1.45;color:var(--mute);max-width:24em}
+.st-nums--4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(20px,2.6vw,44px)}
+.st-nums--4 dd{font-size:clamp(30px,3vw,50px);line-height:1.05;letter-spacing:-.025em}
+
+/* the index, at a glance: one sign for each State at each step, counted */
+.st-glance{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:start}
+.st-counts li{display:grid;grid-template-columns:minmax(0,.42fr) minmax(0,1fr);gap:8px 20px;align-items:center;padding-block:clamp(16px,2.2vw,34px);border-top:1px solid var(--rule)}
+.st-counts li:last-child{border-bottom:1px solid var(--rule)}
+.st-counts .st-s{font:400 clamp(22px,2vw,30px)/1.1 var(--title);letter-spacing:-.015em;color:inherit}
+.st-signs{display:flex;flex-wrap:wrap;gap:10px clamp(16px,1.8vw,26px)}
+.st-g{display:inline-flex;align-items:center;gap:7px}
+.st-g .st-m{width:22px;height:22px}
+.st-g b{margin-left:3px;font:600 17px/1 var(--text)}
+.st-key{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:20px;font-size:16px;color:var(--mute)}
+.st-key li{display:inline-flex;align-items:center;gap:9px}
+
+/* the index: every State is one lined row, its four rules side by side. The row being read keeps the light (hand.js adds .spot and .is-on);
+   without the script every row is lit */
+.st-list>li{position:relative;display:grid;grid-template-columns:minmax(0,.3fr) minmax(0,1fr);column-gap:clamp(20px,3vw,56px);align-items:start;padding-block:clamp(22px,2.6vw,40px);border-top:1px solid var(--rule)}
+.st-list>li:last-child{border-bottom:1px solid var(--rule)}
+.st-list>li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:0 50%}
+html.mo .st-list>li::before{transition:transform .9s var(--out)}
+.st-list.spot>li.is-on::before{transform:scaleX(1)}
+.st-list h3{font-size:clamp(28px,3.1vw,52px);line-height:1.04;letter-spacing:-.03em}
+html.mo .st-list h3{transition:color .4s}
+.st-list.spot>li:not(.is-on) h3{color:var(--mute)}
+.st-list h3 a{text-decoration:none}
+.st-nb{white-space:nowrap}
+.st-list h3 a::after{content:"";position:absolute;inset:0} /* the whole row is the link */
+.st-list h3 a:focus-visible{outline:0}
+.st-list h3 a:focus-visible::after{outline:3px solid var(--green);outline-offset:5px}
+.st-list h3 .ar{display:inline-block;margin-left:.3em;vertical-align:.1em;width:clamp(22px,2vw,32px);height:auto;aspect-ratio:16/10;stroke-width:1}
+html.mo .st-list>li:hover h3 .ar{transform:translateX(6px)}
+.st-four{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,1.8vw,32px)}
+.st-four .st-v{display:flex;align-items:baseline;gap:9px;margin-top:6px;font:600 17px/1.3 var(--text)}
+.st-four .st-m{transform:translateY(2px)}
+.st-t{margin-top:4px;font-size:16px;line-height:1.45;color:var(--mute)}
+.st-end{margin-top:clamp(28px,3vw,48px)}
+.sec-b>.st-end+.link{margin-top:6px}
+.st-true{grid-template-columns:repeat(3,minmax(0,1fr))}
+.st-true p{font-size:clamp(24px,2.3vw,38px)}
+
+/* the long guide. Text to be read through sits beside its heading, no wider than 62 characters */
+.st-read>.wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(32px,6vw,112px);align-items:start}
+.st-read .sec-b{margin-top:0}
+.st-read .sec-b>p:not(.fine),.st-step>p,.st-intro,.st-after,.st-pen .sec-b>p:not(.st-pen-l){max-width:62ch;font-size:clamp(18px,1.35vw,20px);line-height:1.6}
+.st-read .sec-b>p+p:not(.fine),.st-step>p+p{margin-top:1em}
+.st-after{margin-top:clamp(20px,2.4vw,34px)}
+:is(.st-step,.st-after,.st-src) a:not(.link){text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:4px}
+.sec-b>.st-after+.link{margin-top:6px}
+.st-pts{margin-top:clamp(14px,1.6vw,22px)}
+.st-pts:first-child{margin-top:0}
+.st-pts li{position:relative;padding-left:1.3em;max-width:62ch;font-size:clamp(18px,1.35vw,20px);line-height:1.6}
+.st-pts li+li{margin-top:.8em}
+.st-pts li::before{content:"";position:absolute;left:.1em;top:.64em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.st-open li::before{top:.56em;width:10px;height:10px;background:repeating-linear-gradient(135deg,var(--edge) 0 1.5px,var(--ground) 1.5px 4px);border:1.5px solid var(--edge)} /* not confirmed: the hatched round */
+.st-first{margin-top:clamp(22px,2.6vw,38px);padding-top:clamp(18px,2vw,26px);border-top:1px solid var(--gold);font:400 clamp(21px,1.8vw,28px)/1.28 var(--title);letter-spacing:-.01em;max-width:24em}
+.st-first+.link{margin-top:10px}
+
+/* the six steps at a glance: who is involved in each */
+.st-flow{margin-top:clamp(28px,3.4vw,52px)}
+.st-flow ol{counter-reset:f;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));column-gap:clamp(14px,1.6vw,28px);border-top:1px solid var(--gold)}
+.st-flow li{counter-increment:f}
+.st-flow a{display:block;height:100%;min-height:44px;padding-block:16px;text-decoration:none}
+.st-flow a::before{content:counter(f);display:block;font:400 17px/1 var(--title);color:var(--bronze)}
+.st-flow b{display:block;margin-top:8px;font:400 clamp(21px,1.9vw,30px)/1.1 var(--title);letter-spacing:-.015em;text-decoration:underline;text-decoration-color:transparent;text-decoration-thickness:1px;text-underline-offset:5px}
+.st-flow a:hover b{text-decoration-color:var(--gold)}
+.st-flow small{display:block;margin-top:8px;font-size:15.5px;line-height:1.4;color:var(--mute)}
+.st-flow small span{display:block;font-weight:600;color:var(--bronze)}
+
+/* the six steps along the sun's line (.way-l, inner.css). What is needed at each step is a short lined list;
+   what we could not confirm has a dashed line */
+.st-steps{margin-top:clamp(36px,4.4vw,72px)}
+.st-step{margin-top:clamp(10px,1.2vw,18px);padding:0 0 clamp(18px,2.6vw,40px) calc(1.5*clamp(25px,2.7vw,46px))}
+.st-step dl{margin-top:clamp(18px,2vw,28px);max-width:980px}
+.st-step dl>div{display:grid;grid-template-columns:minmax(9.5em,.24fr) minmax(0,1fr);gap:4px clamp(16px,2.4vw,40px);padding-block:14px;border-top:1px solid var(--rule)}
+.st-step dt{font:600 16px/1.6 var(--text);color:var(--bronze)}
+.st-step dd,.st-step dd li{font-size:17.5px;line-height:1.55;max-width:62ch}
+.st-step dd>p{margin-top:10px}
+.st-step .st-cant{border-top:1px dashed var(--edge)}
+/* round 2: each step is a card. The verdict line reads first, then who and what; the law folds below */
+.st-steps .st-step{margin-left:calc(1.5*clamp(25px,2.7vw,46px));padding:clamp(18px,2vw,30px) clamp(18px,2.4vw,36px) clamp(6px,1vw,14px);background:rgba(255,255,255,.6);border:1px solid var(--rule);border-radius:6px;max-width:1040px}
+.st-verdict{display:flex;align-items:center;gap:12px;font:400 clamp(21px,1.8vw,26px)/1.25 var(--title);letter-spacing:-.01em;color:var(--ink)}
+.st-verdict::before{content:"";flex:none;width:28px;height:3px;background:var(--gold)}
+.st-verdict--need::before{background:var(--bronze)}
+.st-steps .st-step dl{margin-top:clamp(12px,1.4vw,20px)}
+.st-verdict+dl>div:first-child{border-top-color:transparent}
+.st-why{margin-top:4px;border-top:1px solid var(--rule)}
+.st-why>summary{display:flex;justify-content:space-between;align-items:center;min-height:52px;cursor:pointer;font:600 16px/1.4 var(--text);color:var(--bronze);list-style:none}
+.st-why>summary::-webkit-details-marker{display:none}
+.st-why>summary::after{content:"+";font:400 26px/1 var(--title)}
+.st-why[open]>summary::after{content:"\2212"}
+.st-why>summary:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.st-why-b{padding-bottom:clamp(14px,1.6vw,24px)}
+.st-why-b>p{max-width:62ch;font-size:clamp(17.5px,1.2vw,19px);line-height:1.6}
+.st-why-b>p+p{margin-top:1em}
+@media print{.st-why::details-content{content-visibility:visible;display:block}.st-why>summary::after{content:none}.st-steps .st-step{background:none}}
+/* a list inside a step is not a list of steps: no number, no dot on the line */
+.st-steps .st-pts li{counter-increment:none;padding-block:0}
+.st-steps .st-pts li+li{margin-top:.4em}
+.st-steps .st-pts li::before{left:.1em;top:.6em;width:7px;height:7px;border:0;background:var(--gold)}
+
+/* a real table. On a phone each row is read as its own block */
+.st-tb{width:100%;margin-top:clamp(24px,3vw,44px);border-collapse:collapse;text-align:left}
+.st-tb caption{padding-bottom:14px;text-align:left;font:600 16px/1.4 var(--text);color:var(--bronze)}
+.st-tb :is(th,td){padding:16px clamp(14px,2vw,36px) 16px 0;vertical-align:top;border-top:1px solid var(--rule);font-size:17.5px;line-height:1.5;font-weight:400}
+.st-tb thead th{padding-block:0 12px;border-top:0;font:600 16px/1.4 var(--text);color:var(--mute)}
+.st-tb tbody th{width:27%;font:400 clamp(20px,1.7vw,26px)/1.2 var(--title);letter-spacing:-.01em}
+.st-tb tbody tr:last-child :is(th,td){border-bottom:1px solid var(--rule)}
+
+/* cutting or moving without permission: the one dark part of the guide */
+.st-pen{--rule:rgba(226,179,98,.3)}
+.st-pen-l{font:400 clamp(24px,2.4vw,40px)/1.2 var(--title);letter-spacing:-.02em;max-width:26em}
+.st-ranges{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,56px);margin-block:clamp(28px,3.4vw,52px)}
+.st-ranges li{padding-top:18px;border-top:1px solid var(--gold-lt);font:400 clamp(20px,1.7vw,26px)/1.3 var(--title)}
+.st-pen .sec-b>p:not(.st-pen-l){color:#f3dfc2}
+
+/* dates: what the official text says stands dark, what is only reported stands lighter; each says which it is */
+.st-time{margin-top:clamp(28px,3.4vw,52px)}
+.st-time li{display:grid;grid-template-columns:minmax(0,.27fr) minmax(0,.15fr) minmax(0,1fr);gap:4px clamp(16px,3vw,48px);align-items:baseline;padding-block:clamp(14px,1.6vw,22px);border-top:1px solid var(--rule)}
+.st-time li:last-child{border-bottom:1px solid var(--rule)}
+.st-time b{font:400 clamp(22px,2.1vw,34px)/1.1 var(--title);letter-spacing:-.015em;color:var(--mute)}
+.st-tag{font:400 16px/1.4 var(--text);color:var(--mute)}
+.st-law b{color:var(--ink)}
+.st-law .st-tag{font-weight:600;color:var(--ink)}
+.st-time p{font-size:17.5px;line-height:1.55;max-width:62ch}
+
+/* where one survey's growers farmed: a bar for each district, its count, and its zone in words */
+.st-chart{margin-top:clamp(28px,3.4vw,52px)}
+.st-chart figcaption{max-width:62ch;font-size:17px;line-height:1.5;color:var(--mute)}
+.st-bars{margin-top:18px}
+.st-bars li{display:flex;align-items:center;gap:14px;padding-block:9px;border-top:1px solid var(--rule)}
+.st-bars li:last-child{border-bottom:1px solid var(--rule)}
+.st-bars b{flex:0 0 clamp(8.6em,17%,11em);font:400 clamp(19px,1.5vw,23px)/1.2 var(--title)}
+.st-bar{flex:none;display:block;width:calc(var(--w)*.5);min-width:3px;height:9px;background:var(--green)}
+.st-bv{font:600 17px/1 var(--text);font-variant-numeric:tabular-nums}
+.st-bars small{flex:0 0 14.5em;margin-left:auto;font-size:15.5px;line-height:1.35;color:var(--mute)}
+
+/* sources: closed until asked for */
+.st-src{border-block:1px solid var(--rule)}
+.st-src summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding-block:12px;cursor:pointer;list-style:none;font:400 clamp(21px,1.8vw,28px)/1.2 var(--title);letter-spacing:-.01em}
+.st-src summary::-webkit-details-marker{display:none}
+.st-src summary::after{content:"+";content:"+" / "";flex:none;font:400 28px/1 var(--text);color:var(--bronze)}
+.st-src[open] summary::after{content:"\2212";content:"\2212" / ""}
+.st-src summary:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.st-src ol{counter-reset:s;padding-bottom:8px}
+.st-src li{counter-increment:s;position:relative;padding:14px 0 14px 2.4em;border-top:1px solid var(--rule)}
+.st-src li::before{content:counter(s);position:absolute;left:0;top:13px;font:400 19px/1.5 var(--title);color:var(--bronze)}
+.st-src b{font-size:17px;line-height:1.5;font-weight:600;overflow-wrap:anywhere}
+.st-src li p{margin-top:4px;font-size:16.5px;line-height:1.5;color:var(--mute)}
+.st-more{display:flex;flex-wrap:wrap;align-items:center;gap:0 clamp(18px,2.4vw,36px);margin-top:clamp(20px,2.4vw,34px)}
+.st-more span{flex:0 0 100%;font-weight:600}
+.st-more .link{margin-top:0}
+
+@media (max-width:860px){
+  .open h1,.open h1.is-long{font-size:clamp(34px,9.4vw,48px)}
+  .st-path{--h:clamp(28px,8vw,38px);--rail:34px}
+  .st-path>li{grid-template-columns:minmax(0,1fr)}
+  .st-others{grid-template-columns:minmax(0,1fr)}
+  .st-glance,.st-read>.wrap{display:block}
+  .st-tally{margin-top:36px}
+  .st-read .sec-b{margin-top:26px}
+  .st-nums--4{grid-template-columns:1fr 1fr;row-gap:26px}
+  .st-counts li{grid-template-columns:minmax(0,1fr)}
+  .st-list>li{grid-template-columns:minmax(0,1fr);row-gap:12px}
+  .st-four{grid-template-columns:minmax(0,1fr);gap:14px}
+  .st-four>li{display:grid;grid-template-columns:5.4em minmax(0,1fr);column-gap:12px}
+  .st-four .st-s{grid-row:1/3;padding-top:1px}
+  .st-four .st-v{margin-top:0}
+  .st-true{grid-template-columns:minmax(0,1fr)}
+  .st-flow ol{grid-template-columns:1fr 1fr}
+  .st-flow li:nth-child(n+3){border-top:1px solid var(--rule)}
+  .st-step{padding-left:0}
+  .st-steps .st-step{margin-left:0;padding-inline:16px}
+  .st-step dl>div{grid-template-columns:minmax(0,1fr)}
+  .st-ranges{grid-template-columns:minmax(0,1fr)}
+  .st-time li{grid-template-columns:minmax(0,1fr) auto}
+  .st-time p{grid-column:1/-1}
+  .st-bars li{display:grid;grid-template-columns:minmax(0,1fr) 2.4em;gap:6px 14px}
+  .st-bars b{grid-area:1/1}
+  .st-bv{grid-area:1/2;text-align:right}
+  .st-bar{grid-area:2/1/3/3;width:var(--w)}
+  .st-bars small{grid-area:3/1/4/3;margin-left:0}
+  .st-tb,.st-tb caption,.st-tb tbody,.st-tb tr,.st-tb :is(th,td){display:block}
+  .st-tb thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .st-tb tbody tr{padding-block:16px;border-top:1px solid var(--rule)}
+  .st-tb tbody tr:last-child{border-bottom:1px solid var(--rule)}
+  .st-tb tbody :is(th,td),.st-tb tbody tr:last-child :is(th,td){width:auto;padding:0;border:0}
+  .st-tb td{margin-top:10px}
+  .st-tb td::before{content:attr(data-h);content:attr(data-h) / "";display:block;font:600 15px/1.4 var(--text);color:var(--bronze)}
+}
+.st-steps .st-step>dl:first-child{margin-top:0}
+.st-steps .st-step>dl:first-child>div:first-child{border-top-color:transparent;padding-top:0}

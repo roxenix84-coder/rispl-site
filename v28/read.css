@@ -1,0 +1,170 @@
+/* read.css: one reading system for every inner page, loaded last so all pages share it (v28).
+   Seven sizes, one measure, one space scale. Each kind of information keeps one look wherever it appears.
+   Sources of the rules: NHS and GOV.UK (answer first, a map of the page), Our World in Data (a number with its source),
+   Apple environment (one claim, one number). Nothing here hides words: every rule works with no script and no motion. */
+body.inner{
+  --t-h1:clamp(40px,min(5.4vw,10vh),88px);
+  --t-h1-long:clamp(34px,min(3.9vw,7.4vh),60px);
+  --t-h2:clamp(30px,min(3.4vw,6.4vh),52px);
+  --t-h3:clamp(22px,1.9vw,28px);
+  --t-point:clamp(20px,1.55vw,23px);
+  --t-body:clamp(18px,1.2vw,19px);
+  --t-small:15px;
+  --t-num:clamp(40px,4.6vw,68px);
+  --lh-body:1.62;
+  --measure:62ch;
+  --s1:8px;--s2:16px;--s3:24px;--s4:40px;--s5:64px;--s6:104px;--s7:160px;
+  --topic:clamp(72px,8.4vw,var(--s7));      /* a new topic */
+  --part:clamp(32px,3.6vw,var(--s5));        /* a part inside one topic */
+  font-size:var(--t-body);line-height:var(--lh-body)}
+html[lang=kn] body.inner{--lh-body:1.75}
+html[lang=hi] body.inner{--lh-body:1.8}
+
+/* headings are never dimmed while the reader scans for them */
+body.inner [data-lit]{-webkit-mask-image:none!important;mask-image:none!important}
+
+/* ---------- the seven sizes ---------- */
+.inner .open h1{font-size:var(--t-h1)}
+.inner .open h1.is-long{font-size:var(--t-h1-long);line-height:1.06;max-width:17em}
+.inner .sec-h h2,.inner .sec--split h2,.inner .sec--state h2,.lg h2{font-size:var(--t-h2);line-height:1.08}
+.inner :is(.rows h3,.look h3,.way-l span,.asks p,.terms dd){font-size:var(--t-h3);line-height:1.22}
+.inner .lead,.lg .lede{font-size:var(--t-point);line-height:1.45}
+.inner :is(.trail,figcaption,.aka,small,.terms dt,.hl-rl,.hl-axis em,.hl-tag,.gl-tag,th small){font-size:var(--t-small)!important;line-height:1.45}
+
+/* ---------- Learn: words at reading size, in full ink ---------- */
+.lg{--fs-long:var(--t-body);--lh-body:inherit;--measure:62ch;--fs-small:var(--t-small);--fs-cap:var(--t-small);--fs-src:var(--t-small);--far:var(--topic);--near:var(--s4)}
+.lg :is(p,li,dd,td,th,summary):not(figure *){color:var(--ink)}
+.lg :is(figcaption,.hl-cap span,.hl-hint,small){color:var(--mute)}
+/* the point line: each topic's first sentence group is its answer, set larger and on its own */
+.lg .gd > section > div > p:first-child,.lg .gd > section > p:first-of-type{font-size:var(--t-point);line-height:1.45;margin-bottom:var(--s3);max-width:34em}
+.lg .gd > section > div > p + p{margin-top:var(--s2)}
+.lg .gd > section{margin-top:var(--topic)!important}
+
+/* ---------- the answer at the top: three key numbers, large, each with what it counts ---------- */
+.lg .lg-main .hl-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15em),1fr));gap:var(--s4) var(--s5);margin-top:var(--s5)}
+.lg .lg-main.hl-g .hl-stats > li{display:flex;flex-direction:column;gap:var(--s2);padding:var(--s3) 0 0}
+@layer learn-fix{
+  .lg .hl-stats > li > b,.lg .hl-stats-long b,.lg .gd-money .hl-stats b,.lg .gd-money .hl-stats-long b{font:400 var(--t-num)/1 var(--title)!important;letter-spacing:-.03em;color:var(--ink)}
+  body.inner .lg .hl-stats > *{border:0!important;border-top:2px solid var(--gold)!important}
+}
+.lg .hl-stats > li > span{font-size:var(--t-small);line-height:1.5;color:var(--ink);max-width:28em}
+.lg .hl-glance{padding:var(--s5) clamp(20px,4vw,var(--s5)) var(--s5)!important;background:var(--paper-3)!important;border-top:0!important;border-radius:2px}
+.lg .hl-glance h2{font-size:var(--t-h3)!important;font-family:var(--text)!important;font-weight:600!important;letter-spacing:0;text-transform:none}
+.lg .hl-ruler{margin-top:var(--s4)}
+.lg .hl-ruler .hl-rt i{height:14px}
+
+/* the short answer reads as labelled rows (GOV.UK summary list), not as cards */
+.lg .short-ans .hl-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,22em),1fr));gap:0 var(--s5)}
+.lg .short-ans .hl-cards > li{padding:var(--s3) 0!important;border:0!important;border-top:1px solid var(--rule)!important;background:none!important;box-shadow:none!important}
+.lg .short-ans .hl-cards > li > b:first-child{display:block;margin-bottom:var(--s1);font-size:var(--t-small);letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)}
+
+/* ---------- each charted topic opens on its own bar, cut from the chart above (topic_bars.py) ---------- */
+.lg .tbar{margin:0 0 var(--s4);padding:var(--s3) clamp(16px,2vw,var(--s3)) var(--s2);background:var(--paper-3);border-radius:2px}
+.lg .tbar-g{margin:0 0 var(--s1)!important;font-size:var(--t-small)!important;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--bronze)!important}
+.lg .tbar .hl-rows{margin:0!important;padding:0!important;list-style:none}
+.lg .tbar .hl-rows > li{border-bottom:0!important}
+.lg .tbar .hl-rows > li + li{border-top:1px solid var(--rule)!important}
+.lg .tbar .hl-row{grid-template-columns:minmax(0,1fr) auto;padding:var(--s2) 0}
+.lg .tbar .hl-n{font-weight:600;font-size:var(--t-body)}
+.lg .tbar .hl-v{font:400 var(--t-h3)/1.1 var(--title);letter-spacing:-.01em}
+.lg .tbar .hl-t{grid-column:1/-1;grid-row:2;position:relative;display:block;height:12px;background:rgba(133,85,15,.14)}
+.lg .tbar .hl-t i{background:var(--ink)}
+.lg .tbar .hl-axis .hl-t{height:20px;background:none}
+.lg .tbar .hl-axis em{color:var(--mute)}
+
+/* ---------- the map of the page: numbered, in two columns where there is room ---------- */
+.lg .hl-index ol{columns:2 16em;column-gap:var(--s5)}
+.lg .hl-index li{break-inside:avoid}
+.lg .hl-index a{display:flex;gap:var(--s2);min-height:48px;align-items:center;font-size:var(--t-body);text-decoration:none;border-bottom:1px solid var(--rule)}
+
+/* ---------- what folds away: a clear row with what it holds, never a hairline ---------- */
+.lg .lg-main details > summary{min-height:56px;font-weight:600;font-size:var(--t-body)!important;border-top:1px solid var(--rule)}
+.lg .lg-main details > summary::after{content:"+";font:400 28px/1 var(--title);color:var(--bronze)}
+.lg .lg-main details[open] > summary::after{content:"\2212"}
+
+/* ---------- tables on a phone: each row becomes a labelled block, never a squeezed grid ---------- */
+@media (max-width:640px){
+  .lg .gd > section > div > p:first-child{font-size:20px}
+  .lg .hl-stats{gap:var(--s4)}
+  .lg .tbar{padding-inline:var(--s2)}
+  .lg .tbar .hl-v{font-size:20px}
+}
+
+/* ---------- the fact strip: the short facts under a page's name, each standing on its own gold line ---------- */
+.inner .open .facts-w{overflow:visible;margin-top:var(--s3)}
+.inner .open .facts{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s4);margin:0;color:var(--ink);font:400 var(--t-h3)/1.2 var(--title);letter-spacing:-.01em}
+.inner .open .facts li{padding:10px 0 0;border-top:2px solid var(--gold)}
+.inner .open .facts li::before{content:none}
+
+/* ---------- a list of parts is never dimmed: every heading stays readable while the reader scans ---------- */
+.inner .rows.spot>li:not(.is-on) :is(h2,h3){color:inherit}
+
+/* ---------- a project's story as a line through time: wanted, did, going; the last point is today, lit like the sun ---------- */
+.ow-story .rows{position:relative;margin-left:8px;border-left:2px solid var(--gold)}
+.ow-story .rows>li{grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);padding:var(--s4) 0 var(--s4) clamp(28px,4vw,var(--s5));border:0}
+.ow-story .rows>li:last-child{border:0}
+.ow-story .rows>li::before{content:"";left:-9px;right:auto;top:calc(var(--s4) + .55em);width:16px;height:16px;border-radius:50%;background:var(--ground);border:2px solid var(--gold);transform:none}
+.ow-story .rows>li:last-child::before{background:var(--gold);box-shadow:0 0 0 6px rgba(210,148,45,.22)}
+.ow-story .rows h2,.ow-story .rows.spot>li:not(.is-on) h2{font-size:var(--t-h3);line-height:1.2;color:var(--bronze)}
+.ow-story .row-a p,.ow-story .ow-did li{font-size:var(--t-point);line-height:1.45;max-width:24em}
+@media (max-width:720px){.ow-story .rows>li{grid-template-columns:1fr;gap:var(--s1)}}
+
+/* ---------- where am I: on phones and small screens, a bar under the header names the part being read and opens the
+   page's map (where.js). On a wide screen with a mouse the sun line beside the page does this job instead ---------- */
+.where{position:sticky;top:var(--top,64px);z-index:35;margin:0 0 var(--s4);background:var(--ground);border-block:1px solid var(--rule);transition:top .35s var(--out,ease)}
+html.down .where{top:0}
+.where{display:flex;align-items:stretch}
+.where details{position:static;flex:1;min-width:0;padding-left:var(--gut,20px)}
+.where-call{display:flex;align-items:center;flex:none;min-height:52px;padding-inline:18px;margin-left:var(--s1);background:var(--black);color:var(--pale);font:600 var(--t-small)/1 var(--text);text-decoration:none}
+.where-call:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.where summary{display:flex;align-items:center;gap:var(--s2);min-height:52px;list-style:none;cursor:pointer;font:600 var(--t-small)/1.3 var(--text);color:var(--ink)}
+.where summary::-webkit-details-marker{display:none}
+.where summary::after{content:"";margin-left:auto;width:9px;height:9px;border-right:2px solid var(--bronze);border-bottom:2px solid var(--bronze);transform:translateY(-3px) rotate(45deg);transition:transform .25s}
+.where details[open] summary::after{transform:translateY(2px) rotate(-135deg)}
+.where-n{font:400 var(--t-small)/1 var(--title);color:var(--bronze);min-width:1.6em}
+.where-n:empty{display:none}
+.where-t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.where summary:focus-visible{outline:3px solid var(--green);outline-offset:-3px}
+.where ol{position:absolute;left:0;right:0;top:100%;max-height:min(70vh,560px);overflow:auto;padding:var(--s1) var(--gut,20px) var(--s3);background:var(--pale);border-bottom:1px solid var(--rule);box-shadow:0 24px 40px -24px rgba(39,34,26,.45)}
+.where ol a{display:flex;gap:var(--s2);align-items:baseline;min-height:48px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:var(--t-body);line-height:1.35;color:var(--ink)}
+.where ol a b{font:400 var(--t-small)/1 var(--title);color:var(--bronze);min-width:1.6em}
+.where ol a[aria-current]{font-weight:600}
+.where ol a[aria-current]{box-shadow:inset 3px 0 0 var(--gold);padding-left:12px}
+@media (prefers-reduced-motion:reduce){.where,.where summary::after{transition:none}}
+@media (min-width:1200px) and (min-height:620px) and (hover:hover){html.js .where{display:none}}
+@media print{.where{display:none}}
+
+/* ---------- chapters: the number the map gives a part stands over its heading ---------- */
+.lg h2[data-n]::before,.lg .lg-main.gd-g .gd > section > h2[data-n]::before{content:attr(data-n);display:block;width:auto;height:auto;border:0;border-radius:0;background:none;box-shadow:none;place-items:initial;margin-bottom:var(--s2);font:400 var(--t-small)/1 var(--title);letter-spacing:.12em;color:var(--bronze)}
+.lg h2[data-n]::after{content:"";display:block;width:40px;height:2px;margin-top:var(--s3);background:var(--gold)}
+
+/* ---------- a guide answers in its first screen: the question on the left, the key numbers on the right (pg_learn.answer_first) ---------- */
+.inner .open--answer{min-height:0;align-items:center;padding-right:max(var(--gut),(100% - var(--max))/2);margin-bottom:0}
+.inner .open--answer .open-tx{padding-block:clamp(32px,6vh,80px)}
+.open-ans{position:relative;z-index:1;align-self:center;padding-block:clamp(24px,4vh,56px)}
+.open-ans .lg{padding:0;background:none}
+.open-ans .lg .hl-glance{margin:0!important;padding:clamp(24px,3vw,var(--s5))!important;background:var(--pale)!important;box-shadow:0 30px 60px -40px rgba(39,34,26,.45)}
+.open-ans .lg .lg-main .hl-stats{grid-template-columns:1fr;gap:var(--s3);margin-top:var(--s4)}
+.open-ans .lg .lg-main.hl-g .hl-stats > li{flex-direction:row;align-items:baseline;gap:var(--s1) var(--s3);flex-wrap:wrap}
+.open-ans .lg .hl-stats > li > b{font-size:clamp(30px,2.8vw,44px)!important;min-width:6.5em}
+.open-ans .lg .lg-main.hl-g .hl-stats > li > span{flex:1 1 14em}
+/* the photo that stood in the first screen: a wide band before the guide begins */
+.lg-band{padding-inline:max(var(--gut),(100% - var(--max))/2)}
+.lg-band .open-pic{min-height:0;aspect-ratio:21/8;max-height:62vh}
+.lg-band .open-fig{display:none}
+@media (max-width:860px){
+  .open-ans{padding-top:0}
+  .open-ans .lg .lg-main.hl-g .hl-stats > li{flex-direction:column;gap:var(--s1)}
+  .open-ans .lg .lg-main.hl-g .hl-stats > li > span{flex:none}
+  .lg-band .open-pic{aspect-ratio:4/3}
+}
+
+/* ---------- the short ending of a page for reading: call, WhatsApp, and one large door to the form ---------- */
+.talk .talk-more{align-self:center;padding-block:var(--s4)}
+.talk .talk-more .link{font:400 var(--t-h3)/1.2 var(--title);letter-spacing:-.01em}
+
+/* the page's map is in the bar under the header on a phone: the list inside the guide would say it twice */
+@media not ((min-width:1200px) and (min-height:620px) and (hover:hover)){body:has(.where) .lg .hl-index{display:none}}
+
+/* ---------- print: the words in ink, nothing tinted ---------- */
+@media print{.lg .tbar,.lg .hl-glance{background:none!important}}

@@ -1,0 +1,93 @@
+/* who.css: the five pages for the people RISPL plants for. Only what these pages need beside inner.css, which comes first. */
+
+/* a first screen with a narrower photo, for a picture that only exists small: it is never shown wider than its own 720 pixels */
+@media (min-width:861px){
+  .open--slim{grid-template-columns:minmax(0,1.3fr) minmax(0,.8fr)}
+  .open--slim .open-pic{width:100%;max-width:720px;justify-self:end}
+}
+
+/* landowners: the questions an owner asks, in order, beside two photos of land */
+.qa-w{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(32px,6vw,112px);align-items:start}
+.qa{counter-reset:q}
+.qa>li{counter-increment:q;display:grid;grid-template-columns:clamp(34px,3.4vw,60px) 1fr;align-items:baseline;padding-block:clamp(18px,2vw,30px);border-top:1px solid var(--rule)}
+.qa>li:last-child{border-bottom:1px solid var(--rule)}
+.qa>li::before{content:counter(q);font:400 clamp(21px,1.9vw,28px)/1.2 var(--title);color:var(--bronze)}
+.qa h3{font-size:clamp(26px,2.6vw,42px);line-height:1.06;letter-spacing:-.024em}
+.qa p{margin-top:10px;font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:27em}
+.qa .link{margin-top:2px}
+/* the two photos stand one above the other, stepped, so the pictures last as long as the questions */
+.qa-w .way-p{grid-template-columns:1fr;gap:clamp(18px,2.4vw,40px)}
+.qa-w .way-p img:first-child{width:88%;margin-left:auto;aspect-ratio:4/3}
+.qa-w .way-p img:last-child{width:74%;margin-top:0;aspect-ratio:3/2}
+/* one page to hand on to the family: the printed page itself, in small. Its title is real. Under it lie its four parts as they
+   lie on Ownership and fees: four things owned and five fees, each under its gold line; three things not promised; one last
+   sentence. The sheet has the shape of a printed page and has been folded in three, as a page is to be sent. All of it is the link */
+.sheet{--fold:rgba(133,85,15,.04);display:flex;flex-direction:column;width:min(100%,420px);min-height:560px;margin-inline:auto;padding:clamp(26px,2.6vw,36px) clamp(26px,2.8vw,40px) clamp(18px,1.8vw,26px);background:linear-gradient(180deg,transparent,var(--fold) 33.2%,transparent 33.5%,var(--fold) 66.5%,transparent 66.8%,rgba(133,85,15,.03)),var(--pale);color:var(--ink);text-decoration:none;box-shadow:0 0 0 1px rgba(133,85,15,.1),0 1px 2px rgba(70,44,10,.18),0 34px 54px -30px rgba(70,44,10,.55);transform:rotate(-1.6deg)}
+.sheet b{font:400 clamp(26px,2.4vw,35px)/1.08 var(--title);letter-spacing:-.022em;text-wrap:balance}
+.sheet-l{display:grid;gap:13px;margin-block:clamp(20px,2.2vw,30px) auto}
+.sheet-s{display:grid;grid-template-columns:1fr 1fr;gap:3px 18px;padding-top:9px;border-top:1px solid var(--gold);font-size:15px;line-height:1.35}
+.sheet-s strong{grid-column:1/-1;font-weight:600;font-size:16px}
+.sheet-s i{font-style:normal;color:var(--bronze)}
+.sheet-go{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:clamp(14px,1.6vw,22px);font-size:17px;font-weight:500;text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+html.mo .sheet{transition:transform .32s var(--out),box-shadow .32s}
+html.mo .sheet .ar{transition:transform .3s var(--out)}
+.sheet:hover,.sheet:focus-visible{box-shadow:0 0 0 1px rgba(133,85,15,.1),0 2px 4px rgba(70,44,10,.18),0 44px 64px -30px rgba(70,44,10,.6)}
+html.mo .sheet:hover,html.mo .sheet:focus-visible{transform:rotate(-.4deg) translateY(-5px)}
+html.mo .sheet:hover .ar{transform:translateX(5px)}
+html.mo .sheet:active{transform:rotate(-.4deg) translateY(-1px)}
+.sheet:active .sheet-go{text-decoration-thickness:2px}
+.sheet:focus-visible{outline:3px solid var(--green);outline-offset:5px}
+/* two prints on the dusk table: the day of planting, and the same land later */
+@media (min-width:861px){
+  .table--2 .tp-1{grid-column:1/6;--tilt:-1deg}
+  .table--2 .tp-2{grid-column:6/13;margin-top:clamp(40px,7vw,120px);--tilt:.8deg}
+}
+
+/* temples: the one sentence trustees need, set large under a quiet heading; then the projects under one wide photo */
+.sec--vow .sec-h h2{font-size:clamp(24px,2.2vw,34px);letter-spacing:-.012em}
+.sec--vow .sec-b{margin-top:clamp(18px,2vw,30px)}
+.sec--vow .lead{margin-top:clamp(26px,3vw,46px)}
+.sec--vow .link{margin-top:8px}
+.who-work .wide-p{margin-top:0}
+.who-work .wide-p img{object-position:50% 0} /* the plant they hold reaches the top of the photo: it is cut from below */
+.who-work .terms{margin-top:clamp(30px,3.6vw,60px)}
+.terms dd .link{display:flex;width:fit-content;margin-top:6px;font-family:var(--text);letter-spacing:0}
+
+/* developers: two kinds of project, each with its picture; then the three answers buyers ask for, set large */
+.kinds{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(16px,2.4vw,40px);align-items:start}
+.kinds li:last-child{margin-top:clamp(40px,8vw,136px)}
+.kinds img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.kinds li:last-child img{aspect-ratio:4/5}
+.kinds h3{margin-top:20px;font-size:clamp(28px,2.8vw,46px);letter-spacing:-.025em}
+.kinds p{margin-top:8px;max-width:22em}
+@media (min-width:861px){.sec--three .terms{grid-template-columns:repeat(3,1fr)}}
+.sec--three .terms dt{font-size:17px}
+.sec--three .terms dd{font-size:clamp(26px,2.7vw,44px);line-height:1.1;letter-spacing:-.022em;max-width:11em;text-wrap:balance}
+
+/* growers: a photo of tall trees beside the drawing of two trunks */
+.age{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1fr);gap:clamp(28px,5vw,96px);align-items:center}
+.age img{width:100%;aspect-ratio:4/5;object-fit:cover}
+
+/* companies and NGOs: the four things we do are a lined list (inner.css); then two small prints from Shirdi on the dusk table */
+.who-shirdi>.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,6vw,112px);align-items:center}
+.who-shirdi .link{margin-top:10px}
+.who-duo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,36px);width:min(100%,540px);margin-left:auto}
+.who-duo li:last-child{margin-top:clamp(28px,5vw,80px)}
+.who-duo div{padding:clamp(7px,.8vw,12px);background:#fbf6ea;box-shadow:0 1px 2px rgba(10,5,2,.4),0 26px 44px -22px rgba(10,5,2,.85);transform:rotate(var(--tilt,-1.2deg))}
+.who-duo li:last-child div{--tilt:1deg}
+.who-duo img{display:block;width:100%;height:auto;background:#e9dcc3}
+
+@media (max-width:860px){
+  .qa-w,.kinds,.age,.who-shirdi>.wrap{display:block}
+  .qa-w .way-p{grid-template-columns:1.25fr 1fr;gap:12px}
+  .qa-w .way-p img:nth-child(n){width:100%;aspect-ratio:4/5}
+  .qa-w .way-p img:last-child{margin-top:40px}
+  .kinds li+li,.age .trunks{margin-top:34px}
+  .kinds li:last-child img{aspect-ratio:3/2}
+  /* both prints whole on a phone: the day of planting, then the same land later across the screen */
+  .who-kanpur .table{display:grid;grid-template-columns:1fr;gap:26px;margin-inline:0;padding:0;overflow:visible}
+  .who-kanpur .table .tp-1{width:66%}
+  .who-kanpur .pp img{width:100%;height:auto}
+  .who-duo{margin:38px 0 0;width:min(100%,420px)}
+}
+@media print{.sheet,.who-duo div{transform:none;box-shadow:none;border:1px solid var(--line)}}

@@ -1,0 +1,23 @@
+/* native.css: the Kannada and Hindi pages only. Latin letters and figures keep the English faces; each Indian face holds only its own script.
+   Faces (SIL OFL): Noto Serif for titles, Anek Kannada and Poppins Devanagari for text. Titles are drawn a little smaller, because these
+   letters stand taller and carry signs above and below the line. */
+@font-face{font-family:'Title Kn';font-weight:400 700;font-display:swap;size-adjust:84%;src:url(fonts/noto-serif-kannada-var.woff2) format('woff2');unicode-range:U+0C80-0CFF,U+1CD0-1CFA,U+200C-200D,U+25CC}
+@font-face{font-family:'Title Hi';font-weight:400 700;font-display:swap;size-adjust:94%;src:url(fonts/noto-serif-devanagari-var.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFA,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Text Kn';font-weight:300 700;font-display:swap;src:url(fonts/anek-kannada-var.woff2) format('woff2');unicode-range:U+0C80-0CFF,U+1CD0-1CFA,U+200C-200D,U+25CC}
+@font-face{font-family:'Text Hi';font-weight:400;font-display:swap;size-adjust:106%;src:url(fonts/poppins-400-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFA,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Text Hi';font-weight:500;font-display:swap;size-adjust:106%;src:url(fonts/poppins-500-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFA,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+@font-face{font-family:'Text Hi';font-weight:600 700;font-display:swap;size-adjust:106%;src:url(fonts/poppins-600-devanagari.woff2) format('woff2');unicode-range:U+0900-097F,U+1CD0-1CFA,U+200C-200D,U+25CC,U+A830-A839,U+A8E0-A8FF}
+html:lang(kn),html:lang(kn) .lg{--title:'Marcellus','Title Kn',Georgia,serif;--text:'Archivo','Text Kn',system-ui,sans-serif;--font:var(--text);--font-2:var(--title)}
+html:lang(hi),html:lang(hi) .lg{--title:'Marcellus','Title Hi',Georgia,serif;--text:'Archivo','Text Hi',system-ui,sans-serif;--font:var(--text);--font-2:var(--title)}
+
+/* Letters that join may not be spaced apart or squeezed, and neither script has capitals. The English styles set both in more than a
+   hundred places; these two lines answer all of them, which is why they are marked important. */
+:is(html:lang(kn),html:lang(hi)) :not(:lang(en)){letter-spacing:0!important;text-transform:none!important}
+/* room for the signs above and below the line */
+:is(html:lang(kn),html:lang(hi)) :is(h1,h2,h3,h4,.sub-h,.sum,.big,.lp-say,.gl-n,.lp-pt b,.c-cta b,.young b,blockquote p,.terms dd,.door b){line-height:1.34!important}
+:is(html:lang(kn),html:lang(hi)) body{line-height:1.7}
+:is(html:lang(kn),html:lang(hi)) .lead{line-height:1.62}
+:is(html:lang(kn),html:lang(hi)) .btn{font-size:15.5px;line-height:1.3;font-weight:600;padding-block:8px}
+/* the space between words is the English face's, cut for larger letters */
+:is(html:lang(kn),html:lang(hi)) :is(h1,h2,h3){word-spacing:-.07em}
+:is(html:lang(kn),html:lang(hi)) .home-tx h1{line-height:1.2!important}

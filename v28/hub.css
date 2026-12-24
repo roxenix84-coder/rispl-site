@@ -1,0 +1,52 @@
+/* hub.css: the Services page. The five services stand in the order of a day, each on the ground of its own page's hour,
+   so reading down the page is walking through the day. Loaded after inner.css. */
+@property --ground{syntax:"<color>";inherits:true;initial-value:#fcf6ec}
+.hr{--pad:max(var(--gut),(100% - var(--max))/2);position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.94fr);column-gap:clamp(28px,4.6vw,88px);align-items:center;padding-left:var(--pad);background:linear-gradient(var(--from),var(--at) clamp(110px,15vw,230px))}
+.hr:nth-child(even){grid-template-columns:minmax(0,.94fr) minmax(0,1fr);padding-left:0;padding-right:var(--pad)}
+.hr:nth-child(even) .hr-p{order:-1}
+.hr--dawn{--from:#fbefe1;--at:#fbefe1}
+.hr--morning{--from:#fbefe1;--at:var(--morning)}
+.hr--noon{--from:var(--morning);--at:var(--noon)}
+.hr--after{--from:var(--noon);--at:var(--after)}
+.hr--gold{--from:var(--after);--at:var(--goldlight)}
+.hr-tx{padding-block:clamp(44px,6vw,104px)}
+.hr-ask{font:600 16px/1.3 var(--text);color:var(--bronze)}
+.hr h2{margin-top:10px;font-size:clamp(36px,min(4.7vw,9vh),84px);line-height:1;letter-spacing:-.032em}
+.hr h2 a{text-decoration:none}
+.hr h2 a::after{content:"";position:absolute;inset:0;z-index:1} /* the whole band is the link */
+.hr-go{display:block;margin-top:clamp(18px,2.2vw,32px)}
+.hr-go .ar{width:clamp(30px,3vw,48px);height:auto;aspect-ratio:16/10;stroke-width:1}
+.hr .lead{margin-top:clamp(14px,1.6vw,24px);max-width:24em}
+.hr .facts-w{margin-top:14px}
+.hr .facts{margin-top:0}
+.hr-p{position:relative;align-self:stretch;min-height:clamp(300px,36vw,560px);overflow:hidden;background:var(--paper-3)}
+.hr-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+/* a large photo and a smaller one by turns, so the five are a walk and not five copies: the smaller stands clear of the band's edges */
+@media (min-width:861px){
+  .hr:nth-child(odd){grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr)}
+  .hr:nth-child(odd) .hr-p{min-height:clamp(360px,42vw,640px)}
+  .hr:nth-child(even){grid-template-columns:minmax(0,.7fr) minmax(0,1fr);padding-left:var(--pad)}
+  .hr:nth-child(even) .hr-p{align-self:center;min-height:0;aspect-ratio:4/5;margin-block:clamp(28px,4vw,72px)}
+}
+html.mo .hr-p img{transition:transform 1.2s var(--out)}
+html.mo .hr:hover .hr-p img{transform:scale(1.03)}
+.hr:hover h2 a,.hr h2 a:focus-visible{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.14em}
+html.mo .hr:hover .ar{transform:translateX(8px)}
+.hr h2 a:focus-visible{outline:none}
+.hr:has(a:focus-visible){outline:3px solid var(--green);outline-offset:-6px}
+
+/* after the last hour the page stays in the gold light until the mist */
+.hours~.sec,.hours~.talk{--ground:var(--goldlight)}
+.hours~.sec{background:var(--ground)}
+
+/* where the browser can tie a colour to the scroll, the header band goes through the same day */
+@supports (animation-timeline:scroll()){
+  html.mo .inner .top{animation:day linear both;animation-timeline:scroll(root)}
+  @keyframes day{0%,19%{--ground:#fbefe1}30%{--ground:#fcf6ec}41%{--ground:#fefbf4}52%{--ground:#fcf4e6}63%,100%{--ground:#f7e8cc}}
+}
+
+@media (max-width:860px){
+  .hr,.hr:nth-child(even){display:flex;flex-direction:column;padding-inline:0;background:var(--at)}
+  .hr-p,.hr:nth-child(even) .hr-p{order:-1;min-height:0;height:58vw}
+  .hr-tx{padding:26px var(--gut) 46px}
+}

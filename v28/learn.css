@@ -1,0 +1,305 @@
+/* learn.css: the Learn pages in the First light frame. Loaded after learn-old.css, which holds the older site's rules for the
+   content carried over, every one inside the cascade layer learn-old and under the box .lg.
+   How the three kinds of rule meet:
+   - the older rules sit in a layer, so any rule here wins over them without a fight over who is more specific;
+   - First light's own bare rules (h2, p, ul, img, button ...) would reach into the content the same way, so the first rule
+     below hands every element in the box back to the older sheet; what First light should dress (.btn, .link, .lead) is left out;
+   - an older rule marked !important can only be answered from the layer learn-fix, at the foot of this file.
+   The aim is a calm reading page: one column of words, figures allowed wider, no bands, no boxes inside boxes. */
+:where(.lg) :not(.btn,.link,.lead,.vh){all:revert-layer}
+
+/* ---------- the first screen: a long question set at reading size, the photo kept low ---------- */
+.open h1,.open h1.is-long{font-size:clamp(34px,min(3.7vw,7.2vh),58px);line-height:1.06;letter-spacing:-.025em;max-width:17em}
+.open .lead{max-width:33em}
+.open .calls:empty{display:none}
+.open--read{min-height:0;align-items:center;margin-bottom:clamp(20px,3vh,44px)}
+.open--read .open-tx{padding-block:clamp(28px,5vh,64px)}
+.open--read .open-pic{min-height:0;aspect-ratio:16/10;max-height:min(64vh,580px);width:100%}
+.open--text .open-tx{padding-block:clamp(40px,7vh,88px) clamp(4px,1vh,12px)}
+/* the Learn page: find a guide by its name */
+.lf{margin-top:clamp(20px,3.4vh,34px);max-width:34em}
+.lf .find{position:relative}
+.lf label{display:block;margin-bottom:8px;font:600 16px/1.3 var(--text);color:var(--bronze)}
+.lf input{width:100%;min-height:56px;padding:0 18px;border:1px solid var(--edge);border-radius:4px;background:var(--pale);font:400 18px/1.2 var(--text);color:var(--ink)}
+.lf input:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.lf ul{position:absolute;left:0;right:0;top:100%;z-index:30;max-height:min(60vh,420px);margin-top:6px;overflow:auto;background:var(--pale);border:1px solid var(--edge);border-radius:4px;box-shadow:0 18px 40px -18px rgba(39,34,26,.4)}
+.lf li a{display:flex;align-items:center;min-height:48px;padding:8px 18px;border-bottom:1px solid var(--line);text-decoration:none}
+.lf li a:hover,.lf li a:focus-visible{background:var(--paper-2)}
+.lf .none{margin-top:10px;font-size:17px}
+.lf .none a{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+
+/* ---------- the box: the frame's own edges, the frame's ground, one reading size ----------
+   The older sheet painted boxes with --paper-2; it is let through only where a fill carries meaning (the track of a bar,
+   what is chosen or pointed at), so bands, cards and figure frames lose their ground in one place. */
+.lg{--gut:inherit;--pad:0px;--paper:var(--ground);--paper-2:transparent;--fill:#f3e6cf;--rule:rgba(133,85,15,.32);--head:var(--title);
+  --far:var(--in);--near:clamp(26px,3.4vw,52px);--measure:66ch;--measure-short:66ch;
+  --fs-long:18px;--lh-body:1.6;--fs-lead:clamp(19px,1.45vw,22px);--fs-small:16px;--lh-small:1.5;--fs-chip:15px;--fs-axis:15px;--fs-cap:16px;--fs-src:16px;
+  padding-inline:max(var(--gut),(100% - var(--max))/2);padding-bottom:var(--in);font:400 var(--fs-long)/var(--lh-body) var(--text);color:var(--ink)}
+.lg :is(.lv-bar,.lv-adm,.lv-key,.hl-t,.hl-me,.hl-meter,.my-grid,.my-key,.hp-plan,.cp-plans,.rs-map,.is-pick,.is-on,.is-open,.is-ticked,:target,[aria-expanded=true],[aria-pressed=true],[aria-current=step]),
+.lg :is(a,button,summary):is(:hover,:focus-visible){--paper-2:var(--fill)}
+.lg .hl-g{--hl-card:var(--fs-long)}
+.lg .lg-main > section{content-visibility:visible}
+.lg [id]{scroll-margin-top:calc(var(--top) + 20px)}
+.lg .wrap,.lg .c-in{width:auto;max-width:none;margin-inline:0;padding-inline:0}
+
+/* ---------- what the older look wore is taken off: grounds in bands, cloth edges, stamps, numbered seals ---------- */
+.lg :is(.c-sec,.c-sec--paper2,.lp-edge,.lp-letter,.gd-band){background:none}
+.lg .lg-main.gd-g :is(.hl-glance,.gd > section)::before,.lg .lg-main.gd-g .gd > section::after,.lg .c-head::after{content:none}
+.lg :is(.c-stamp,.c-print,.lp-pr,.lp-pb){display:none}
+.lg .gd > section > h2::before{content:none}
+
+/* ---------- words ---------- */
+.lg :is(p,li,dd):not(figure *){font-size:inherit;line-height:inherit}
+.lg p,.lg :is(ul,ol):not([class]){max-width:var(--measure)}
+.lg h2{font:400 clamp(28px,min(3.3vw,6.4vh),54px)/1.1 var(--title);letter-spacing:-.025em;max-width:19em;color:var(--ink)}
+.lg .gd > section > div > p:first-child,.lg .lp-body > p:first-child{font-size:var(--fs-lead);line-height:1.5;font-weight:400}
+.lg figcaption{font-size:var(--fs-small);line-height:var(--lh-small)}
+/* one sentence set apart: the title face at a quiet size, as on the other inner pages */
+.lg .lp-say{max-width:26em;font:400 clamp(22px,2.2vw,32px)/1.25 var(--title);letter-spacing:-.01em}
+.lg .hl-note{font-size:inherit}
+.lg :is(.hl-hint,.hl-rl,.hl-toast,.gl-note){font-size:16px}
+.lg :is(.hl-tag,.gl-tag,.hl-ax em,th small,.rs-map th,.rw-lab){font-size:15px}
+/* the small words under a drawing's name: a line no longer than the reading column */
+.lg :is(.hl-cap span,.hl-hint,.hl-sub){display:block;max-width:68ch}
+/* a photo's credit: one running sentence, its links in the line */
+.lg :is(figcaption,small) .link{display:inline;min-height:0;gap:0;font:inherit;text-underline-offset:3px}
+.lg :is(figcaption,small) .link svg{display:inline;width:.75em;height:.75em;margin-left:.15em;vertical-align:baseline}
+.lg .hl-photo figcaption small{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--mute)}
+/* a warning reads at the usual weight; only its first sentence is bold (pg_learn.py marks it) */
+.lg .hl-warn{font-weight:400}
+.lg .hl-warn b{font-weight:600}
+/* a key's swatch shows what its drawing shows: pale sapwood, dark heartwood, bark, a dashed ring, an empty ring */
+.lg .hl-k.hl-ks{background:var(--sapw);border:1px solid var(--heart)}
+.lg .hl-k.hl-kh{background:var(--heart)}
+.lg .hl-k.hl-kb{background:#85550f;border:1px solid #27221a}
+.lg .hl-k.hl-kq{background:none;border:2px dashed var(--heart)}
+.lg .hl-k.hl-kn{background:none;border:2px solid var(--heart)}
+.lg .hl-key:has(.hl-kn,.hl-kq) .hl-k{width:14px;height:14px;border-radius:50%}
+/* a key that is pressed keeps its swatch in sight: a quiet ground and the gold line, not a dark block */
+.lg .lg-main .hl-kbtn[aria-pressed=true]{background:var(--fill);color:var(--ink);box-shadow:inset 0 -3px 0 var(--gold)}
+/* the map of studies: lines between its rows, no cell boxed */
+.lg .rs-map :is(th,td){border:0;border-bottom:1px solid var(--line)}
+/* a note beside the words: a thin gold line, no box */
+.lg :is(.hl-note,.hl-warn,.safe,.cp-note,.ak-note){padding:2px 0 2px 18px;background:none;border:0;border-left:2px solid var(--gold)}
+.lg .upd{padding:0;background:none;border:0;color:var(--mute)}
+.lg .hl-evid{padding:0;background:none;border:0}
+.lg .lg-main details{background:none;border:0;border-top:1px solid var(--rule)}
+.lg .lg-main details:last-of-type{border-bottom:1px solid var(--rule)}
+
+/* ---------- the parts of a page: a thin line, room above, the heading, then the words ---------- */
+.lg .gd{padding-top:0}
+.lg .gd > section,.lg .c-sec,.lg .lg-main > :is(.hl-glance,.short-ans,.pick-state,.yg-find,.sp-warn,.cp-multi){display:block;margin:var(--far) 0 0;padding:var(--near) 0 0;border-top:1px solid var(--rule)}
+.lg .lg-main > :is(figure,.dw,p){margin-top:clamp(36px,4.4vw,64px)}
+.lg .lg-main > :first-child{margin-top:clamp(8px,2vw,28px)}
+.lg .c-head{display:block;margin:0 0 clamp(18px,2vw,28px);padding:0;border:0}
+.lg .gd > section > h2{display:block;margin-bottom:clamp(16px,1.8vw,26px)}
+/* a figure stands in the page, not in a frame; it may run wider than the words */
+.lg .lg-main.gd-g :is(figure.hl-fig,.gd .fig:not(.lens)),.lg .lg-main.gd-g .fig.dw:not(.lens):not(.young):not(.fort){padding:0;background:none;border:0}
+.lg .gd figure{margin-block:clamp(28px,3.4vw,48px)}
+.lg :is(.hl-fig,.gd .fig) .wrap{padding-block:0}
+.lg .lg-main .hl-photo{padding:0;background:none;border:0}
+.lg .lg-main :is(.hl-tbl,.tbl,.sp-tbl,.cp-tbl,.rw-tbl,.hp-tbl,.pl-tbl,.k11-tbl){background:none;border:0}
+
+/* steps: one lined row for each, its name set large on the left, what happens beside it; the step shown takes the gold line */
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *){grid-template-columns:minmax(0,1fr);gap:0}
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li{background:none;border-top:1px solid var(--line)}
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li:last-child{border-bottom:1px solid var(--line)}
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li,.lg .lg-main .hl-flow .hl-sbtn{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1fr);gap:4px clamp(20px,4vw,72px);align-items:baseline}
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li > :is(b,span){padding-block:14px}
+.lg .lg-main .hl-flow .hl-sbtn{grid-column:1/-1;width:100%;min-height:56px;padding:14px 48px 14px 0;background:none;border:0;border-radius:0;color:var(--ink);text-align:left;font-size:var(--fs-long);line-height:1.5}
+.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) b{padding-right:0;font:400 clamp(21px,1.7vw,26px)/1.2 var(--title)}
+.lg .lg-main .hl-flow :is(.lc-we,.hl-sbtn > span + span){grid-column:2}
+/* a step with a small drawing: the drawing over its name, on the left */
+.lg .lg-main .hl-flow .hl-sbtn > [aria-hidden]:first-child{grid-column:1;grid-row:1;justify-self:start}
+.lg .lg-main .hl-flow .hl-sbtn > [aria-hidden]:first-child ~ b{grid-column:1;grid-row:2}
+.lg .lg-main .hl-flow .hl-sbtn > [aria-hidden]:first-child ~ span{grid-column:2;grid-row:1/span 2;align-self:center}
+.lg .lg-main .hl-flow [aria-current=step] .hl-sbtn{padding-left:16px;background:var(--fill);box-shadow:inset 3px 0 0 var(--gold);color:var(--ink)}
+.lg .lg-main .hl-flow > li[aria-current=step],.lg .lg-main .hl-flow [aria-current=step] :is(.hl-sbtn,b,span),.lg .lg-main .hl-flow [aria-current=step] :is(.hl-sbtn,b,span)::after,.lg .lg-main .hl-flow > li[aria-current=step]::before,.lg .lg-main .hl-flow > li[aria-current=step]::after{color:var(--ink)}
+/* a bar that opens: a lined row, not a box */
+.lg .lg-main .hl-rbtn{background:none;border:0;border-top:1px solid var(--line);border-radius:0}
+
+/* a table: room in each row, a line under each row, no cell boxed on four sides, no dark head */
+.lg table{border-collapse:collapse}
+.lg table:not(.sp-tbl,.rs-map,.hl-tbl table,.hp-tbl table) :is(th,td){padding:14px 20px 14px 0;background:none;color:var(--ink);border:0;border-bottom:1px solid var(--line);vertical-align:top}
+.lg table:not(.sp-tbl,.rs-map,.hl-tbl table,.hp-tbl table) thead th{font:600 15px/1.35 var(--text);color:var(--bronze);border-bottom-color:var(--rule);vertical-align:bottom}
+/* a table too wide for its place (learn.js names it): each row becomes a block, each figure says which column it came from */
+.lg table.lt-rows,.lg table.lt-rows :is(tbody,tr,th,td){display:block;width:auto}
+.lg table.lt-rows thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.lg table.lt-rows tr{padding:14px 0;border-bottom:1px solid var(--line)}
+.lg table.lt-rows tbody :is(th,td){padding:2px 0;border:0;text-align:left}
+.lg table.lt-rows tbody :is(th,td):first-child{margin-bottom:6px;font:400 21px/1.25 var(--title)}
+.lg table.lt-rows td[data-col]::before{content:attr(data-col) ": ";font-weight:600}
+
+/* at a glance and the short answer: no box around boxes; what stood in a card stands under a thin line */
+.lg :is(.hl-gbox,.short-ans){padding-inline:0;background:none}
+.lg .hl-gbox{padding:0}
+.lg .lg-main .hl-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,2.4vw,32px) clamp(28px,4vw,72px)}
+.lg .lg-main.hl-g :is(.hl-cards,.hl-stats) > li{padding:16px 0 0;background:none;font-size:var(--fs-long);line-height:var(--lh-body)}
+.lg .lg-main .hl-cards.hl-evid{grid-template-columns:minmax(0,1fr);max-width:calc(var(--measure) + 12em)}
+.lg .lg-main :is(.hl-cards,.hl-stats,.hl-pick){margin-block:clamp(28px,3vw,40px)}
+.lg .hl-pickq{margin-top:clamp(32px,3.4vw,44px)}
+.lg .hl-pickq + .hl-pick{margin-top:12px}
+/* the number in a card's corner stands on the card's first line */
+.lg .hl-pts > li::before{margin:0 0 0 12px;font:400 22px/22px var(--title)}
+/* a figure in words: the number set large on the left, what it means beside it */
+.lg .lg-main .hl-stats{display:block}
+.lg .lg-main.hl-g .hl-stats > li{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1fr);gap:6px clamp(20px,4vw,72px);align-items:baseline;padding:16px 0}
+.lg .hl-stats > li > b{font:400 clamp(26px,2.6vw,40px)/1.1 var(--title);letter-spacing:-.02em}
+.lg .hl-tbl tr{padding:16px 0;border:0;border-top:1px solid var(--line)}
+@media (min-width:1000px){
+  .lg .hl-tbl tr{grid-template-columns:minmax(0,.9fr) minmax(0,34em) minmax(0,.8fr)}
+}
+/* the row being pointed at: gold, the one accent */
+.lg .hl-tbl tr.is-on{outline-color:var(--gold)}
+
+.lg .hl-index{position:static;display:block;margin-top:var(--far);padding:var(--near) 0 0;overflow:visible;background:none;border:0;border-top:1px solid var(--rule)}
+.lg .hl-ixl{display:block;margin-bottom:10px;font:600 16px/1.3 var(--text);color:var(--bronze)}
+.lg .hl-index ol{display:block;columns:3 15em;column-gap:clamp(24px,4vw,64px);counter-reset:ix;max-width:none}
+.lg .hl-index li{break-inside:avoid;counter-increment:ix;border-bottom:1px solid var(--rule)}
+.lg .hl-index a{display:flex;gap:.7em;align-items:baseline;min-height:48px;margin:0;padding:11px 0;border:0;font-size:inherit;line-height:1.35;color:var(--ink)}
+.lg .hl-index a::before{content:counter(ix);flex:none;min-width:1.3em;color:var(--bronze)}
+.lg .hl-index a[aria-current]{font-weight:400;color:var(--ink)}
+.lg .lg-main.gd-g .hl-index a:hover{background:none;color:var(--bronze)}
+
+/* an index that stands in a section of its own: the section has the line and the room already */
+.lg .lp-indexband .hl-index{margin-top:0;padding-top:0;border-top:0}
+/* the row in use or pointed at keeps its words off the edge of its ground */
+.lg .hl-tbl tr.is-on{box-shadow:-14px 0 0 var(--fill),14px 0 0 var(--fill)}
+/* a name over a group of bars has room around it */
+.lg .lg-main .cp-h{padding-block:20px 8px;font-size:16px}
+/* what opens: one lined row everywhere, its sign at the end of the row, level with the words on the left */
+.lg .lg-main details{margin-block:clamp(22px,2.4vw,32px)}
+.lg .lg-main details + details{margin-top:calc(-1*clamp(22px,2.4vw,32px))}
+.lg .lg-main details > summary,.lg .lg-main.gd-g .hl-src summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:56px;padding:12px 4px 12px 0;background:none;border-left:0;list-style:none;cursor:pointer;font-size:inherit}
+.lg .lg-main details > summary::-webkit-details-marker{display:none}
+.lg .lg-main details > summary::after{content:"+" / "";display:block;position:static;width:auto;height:auto;margin:0;border:0;background:none;color:var(--bronze);font:400 26px/1 var(--text);transform:none;translate:none;flex:none}
+.lg .lg-main details[open] > summary::after{content:"\2212" / ""}
+/* a word that can be looked up stays in its sentence; a step's number stands level with its name */
+/* its press area runs 12px past the word on both sides without moving the words beside it */
+.lg .hl-term{min-width:0;margin-inline:-12px;padding-inline:12px}
+.lg .hl-flow > li::before{top:16px;font-size:22px}
+
+/* a scale with six names or more drops the last but one, so no two names meet */
+@media (max-width:1099px){.lg .hl-axis .hl-t:has(em:nth-of-type(6)) em:nth-last-of-type(2){visibility:hidden}}
+
+/* the way on, at the foot: a lined link set large, as on the other pages */
+.lg .c-cta{display:block;margin-top:var(--far);overflow:visible;background:none;color:var(--ink);border:0;border-block:1px solid var(--rule)}
+.lg .c-cta .c-in{padding-block:clamp(20px,2.6vw,38px);gap:20px}
+.lg .c-cta small{margin-bottom:6px;font:400 17px/1.4 var(--text);letter-spacing:0;text-transform:none;color:var(--mute)}
+.lg .c-cta b{max-width:none;font:400 clamp(28px,3.3vw,56px)/1.05 var(--title);letter-spacing:-.028em}
+.lg .c-cta .c-gob{width:auto;height:auto;border:0;background:none;color:var(--ink)}
+.lg .c-cta .c-gob svg{width:clamp(28px,3vw,44px);height:auto}
+.lg .c-cta:hover b{color:var(--bronze)}
+
+/* on a wide screen a part's name stands at the left and stays in sight while its words are read at the right:
+   the page can be skimmed by its names alone, and the words keep a short line */
+@media (min-width:1100px){
+  .lg .gd > section:has(> h2),.lg .lp-sec:not(.lp-vow) > .c-in:has(> .c-head){display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,1fr);gap:0 clamp(40px,5vw,88px)}
+  .lg .gd > section:has(> h2) > *,.lg .lp-sec:not(.lp-vow) > .c-in:has(> .c-head) > *{grid-column:2;min-width:0}
+  .lg .gd > section > h2,.lg .lp-sec:not(.lp-vow) > .c-in > .c-head{grid-column:1!important;grid-row:1/span 60;align-self:start;position:sticky;top:calc(var(--top) + 28px);margin:0}
+  .lg .gd > section > h2,.lg .lp-sec:not(.lp-vow) > .c-in > .c-head h2{font-size:clamp(28px,2.35vw,38px);line-height:1.14;text-wrap:balance}
+  .lg .gd > section > h2 + *{margin-top:0}
+}
+
+/* ---------- the Learn page: three ways in set large, then the guides by subject as lined lists ---------- */
+.lg .lp-shelf{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(34px,4vw,60px) clamp(24px,3vw,52px);padding:0;border:0;align-items:start}
+.lg .lp-shelf li a,.lg .lp-shelf li:nth-child(2) a{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 20px;height:auto;min-height:0;padding:0;background:none;color:var(--ink);border:0;border-radius:0;translate:none}
+.lg .lp-pic{grid-column:1/-1;display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.lg .lp-pt{gap:6px}
+.lg .lp-pt b{font:400 clamp(28px,3.3vw,56px)/1.05 var(--title);letter-spacing:-.028em}
+.lg .lp-pt span{font-size:inherit;color:var(--mute)}
+.lg .lp-shelf .arw{flex:none;align-self:center;width:clamp(28px,3vw,44px);height:auto;stroke-width:1}
+.lg .lp-shelf a:hover b{color:var(--bronze)}
+.lg .lp-topic-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(40px,4.4vw,72px) clamp(28px,4vw,72px);align-items:start}
+.lg .lg-main.learn-hub .lu-shelf{display:block;margin:0;padding:0;background:none;border:0}
+.lg .lg-main.learn-hub .lu-shelf h2{padding:0;font-size:clamp(22px,1.9vw,28px);line-height:1.15;letter-spacing:-.015em}
+.lg .lu-shelf .c-head{margin-bottom:14px}
+.lg .lg-main.learn-hub .lu-shelf ul{display:block}
+.lg :is(.lu-shelf,.lu-go) li{background:none;border:0;border-top:1px solid var(--line);box-shadow:none}
+.lg .lu-shelf li:last-child{border-bottom:1px solid var(--line)}
+.lg :is(.lu-shelf,.lu-go) a{display:flex;align-items:center;min-height:52px;padding:12px 0;border:0;border-radius:0;box-shadow:none;font:400 18px/1.35 var(--text);color:var(--ink);text-decoration:none}
+.lg :is(.lu-shelf,.lu-go) a:is(:hover,:focus-visible){text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:1px;text-underline-offset:6px}
+.lg .lu-go{gap:0 clamp(24px,3vw,48px)}
+
+/* a question with its answer's link: the link runs in the line */
+.lg .my-next .link{display:inline;min-height:0;font:inherit}
+
+/* ---------- the words page: a letter, then its words under thin lines ---------- */
+.lg .lp-letter{margin-top:clamp(28px,3.4vw,48px);padding:var(--near) 0 0;border-top:1px solid var(--rule)}
+.lg .lp-letter-mark{display:block;width:auto;aspect-ratio:auto;background:none;color:var(--bronze);border:0}
+.lg .lp-entries dl{gap:0}
+.lg .lp-entries .gl-t{padding:clamp(16px,1.8vw,24px) 0;background:none;border:0;border-top:1px solid var(--rule)}
+.lg .lp-entries .gl-t:first-child{padding-top:0;border-top:0}
+.lg .lp-entries .gl-tag{background:none;border:1px solid var(--rule)}
+/* a sentence that stood on a dark band stands on the page */
+.lg .c-sec--madder,.lg .lp-vow p,.lg .lp-vow p:not(.big){color:var(--ink)}
+.lg .c-sec--madder :focus-visible{outline-color:var(--green)}
+
+@media (max-width:860px){
+  .open h1,.open h1.is-long{font-size:clamp(30px,8vw,40px);line-height:1.08}
+  .open--read .open-pic{aspect-ratio:auto;max-height:none}
+  .open--read .open-tx{padding-block:26px 12px}
+  .lg .lp-topic-grid{grid-template-columns:minmax(0,1fr)}
+  .lg{--fs-long:17px}
+  .lg .lg-main .hl-cards,.lg .lg-main.hl-g .hl-stats > li,.lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li,.lg .lg-main .hl-flow .hl-sbtn{grid-template-columns:minmax(0,1fr)}
+  .lg .lg-main .hl-flow :is(.lc-we,.hl-sbtn > span + span),.lg .lg-main .hl-flow .hl-sbtn > [aria-hidden]:first-child ~ :is(b,span){grid-column:1;grid-row:auto}
+  .lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li > b{padding-bottom:0}
+  .lg .lg-main .hl-flow:not(.rw-id *,.wt-links *) > li > span{padding-top:0}
+}
+
+/* on paper the search box has nothing to do */
+@media print{
+  .lf{display:none}
+}
+
+/* ---------- answers to the older sheet's !important ---------- */
+@layer learn-fix{
+  /* with the search working, the plain letter list and the plain topic list have done their job */
+  .lg .lu-find:not([hidden]) ~ :is(.lu-nojs,.lp-indexband:has(.gl-az),.lp-sec:has(.gl-skip.lu-nojs)){display:none!important}
+  .lg .lg-main{padding-top:0!important}
+  /* a chart's scale is exactly as wide as the bars it measures */
+  .lg .hl-rows > li.hl-axis{padding-inline:8px!important}
+  @media (min-width:700px){.lg .wt-time .hl-rows > li.hl-axis{grid-template-columns:minmax(0,2fr) minmax(0,3fr) 9em!important;font-size:16px!important}}
+  .lg .lg-main details{padding-inline:0!important}
+  .lg .lg-main details > summary{padding-left:0!important}
+  .lg .hl-flow li[aria-current=step] .hl-sbtn *,.lg .lg-main.lp .lc-flow li[aria-current=step] .lc-we{color:var(--ink)!important}
+  .lg :is(.hl-gbox,.short-ans){border:0!important}
+  .lg :is(.hl-cards > li,.hl-stats > *,.hl-facts > *,.hl-split > *,.cp-plan,.ak-card){border-width:1px 0 0!important;border-color:var(--rule)!important}
+}
+
+/* a line on the card to keep is as strong as the rest */
+.lg .ak-card-s{opacity:1}
+/* the five links: the drawing, then its words at reading width beside it */
+.lg .lg-main .wt-links .hl-flow .hl-sbtn,.lg .lg-main .wt-links .hl-flow > li{display:block}
+.lg .wt-links .wt-lk{max-width:calc(var(--measure) + 72px)}
+.lg .wt-links .wt-risk{border-left-width:2px;border-color:var(--gold)}
+/* a section that only holds the words' hidden meanings takes no room */
+.lg .c-sec:has(> .c-in > .hl-defs[hidden]:only-child){display:none}
+/* a link in the words does not push the lines apart; it keeps its height for the finger */
+.lg :is(p,li,dd,label,label > span,li > span,td) > .link{display:inline;min-height:0;padding-block:12px;font:inherit}
+@media (min-width:1100px){
+  /* beside its heading the table has two columns: the source stands under what it says */
+  .lg .gd .hl-tbl tr{grid-template-columns:minmax(0,.42fr) minmax(0,1fr);column-gap:32px}
+  .lg .gd .hl-tbl tr > :nth-child(n+3){grid-column:2}
+  .lg .gd .hl-tbl tr.is-on{padding-inline:14px;box-shadow:none;outline:0}
+  /* cards beside a photo stand in one column */
+  .lg .lg-main .gd .hl-splitc .hl-cards{grid-template-columns:minmax(0,1fr)}
+}
+/* the five layers of protection, from the dark outside to the light centre, in this site's colours */
+.lg .fort{background:none;color:var(--pale);padding:0;border:0}
+.lg .fort .w1{--bg:#1f3d2b}
+.lg .fort .w2{--bg:#3b5a3a}
+.lg .fort .w3{--bg:#d9bd8c;color:var(--ink)}
+.lg .fort .w4{--bg:#ecdcbf;color:var(--ink)}
+.lg .fort .w5{--bg:#fffdf9;color:var(--ink)}
+/* the tick box stands clear of the gold line beside it */
+.lg .hl-ticks.vg-on > li input[type=checkbox]{margin-left:6px}
+/* the three guides to start with: the first one large, the next two beside it */
+@media (min-width:761px){
+  .lg .lp-shelf{grid-template-columns:minmax(0,1.62fr) minmax(0,1fr)}
+  .lg .lp-shelf .lp-p1{grid-row:1/3}
+  .lg .lp-p1 .lp-pic{aspect-ratio:4/3.16}
+  .lg .lp-shelf :is(.lp-p2,.lp-p3) .lp-pt b{font-size:clamp(24px,2vw,32px);line-height:1.12}
+}
+@media (hover:hover){html.mo .lg .lp-shelf .arw{transition:transform .3s var(--out)}html.mo .lg .lp-shelf a:hover .arw{transform:translateX(5px)}}
+.lg .lp-pamph > .c-in{padding-bottom:clamp(28px,3.6vw,56px)}

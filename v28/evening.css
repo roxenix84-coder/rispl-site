@@ -1,0 +1,116 @@
+/* evening.css: the end of the day. The people, one at a time in the last light; then dusk, where the scientists' old prints lie on a table
+   and the three names are read out. Everything here is a complete page by itself: hand.js only adds what the visitor's hand can do.
+   .scene = the script found room for one large portrait beside the names (wide and tall enough). Without it every row keeps its own portrait. */
+
+/* 7. the people behind the plantation */
+html.gl .team{padding-bottom:calc(var(--sec) + 58vh)} /* the sun goes down in this empty stretch */
+.cast{margin-top:clamp(36px,4.6vw,80px)}
+.pf,.cast-pic{overflow:hidden;background:linear-gradient(165deg,#fff8ea,#e8c893)}
+.pf img,.cast-pic img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 18%;mix-blend-mode:multiply}
+.cast li{display:grid;grid-template-columns:minmax(150px,.3fr) minmax(0,1fr);gap:clamp(24px,4.4vw,80px);align-items:center;padding-block:clamp(22px,2.6vw,40px);border-top:1px solid rgba(133,85,15,.38)}
+.cast li:last-child{border-bottom:1px solid rgba(133,85,15,.38)}
+.cast h3{font-size:clamp(36px,5vw,84px);line-height:.98;letter-spacing:-.032em;text-wrap:balance}
+.role{margin-top:clamp(10px,1.2vw,18px);font-weight:600;font-size:18px;color:#744808}
+.cast .pl{margin-top:12px;max-width:30em;font-size:clamp(18px,1.45vw,22px);line-height:1.45}
+.fact{margin-top:6px;max-width:34em;font-size:17px;line-height:1.5;color:#5d4d37}
+.cast:not(.scene) .cast-pic{display:none}
+/* one portrait, large, beside the names. The name the light is on stands at full size */
+.cast.scene{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr);gap:clamp(40px,7vw,128px);align-items:start}
+.cast.scene .cast-pic{position:sticky;top:calc((100vh - min(74vh,44vw))/2 + 18px);height:min(74vh,44vw);max-width:100%;aspect-ratio:4/5}
+.cast.scene .cast-pic img{position:absolute;inset:0;height:100%;aspect-ratio:auto;opacity:0;transition:opacity .45s}
+.cast.scene .cast-pic img.is-on{opacity:1}
+html.mo .cast.scene .cast-pic img{transform:scale(1.05);transition:opacity .45s,transform 1.3s var(--out)}
+html.mo .cast.scene .cast-pic img.is-on{transform:none}
+.cast.scene .pf{display:none}
+.cast.scene li{display:block;padding-block:clamp(20px,3.4vh,40px)}
+.cast.scene h3{font-size:clamp(40px,min(5.4vw,10.6vh),92px);transform-origin:0 100%;transform:scale(.7);color:#6a5132;transition:transform .7s var(--out),color .4s}
+.cast.scene li.is-on h3{transform:none;color:var(--black)}
+
+/* dusk: the old prints, as they would lie on a table in the last light */
+.past,.three{color:var(--pale)}
+html.gl .past,html.gl .three{background:none} /* the live ground shows through */
+.past h2,.three h2{font-size:clamp(27px,min(3.1vw,5.8vh),50px);line-height:1.12;letter-spacing:-.02em}
+.past h2{max-width:21em}
+html:not(.gl) .past{padding-top:calc(var(--sec) + 300px);background:linear-gradient(var(--amberlight),#ebb879 110px,#b06632 230px,var(--dusk) 380px)}
+.table{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(30px,4.4vw,76px) clamp(18px,2.4vw,44px);align-items:start;margin-top:clamp(40px,5vw,88px)}
+.pp-feed{grid-column:1/6;--tilt:-1.1deg}
+.pp-cut{grid-column:6/10;margin-top:clamp(40px,7vw,120px);--tilt:.9deg}
+.pp-oil{grid-column:10/13;--tilt:1.5deg}
+/* the two prints with people in them lie largest, in the middle of the table */
+.pp-hill{grid-column:1/8;--tilt:.6deg}
+.pp-yard{grid-column:8/13;margin-top:clamp(36px,6vw,104px);--tilt:-1deg}
+.pp-still{grid-column:1/4;--tilt:-.8deg}
+.pp-bench{grid-column:4/9;margin-top:clamp(24px,5vw,90px);--tilt:.7deg}
+.pp-logs{grid-column:9/13;margin-top:clamp(8px,1.4vw,24px);--tilt:-1.4deg}
+.pp{display:block;padding:clamp(7px,.8vw,12px);background:#fbf6ea;box-shadow:0 1px 2px rgba(10,5,2,.4),0 26px 44px -22px rgba(10,5,2,.85);transform:rotate(var(--tilt,0deg));transition:transform .32s var(--out),box-shadow .32s}
+.pp img{display:block;width:100%;height:auto;background:#e9dcc3}
+.pp:hover,.pp:focus-visible{transform:translateY(-6px) scale(1.015);box-shadow:0 2px 4px rgba(10,5,2,.4),0 40px 60px -24px rgba(10,5,2,.95)}
+.pp:active{transform:scale(.995)}
+.pp:focus-visible{outline:2px solid var(--gold-lt);outline-offset:5px}
+.table figcaption{margin-top:16px;font-size:17px;line-height:1.4;color:#f3dfc2}
+/* each print comes up out of blank paper, once, when the table comes into view */
+html.mo .table.dev .pp img{transition:opacity 1.1s ease-out calc(var(--i,0)*80ms),filter 1.7s ease-out calc(var(--i,0)*80ms)}
+html.mo .table.dev:not(.seen) .pp img{opacity:0;filter:sepia(.8) contrast(.45) brightness(1.5)}
+
+/* a print, opened large */
+.album-box{width:fit-content;max-width:94vw;max-height:none;margin:auto;padding:0;border:0;background:none;color:var(--pale);overflow:visible}
+.album-box::backdrop{background:rgba(14,8,4,.95)}
+.album-box .cinema-x{position:static;display:block;margin:0 0 6px auto}
+.album-box figure{display:grid;justify-items:center}
+.album-p{padding:clamp(8px,1vw,14px);background:#fbf6ea;box-shadow:0 30px 80px -30px #000}
+.album-p img{display:block;width:auto;height:min(100vh - 270px,(min(94vw,1500px) - 28px)/var(--r,1.5));height:min(100svh - 270px,(min(94vw,1500px) - 28px)/var(--r,1.5));aspect-ratio:var(--r,1.5);background:var(--small,none) center/cover no-repeat #e9dcc3}
+.album-box figcaption{margin-top:16px;font:400 clamp(20px,1.7vw,26px)/1.3 var(--title);text-align:center}
+.album-box>p{margin-top:8px;text-align:center}
+.album-box>p:empty{display:none}
+.album-nav{display:flex;justify-content:center;gap:12px;margin-top:14px}
+.album-nav button{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1px solid rgba(255,253,249,.5);border-radius:50%;background:none;color:var(--pale);transition:background-color .16s,border-color .16s,transform .12s}
+.album-nav button:hover{background:rgba(255,253,249,.12);border-color:var(--pale)}
+.album-nav button:active{transform:scale(.94)}
+.album-nav .ar{width:20px;height:12px}
+.album-box :focus-visible{outline:2px solid var(--gold-lt);outline-offset:3px}
+
+/* 8. three names, three jobs: the light rests on one at a time */
+.three{padding-top:clamp(20px,3vw,48px)}
+html.gl .three{padding-bottom:calc(var(--sec) + 30vh)} /* night comes in this stretch */
+.names{margin-top:clamp(28px,3.4vw,56px)}
+.names li{position:relative;display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);gap:clamp(20px,4vw,80px);align-items:end;padding-block:clamp(18px,2.6vw,40px);border-top:1px solid rgba(255,232,196,.2)}
+.names li:last-child{border-bottom:1px solid rgba(255,232,196,.2)}
+.names li::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--gold-lt);transform:scaleX(0);transform-origin:0 50%;transition:transform .9s var(--out)}
+.names li.is-on::before{transform:scaleX(1)}
+.jb{font:400 clamp(50px,min(9.6vw,17vh),164px)/.9 var(--title);letter-spacing:-.045em;color:#b58a57;transition:color .45s}
+.names .is-on .jb{color:#fff3de}
+.nm{padding-bottom:.5em}
+.names h3{font:600 clamp(19px,1.5vw,23px)/1.3 var(--text);letter-spacing:0}
+.nd{margin:8px 0 10px;max-width:26em;font-size:17px;color:#f3dfc2}
+
+@media (max-width:860px){
+  html.gl .team{padding-bottom:calc(var(--sec) + 40vh)} /* shorter on a phone, and still clear of the darkening ground */
+  html.gl .past{padding-top:44px}
+  .cast ul{display:flex;gap:14px;margin-inline:calc(var(--gut)*-1);padding-inline:var(--gut);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .cast li,.cast li:last-child{flex:0 0 78vw;display:block;padding:0 0 4px;border:0;scroll-snap-align:start}
+  .cast h3{margin-top:20px;font-size:clamp(30px,9vw,40px)}
+  .cast .pl{font-size:17px}
+  .fact{font-size:16px}
+  html:not(.gl) .past{padding-top:calc(var(--sec) + 230px);background:linear-gradient(var(--amberlight),#ebb879 80px,#b06632 170px,var(--dusk) 290px)}
+  .table{display:flex;gap:16px;margin-inline:calc(var(--gut)*-1);padding:8px var(--gut) 30px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--gut);scrollbar-width:none}
+  .table li{flex:0 0 auto;margin-top:0;scroll-snap-align:start;--tilt:0deg}
+  .pp img{width:auto;height:min(56vw,300px)}
+  .table figcaption{font-size:16px}
+  .album-p img{height:min(100vh - 270px,(94vw - 18px)/var(--r,1.5));height:min(100svh - 270px,(94vw - 18px)/var(--r,1.5))}
+  .names li{grid-template-columns:1fr;gap:12px;align-items:start}
+  .jb{font-size:clamp(54px,17vw,84px)}
+  .nm{padding-bottom:0}
+}
+/* a short window or a phone on its side: less around the large photo, so the photo keeps its size */
+@media (max-height:600px){
+  .album-box figcaption{margin-top:8px;font-size:18px}
+  .album-nav{margin-top:8px}
+  .album-nav button{width:44px;height:44px}
+  .album-p{padding:6px}
+  .album-p img{height:min(100vh - 180px,(94vw - 14px)/var(--r,1.5));height:min(100svh - 180px,(94vw - 14px)/var(--r,1.5))}
+}
+/* motion turned off: the light still moves from row to row, but nothing grows, draws or lifts */
+html:not(.mo) .cast.scene h3{transition:color .4s}
+html:not(.mo) .names li::before{transition:none}
+html:not(.mo) .pp{transition:box-shadow .32s}
+@media print{.table .pp img{opacity:1!important;filter:none!important}.table{flex-wrap:wrap;overflow:visible;margin-inline:0;padding:0}.table li{flex:0 1 calc(33.3% - 16px)}.table figcaption{color:#27221a}}

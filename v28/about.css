@@ -1,0 +1,132 @@
+/* about.css: About, Reviews, and Ownership and fees. Loaded after inner.css. */
+
+/* three names, on the dusk ground as on the home page; the name being read keeps the light (hand.js) */
+body.inner .three,body.inner .ourlogo,body.inner .films-s{background:var(--dusk)}
+.three .sec-h .lead,.ourlogo .sec-h .lead{max-width:30em;color:#f3dfc2}
+.three .sec-b{margin-top:0}
+.three-n{margin-top:clamp(20px,2.4vw,36px);max-width:34em;color:#f3dfc2}
+
+/* the Society: what it is, the dated record on the sun's line, what it means */
+.soc-top{display:grid;grid-template-columns:minmax(0,1fr) clamp(120px,15vw,220px);gap:clamp(24px,5vw,96px);align-items:center}
+.soc-top img{width:100%;height:auto}
+.sub-h{font-size:clamp(26px,2.6vw,42px);line-height:1.08;letter-spacing:-.02em}
+.soc-rec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,112px);align-items:start;margin-top:clamp(56px,7vw,120px)}
+.soc-rec .lead{margin-top:12px}
+.soc-film{display:block;margin-top:clamp(24px,3vw,44px);text-decoration:none}
+.soc-film img{width:100%;height:auto}
+.soc-film>span{display:block;margin-top:10px;font-size:16px;line-height:1.4;color:var(--mute);text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+.record li{display:grid;grid-template-columns:minmax(3.3em,auto) minmax(0,1fr);column-gap:clamp(14px,2.2vw,36px);align-items:baseline}
+.record b{font:400 clamp(25px,2.7vw,46px)/1.08 var(--title);letter-spacing:-.02em;color:var(--bronze)}
+.record p{font-size:clamp(18px,1.4vw,21px);line-height:1.5;max-width:30em}
+.record .src{margin-top:8px;font-size:16px;color:var(--mute)}
+.record .src a{text-decoration:underline;text-underline-offset:3px}
+.soc-mean{margin-top:clamp(56px,7vw,120px)}
+.soc-mean .say{margin-top:clamp(14px,1.6vw,24px)}
+.soc-go{display:flex;flex-wrap:wrap;gap:6px 40px;margin-top:clamp(18px,2vw,30px)}
+
+/* the people: four portraits at four heights */
+.folk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.2vw,40px);align-items:start}
+.folk li:nth-child(2){margin-top:clamp(28px,5vw,88px)}
+.folk li:nth-child(3){margin-top:clamp(8px,1.4vw,24px)}
+.folk li:nth-child(4){margin-top:clamp(40px,7vw,120px)}
+.folk img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
+.folk h3{margin-top:18px;font-size:clamp(24px,2.1vw,34px);letter-spacing:-.02em}
+.folk .role{margin-top:6px;font:600 16px/1.3 var(--text);color:var(--bronze)}
+.folk p{margin-top:10px;font-size:17px;line-height:1.5}
+.folk .also{color:var(--mute)}
+.folk .prize{padding-top:10px;border-top:1px solid var(--gold)}
+.people .sec-b>.link{margin-top:clamp(28px,3.4vw,56px)}
+
+.shop img{width:100%;height:auto}
+.shop-t{margin-top:20px;font:400 clamp(21px,1.9vw,30px)/1.25 var(--title);letter-spacing:-.01em}
+.shop .btn{margin-top:18px}
+.hold-n{margin-top:clamp(20px,2.4vw,36px);max-width:30em}
+
+/* the logo: the whole mark stays while its seven pictures pass, each poured as it is reached */
+.logo-w{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,6vw,120px);align-items:start}
+.logo-all{position:sticky;top:clamp(84px,14vh,150px)}
+.logo-all img{width:min(100%,560px);height:auto}
+.marks{counter-reset:m}
+.marks li{counter-increment:m;display:grid;grid-template-columns:clamp(96px,11vw,170px) minmax(0,1fr);gap:clamp(16px,2.6vw,44px);align-items:center;padding-block:clamp(12px,1.4vw,22px);border-top:1px solid rgba(255,232,196,.2)}
+.marks li:last-child{border-bottom:1px solid rgba(255,232,196,.2)}
+.marks img{width:100%;height:auto}
+.marks img,.logo-all img{mix-blend-mode:lighten} /* on the dark ground the powder keeps its light and loses its shadow */
+.marks div::before{content:counter(m);display:block;margin-bottom:6px;font:600 15px/1 var(--text);color:var(--gold-lt)}
+.marks h3{font-size:clamp(26px,2.6vw,44px);letter-spacing:-.022em}
+.marks p{margin-top:8px;max-width:22em;color:#f3dfc2}
+html.mo.live .marks img,html.mo.live .logo-all img{-webkit-mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--pour)*76% - 18%),transparent calc(var(--pour)*76%));mask-image:radial-gradient(circle at 50% 56%,#000 calc(var(--pour)*76% - 18%),transparent calc(var(--pour)*76%));transition:--pour 1.6s cubic-bezier(.3,.1,.2,1)}
+html.mo.live .marks li:not(.seen) img,html.mo.live .logo-all:not(.seen) img{--pour:0}
+
+/* reviews: the rating under the name, the first voice at full size and the rest in two columns, the films on the dusk ground */
+.open .rate{flex-wrap:wrap;margin-top:clamp(16px,2.8vh,30px)}
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,5vw,96px) clamp(28px,5vw,104px);align-items:start}
+.voices li:first-child{grid-column:1/-1}
+.voices .rev-q{margin-top:0}
+.voices li+li blockquote p{font-size:clamp(24px,2.5vw,40px);line-height:1.14}
+.voices li:nth-child(odd):not(:first-child){margin-top:clamp(24px,4vw,72px)}
+.films{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:clamp(16px,2vw,32px);align-items:start}
+.films li:nth-child(2){margin-top:clamp(36px,6vw,104px)}
+.films li:nth-child(3){margin-top:clamp(12px,2vw,36px)}
+.films video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+.films figcaption{margin-top:10px;color:#f3dfc2}
+.films figcaption b{font-weight:600;color:var(--pale)}
+
+/* ownership and fees */
+.nots li{padding-block:clamp(16px,1.8vw,28px);border-top:1px solid var(--rule);font:400 clamp(26px,2.9vw,48px)/1.08 var(--title);letter-spacing:-.025em}
+.nots li:last-child{border-bottom:1px solid var(--rule)}
+.nots+.lead,.pay-n{margin-top:clamp(20px,2.4vw,36px);max-width:32em}
+
+@media (max-width:860px){
+  .soc-top{grid-template-columns:1fr 96px;gap:20px;align-items:start}
+  .soc-rec,.logo-w{display:block}
+  .soc-rec .record{margin-top:36px}
+  .record li{grid-template-columns:1fr}
+  .record b{display:block;margin-bottom:6px}
+  .folk{grid-template-columns:1fr;gap:30px}
+  .folk li,.folk li:nth-child(n){display:grid;grid-template-columns:.72fr 1.28fr;gap:18px;align-items:start;margin-top:0}
+  .folk h3{margin-top:0}
+  .logo-all{position:static;margin-bottom:28px}
+  .logo-all img{width:min(78%,300px)}
+  .marks li{grid-template-columns:88px minmax(0,1fr)}
+  .voices{grid-template-columns:1fr;gap:44px}
+  .voices li:nth-child(n){margin-top:0}
+  .films{display:block}
+  .films li:nth-child(n){margin-top:0}
+  .films li+li:nth-child(n){margin-top:28px}
+}
+/* on screen the four parts lie on one sheet of paper on the misty ground: this is the page people print and hand on */
+.sheet{width:min(100% - 2*var(--gut),1180px);margin:clamp(20px,3vw,44px) auto 0 max(var(--gut),(100% - var(--max))/2);padding:clamp(8px,1.6vw,28px) clamp(22px,5vw,84px) clamp(20px,3vw,48px);background:var(--pale);border:1px solid var(--line);box-shadow:0 1px 0 rgba(133,85,15,.12),0 44px 70px -52px rgba(70,42,12,.55)}
+.sheet .wrap{width:auto;max-width:none;margin:0;padding:0}
+.sheet .sec+.sec{border-top:1px solid var(--line)}
+.inner .sheet+.talk{margin-top:clamp(48px,6vw,96px)}
+@media (max-width:860px){.sheet{width:calc(100% - 24px);margin-inline:12px;padding-inline:18px}}
+/* on paper: Ownership and fees is made to be handed on, so it is set to fit one sheet of A4 */
+@media print{
+  .sheet{width:auto;margin:0;padding:0;background:none;border:0;box-shadow:none}
+  .sheet .sec+.sec{border-top:0}
+  .inner .sheet+.talk{margin-top:0}
+  .open--text .calls,.foot,.talk>.still,.talk .enq,.talk-tx>:not(.talk-no){display:none}
+  /* the one thing kept from the contact section: the number to call, so the sheet says how to reach RISPL */
+  html body.inner .talk{min-height:0;padding:8pt 0 0;background:none} /* first-light.css sets its top padding from html:not(.gl) */
+  .inner .talk .talk-tx{padding:0;margin:0}
+  .inner .talk-no{display:block;margin:0;font-size:13pt;line-height:1.2}
+  .top .logo img{width:auto;height:28pt}
+  .top .top-in{min-height:0;padding-block:0}
+  .trail{display:none} /* where you are on the site means nothing on paper */
+  .inner .open--text{min-height:0;padding-top:6pt}
+  .open--text .open-tx{padding-block:0}
+  .inner .open--text h1{font-size:22pt}
+  .open--text .lead{margin-top:6pt}
+  .inner .sec--tight,.inner .sec--tight+.sec{padding-block:10pt 0}
+  .sec--tight h2,.sec--tight+.sec h2{font-size:17pt}
+  .sec--tight .sec-b,.sec--tight+.sec .sec-b{margin-top:6pt}
+  .sec--tight .terms{grid-template-columns:1fr 1fr;gap:9pt 22pt}
+  #pay .terms{grid-template-columns:repeat(3,1fr)} /* five fees in two rows: with a printer's own margins the sheet is 24 mm shorter */
+  .sec--tight .terms>div{padding-top:6pt;break-inside:avoid}
+  .sec--tight .terms dt{font-size:9.5pt}
+  .sec--tight .terms dd{margin-top:2pt;font-size:11.5pt}
+  .sec--tight .link,.sec--tight+.sec .link{display:none} /* a link cannot be pressed on paper */
+  .nots li{padding-block:4pt;font-size:12.5pt}
+  .nots+.lead,.pay-n{margin-top:7pt;font-size:10.5pt}
+  .sec--tight+.sec .say p{font-size:14pt}
+}

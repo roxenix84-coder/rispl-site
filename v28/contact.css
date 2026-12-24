@@ -1,0 +1,37 @@
+/* contact.css: the Contact page. Its first screen is the contact section every other page ends with. Loaded after inner.css. */
+.talk--first{padding-top:clamp(20px,4vh,56px)}
+.talk--first h1{font-size:clamp(42px,min(5.4vw,10vh),96px);line-height:.98;letter-spacing:-.035em;max-width:8.6em}
+.talk--first .trail{margin-bottom:clamp(10px,2vh,24px)}
+/* the form's title is an h2 here, straight under the page's h1; it keeps the size it has as an h3 elsewhere */
+.talk--first .enq h2{font-size:clamp(30px,3vw,50px);line-height:1.04;letter-spacing:-.015em}
+.talk--first .talk-tx .lead{margin-top:clamp(18px,2.4vh,28px)}
+.inner .talk--first>.still{-webkit-mask-image:none;mask-image:none}
+
+/* the three ways to reach RISPL, each one line to press */
+.reach-l li{border-top:1px solid var(--rule)}
+.reach-l li:last-child{border-bottom:1px solid var(--rule)}
+.reach-l a{display:grid;grid-template-columns:minmax(0,.5fr) minmax(0,1fr);gap:clamp(12px,3vw,60px);align-items:baseline;padding-block:clamp(18px,2.2vw,34px);text-decoration:none}
+.reach-l small{font:600 16px/1.3 var(--text);color:var(--bronze)}
+.reach-l b{font:400 clamp(26px,3.3vw,56px)/1.05 var(--title);letter-spacing:-.025em;overflow-wrap:anywhere}
+.reach-l a:hover b{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:.14em}
+.reach-l+.lead{margin-top:clamp(20px,2.4vw,36px)}
+.addr{font:400 clamp(23px,2.45vw,42px)/1.16 var(--title);letter-spacing:-.022em;font-style:normal}
+.office .sec-b>.link{margin-top:clamp(16px,2vw,28px)}
+
+/* the two small pages (contact choices, thank you): the morning mist of the contact section is their whole ground and the few
+   lines stand in the middle of it, so a short page is still a place. The tree is turned to stand right of the words */
+.quiet{--mute:#574b3b;position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--top));min-height:calc(100svh - var(--top));padding-bottom:clamp(40px,7vh,96px)}
+.quiet>.still{position:absolute;inset:0;z-index:-1;width:100%;height:100%;min-height:0;object-fit:cover;object-position:30% 50%;opacity:.4;transform:scaleX(-1);-webkit-mask-image:linear-gradient(transparent,#000 180px);mask-image:linear-gradient(transparent,#000 180px)}
+.quiet .open::before{display:none} /* the tree in the mist is this page's picture; a second tree's shade would argue with it */
+.quiet .open--text .open-tx{padding-top:clamp(24px,5vh,64px)}
+.inner .quiet .sec{padding-block:clamp(20px,3vw,44px)}
+.quiet .sec-h+.sec-b{margin-top:clamp(20px,2.4vw,36px)}
+@media print{.quiet{min-height:0}.quiet>.still{display:none}}
+@media (max-width:860px){
+  .quiet{justify-content:flex-start}
+  .quiet>.still{opacity:.26}
+  .reach-l a{grid-template-columns:1fr;gap:4px}
+  .reach-l b{font-size:clamp(18px,5.3vw,30px)}
+}
+/* the rows of a small page stop short of the right edge: the arrow stays near its words, and clear of the "Ask us" button */
+@media (min-width:861px){.quiet .ways-on{max-width:min(100%,940px)}}
