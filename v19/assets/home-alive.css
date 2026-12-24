@@ -1,0 +1,177 @@
+/* home-alive.css: what v19 adds to the v16 home page. Same colours, faces and layout; this file only adds behaviour.
+   One idea: Rajan's logo pictures are windows. Each print opens onto the real thing.
+   Everything here is off without script and calm under reduced motion: the page is then v16 with the film on top. */
+
+/* ---------- 1. The opening: film on top, then the paper closes in and lands as the hero ---------- */
+.film{position:relative;height:100vh;height:100svh;min-height:280px;background:var(--espresso);overflow:hidden}
+.film-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.js:not(.no-alive) .film-v::-webkit-media-controls{display:none!important}   /* no-alive: home-alive.js did not load, so the film keeps its own controls */
+:root:root .open .hero{min-height:min(100svh,860px)}
+:root:root .open .emblem{opacity:1;animation:none}
+:root:root .open[data-at=closing] .emblem{opacity:0}
+.is-live .press::before{opacity:var(--near,1)}
+.film-pp,.film-dn{position:absolute;z-index:6;display:inline-flex;align-items:center;justify-content:center;min-height:48px;border:1px solid currentColor;border-radius:5px;color:var(--pale);font:600 15px/1 var(--text);background:rgba(25,21,17,.34);cursor:pointer;transition:color .3s,background-color .2s,opacity .3s,visibility .3s}
+.film-pp{right:max(var(--pad),calc(var(--edge,0px) + 16px));bottom:28px;gap:10px;padding:0 18px 0 14px;min-width:104px}
+.film-dn{left:50%;bottom:28px;width:52px;margin-left:-26px;border-radius:50%;min-height:52px}
+.film-pp[hidden]{display:none}
+.film-pp svg,.film-dn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.film-pp:hover,.film-dn:hover{background:var(--pale);color:var(--black)}
+:is(.film-pp,.film-dn):focus-visible{outline:3px solid var(--pale);outline-offset:3px}
+html:not(.js) .film-dn{display:none}
+
+/* the pinned version: only when script runs and motion is welcome */
+.open.is-live{position:relative;height:calc(100lvh + 150vh)}
+.is-live .open-pin{position:sticky;top:0;min-height:100lvh;overflow:clip;background:var(--paper)}
+.is-live .film{position:absolute;inset:0 0 auto;z-index:3;height:100lvh;min-height:0;background:none;pointer-events:none}
+:root:root .open.is-live .hero{position:relative;z-index:1;min-height:100svh;background:none}
+.open-c{position:absolute;inset:0;z-index:2;width:100%;height:100%;display:none;pointer-events:none}
+.open[data-at=film] .hero{opacity:0;pointer-events:none}            /* still there for Tab and screen readers: focus brings it */
+.is-live .film-v{height:var(--pin-h,100lvh)}            /* as tall as the canvas that takes over from it */
+.open[data-at=closing] .film-v{opacity:0}
+.open[data-at=closing] .open-c,.open.is-peek .open-c{display:block}
+.open[data-at=landed] .film-v{visibility:hidden}
+.is-live :is(.film-pp,.film-dn){pointer-events:auto}
+.open.on-paper .film-pp{color:var(--ink);background:var(--paper)}
+.open.on-paper .film-pp:hover{background:var(--black);color:var(--pale)}
+.open:not([data-at=film]) .film-dn,.open[data-at=landed] .film-pp{opacity:0;visibility:hidden}
+.open[data-at=landed] .emblem a:hover{fill:inherit}
+
+/* the header lies on the film, then becomes paper with the first turn of the wheel */
+:root:root .site-header{transition:transform .3s var(--e),background-color .35s,border-color .35s,color .35s}
+:root:root .site-header::before{content:"";position:absolute;inset:0 0 -60px;z-index:-1;background:linear-gradient(rgba(25,21,17,.62),rgba(25,21,17,0));opacity:0;pointer-events:none;transition:opacity .35s}
+:root:root.on-film .site-header:not(.is-open){background:transparent;border-color:transparent}
+:root:root.on-film .site-header:not(.is-open)::before{opacity:1}
+:root:root.on-film .site-header:not(.is-open) :is(.nav>li>a,.nav>li>button,.lang summary,.menu-btn){color:var(--pale)}
+:root:root.on-film .site-header:not(.is-open) .nav>li>:is(a,button):hover{color:#f3cf86}
+:root:root.on-film .site-header:not(.is-open) :is(.lang details:not([open])>summary,.menu-btn){border-color:rgba(255,253,249,.6);background:transparent}
+:root:root.on-film .site-header .lang details[open]>summary{color:var(--ink)}
+:root:root.on-film .site-header:not(.is-open) .btn-head{background:var(--pale);border-color:var(--pale);color:var(--black)}
+:root:root.on-film .site-header:not(.is-open) .btn-head:hover{background:var(--terra);border-color:var(--terra)}
+:root:root .site-header .logo img{transition:filter .35s}
+:root:root.on-film .site-header:not(.is-open) .logo img{filter:brightness(0) invert(1)}
+:root:root.in-open .site-header.is-hidden{transform:none}
+
+@media (max-width:980px){
+  .is-live .hero{display:flex;flex-direction:column;justify-content:space-between;gap:clamp(14px,2.4svh,30px);padding-top:calc(var(--hh) + clamp(18px,3svh,40px));padding-bottom:clamp(16px,3svh,44px)}
+  .is-live .press{width:clamp(180px,calc(100svh - var(--tx-h,460px) - var(--hh) - 112px),min(100%,520px))}
+  .film-pp{right:20px;bottom:calc(100lvh - 100svh + 20px)}
+  .film-dn{bottom:calc(100lvh - 100svh + 20px);left:20px;margin:0}
+  .open.on-paper .film-pp{min-width:48px;padding:0}
+  .open.on-paper .film-pp span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+}
+
+/* ---------- 2. Windows: the print opens onto the real thing ---------- */
+.has-wn{isolation:isolate}
+:root:root .has-wn>.wn{position:absolute;inset:0;z-index:1;overflow:hidden;border-radius:inherit;pointer-events:none;visibility:hidden}
+:root:root .has-wn>.wn.is-on{visibility:visible}
+.wn-v,.wn-c{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.wn-v{opacity:0}
+.wn.is-full .wn-v{opacity:1}
+.wn.is-full .wn-c{visibility:hidden}
+.wn-s{position:absolute;inset:0;visibility:hidden}
+.wn.is-full .wn-s{visibility:visible}
+.has-wn :is(.sv-tx,.gob,.tx>h3,.tx>p){z-index:2;transition:color .22s,background-color .15s,border-color .22s}
+/* words over a moving picture: pale on a deep, even shade on their side of the card */
+.sv .wn-s{background:linear-gradient(0deg,rgba(25,21,17,.9),rgba(25,21,17,.72) 42%,rgba(25,21,17,0) 84%)}
+.bands .wn-s{background:linear-gradient(270deg,rgba(25,21,17,.9) 18%,rgba(25,21,17,.66) 44%,rgba(25,21,17,0) 74%)}
+.bands li:nth-child(even) .wn-s,.sv-advice a .wn-s{background:linear-gradient(90deg,rgba(25,21,17,.9) 18%,rgba(25,21,17,.66) 44%,rgba(25,21,17,0) 74%)}
+:root:root .has-wn.is-wide :is(h3,.tx p,.sv-tx p){color:var(--pale)}
+:root:root .bands a.is-wide .gob,:root:root .sv a.is-wide .gob{color:var(--pale);background:transparent;border-color:var(--pale)}
+:root:root .bands a.is-wide:hover .gob,:root:root .sv a.is-wide:hover .gob{background:var(--pale);color:var(--black)}
+:root:root .bands a{position:relative}
+:root:root .bands a.has-wn:hover .ph img{transform:none}
+:root:root .plans li.has-wn>:not(.pp-print,.wn){z-index:2}
+.ppl .ph.has-wn{position:relative}
+/* plans: the window stays the size of the print, so the figures beside it stay clear */
+.plans .wn-keep .wn-s{display:none}
+
+/* ---------- 3. The prints move, each in its own way ---------- */
+.lp [class^=lp-]{transition:transform 1.7s cubic-bezier(.25,.1,.1,1)}
+.lp-before .lp-turn{transform:rotate(-100deg)}
+.lp-before .lp-sprout{transform:scale(.34) rotate(-26deg)}
+.lp-before .lp-shoot{transform:scale(.18)}
+.lp-before .lp-lean{transform:rotate(-7deg)}
+.lp-before .lp-rest{transform:translateY(-34px) rotate(-7deg)}
+.lp-before .lp-lift{transform:rotate(-8deg)}
+.lp-before .lp-drop{transform:translateY(-58px) scale(.7)}
+.lp-before .lp-rise{transform:translateY(30px)}
+.lp-before .lp-arm{transform:rotate(6deg)}
+.lp-before .lp-look{transform:rotate(12deg)}
+.lp .lp-shoot{transition-duration:2.2s;transition-delay:.25s}
+.lp .lp-look{transition-delay:.35s}
+.lp .lp-look1{transition-delay:.55s}
+.lp .lp-rise{transition-delay:.7s}
+@media (hover:hover){
+  a:hover .lp-turn{transform:rotate(45deg)}
+  a:hover .lp-look{transform:rotate(-7deg)}
+  a:hover .lp-arm{transform:rotate(-4deg)}
+  a:hover .lp-sprout{transform:rotate(7deg) scale(1.04)}
+}
+
+/* ---------- 4. The sections ---------- */
+/* numbers: each comes up out of its own line */
+.cloth dd{overflow:clip;overflow-clip-margin:2px}
+.cloth .up{display:inline-block;transition:transform .9s cubic-bezier(.2,.75,.15,1) calc(var(--n)*80ms)}
+.cloth.is-low .up{transform:translateY(105%)}
+
+/* the six steps: one row of plants, each taller than the last */
+:root:root .steps .is-way{display:block}
+.is-way .loop-in{overflow:visible}
+:root:root .is-way ol{position:relative;flex-wrap:nowrap;justify-content:space-between;width:max-content;min-width:100%;padding:16px var(--gut) 0;gap:clamp(20px,1.9vw,40px);align-items:flex-end}
+html:lang(en) .is-way ol{font-size:clamp(18px,1.38vw,22px)}
+:root:root .is-way li{align-items:flex-end;gap:10px;padding:0 0 16px;line-height:1.2}
+:root:root .is-way li::after{display:none}
+.way-p{flex:none;height:var(--tall);width:auto;overflow:visible;margin-bottom:-16px;fill:var(--black);transform:scale(0);transform-origin:50% 100%;transition:transform .8s cubic-bezier(.2,.75,.15,1)}
+.is-up .way-p{transform:none}
+[data-path]:not(.is-way) :is(.way-p,.way-g){display:none}
+.way-g{position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--black);transform:scaleX(0);transform-origin:0 50%}
+
+/* why: the offering opens onto heartwood, edge to edge behind the quote */
+.why{position:relative}
+.why-w{position:absolute;z-index:0;top:0;bottom:0;right:0;width:46.5%;overflow:hidden;pointer-events:none}
+.why-i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;visibility:hidden}
+.why-w.is-full .why-i{visibility:visible}
+:is(.why-w,.sand-hero).is-full .wn-c{visibility:hidden}
+.why-w+.why-pr{z-index:0}
+.why .quote{z-index:2}
+
+/* projects: Kanpur's sapling opens onto the rows that were planted */
+.ph.has-cover{position:relative;background:var(--paper-2)}
+.has-cover img{opacity:0}
+.has-cover.is-full img{opacity:1}
+.has-cover.is-full .wn-c{visibility:hidden}
+.kan-pr{position:absolute;inset:0;margin:auto;height:84%;width:auto;fill:var(--leaf)}
+
+/* story: the thread runs to each name in turn */
+.is-thread::before{transform:scaleX(var(--thread,0));transform-origin:0 0}
+.is-thread .st-tag{transition:background-color .5s,color .5s,border-color .5s}
+:root:root .is-thread .is-lit .st-tag{background:var(--terra);border-color:var(--terra);color:var(--black)}
+
+/* Sandaura: the drop opens onto the photograph */
+.sand-hero.has-drop{overflow:hidden}
+.has-drop img{opacity:0}
+.has-drop.is-full img{opacity:1}
+.sand-drop{position:absolute;inset:0;margin:auto;height:46%;width:auto;fill:var(--terra)}
+:root:root .has-drop{background:#2f271d;border-color:#3b3226}
+.has-drop:not(.is-full)::after{opacity:0}
+.has-drop::after{transition:opacity .3s}
+
+/* form: a plant stands on the card's upper edge and grows with each answer */
+.enq-p{position:absolute;right:clamp(22px,3vw,44px);bottom:100%;height:84px;pointer-events:none;width:auto;fill:var(--leaf);transform:scale(var(--grown,.4));transform-origin:50% 100%;transition:transform .9s cubic-bezier(.2,.75,.15,1)}
+
+@media (max-width:980px){
+  .sv-advice a .wn-s{background:linear-gradient(0deg,rgba(25,21,17,.9),rgba(25,21,17,.72) 42%,rgba(25,21,17,0) 84%)}
+  .bands li:nth-child(n) .wn-s{background:linear-gradient(0deg,rgba(25,21,17,.9),rgba(25,21,17,.86) 30%,rgba(25,21,17,.6) 52%,rgba(25,21,17,0) 80%)}
+  .why-w{top:auto;width:100%;height:min(96vw,460px);bottom:0}
+  .is-thread::before{transform:scaleY(var(--thread,0))}
+  /* plans: the print stands beside the name, so its window never lies behind words */
+  :root:root .plans .pp-print{height:128px;width:auto;max-width:44%;top:10px;right:6px;bottom:auto;left:auto;transform:none;opacity:.3}
+  .enq-p{height:66px}
+}
+
+/* less motion asked for while the page is open (asked for before, home-alive.js never starts these) */
+@media (prefers-reduced-motion:reduce){
+  :root:root .lp.lp [class^=lp-]{transition:none;transform:none}
+  .cloth.cloth .up{transition:none;transform:none}
+  .enq-p,.has-drop::after{transition:none}
+}
